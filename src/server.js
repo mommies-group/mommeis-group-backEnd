@@ -12,7 +12,7 @@ import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js"
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+app.use(cors({ origin:"*"}));
 app.use(express.json());
 app.use(morgan("dev"));
 
