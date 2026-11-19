@@ -1,0 +1,92 @@
+import prisma from "../config/database.js";
+import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
+import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
+
+const ACTIVITY_FIELDS = [
+  "title",
+  "instructions",
+  "mediaReference",
+  "durationMinutes",
+  "frequency",
+  "dueDate",
+  "completed",
+];
+
+const buildActivityData = (body) => {
+  const data = {};
+  for (const field of ACTIVITY_FIELDS) {
+    if (Object.prototype.hasOwnProperty.call(body, field)) {
+      data[field] = body[field];
+    }
+  }
+
+  if ("durationMinutes" in data) data.durationMinutes = Number(data.durationMinutes);
+  if ("completed" in data) data.completed = data.completed === true || data.completed === "true";
+  if ("dueDate" in data) data.dueDate = data.dueDate ? new Date(data.dueDate) : null;
+  if ("mediaReference" in data && !data.mediaReference) data.mediaReference = null;
+
+  return data;
+};
+
+const findActivity = (id, specialistId) =>
+  prisma.activity.findFirst({ where: { id, specialistId } });
+
+export const listActivities = asyncHandler(async (req, res) => {
+  const authorizedChildIds = await getAuthorizedChildIds(req.specialist.id);
+
+  const activities = await prisma.activity.findMany({
+    where: {
+      specialistId: req.specialist.id,
+      childId: { in: authorizedChildIds },
+      retractedAt: null,
+    },
+    include: {
+      child: { select: { id: true, firstName: true, lastName: true } },
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  sendSuccess(res, activities);
+});
+
+export const createActivity = asyncHandler(async (req, res) => {
+  await requirePatientAccess(req.specialist.id, req.params.childId);
+
+  const data = buildActivityData(req.body);
+  const activity = await prisma.activity.create({
+    data: {
+      ...data,
+      childId: req.params.childId,
+      specialistId: req.specialist.id,
+    },
+  });
+
+  sendSuccess(res, activity, 201);
+});
+
+export const updateActivity = asyncHandler(async (req, res) => {
+  const activity = await findActivity(req.params.id, req.specialist.id);
+  if (!activity) throw new AppError(404, "NOT_FOUND");
+  await requirePatientAccess(req.specialist.id, activity.childId);
+
+  const data = buildActivityData(req.body);
+  if (Object.keys(data).length === 0) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+
+  sendSuccess(res, await prisma.activity.update({ where: { id: activity.id }, data }));
+});
+
+export const retractActivity = asyncHandler(async (req, res) => {
+  const activity = await findActivity(req.params.id, req.specialist.id);
+  if (!activity) throw new AppError(404, "NOT_FOUND");
+  await requirePatientAccess(req.specialist.id, activity.childId);
+
+  sendSuccess(
+    res,
+    await prisma.activity.update({
+      where: { id: activity.id },
+      data: { retractedAt: new Date() },
+    }),
+  );
+});

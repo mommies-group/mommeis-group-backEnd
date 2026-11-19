@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  RESCHEDULE_PENDING
+  COMPLETED
+}
+
+enum ProposalStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+model Specialist {
+  id            String             @id @default(cuid())
+  email         String             @unique
+  passwordHash  String
+  fullName      String
+  specialty     String
+  licenseNumber String?
+  phone         String?
+  bio           String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  bookings      Booking[]
+  consents      Consent[]
+  notes         ClinicalNote[]
+  activities    Activity[]
+  availability  AvailabilitySlot[]
+}
+
+model Parent {
+  id       String    @id @default(cuid())
+  fullName String
+  email    String?   @unique
+  children Child[]
+  bookings Booking[]
+}
+
+model Child {
+  id            String             @id @default(cuid())
+  firstName     String
+  lastName      String
+  dateOfBirth   DateTime
+  parentId      String
+  parent        Parent             @relation(fields: [parentId], references: [id])
+  bookings      Booking[]
+  consents      Consent[]
+  milestones    Milestone[]
+  observations  MotherObservation[]
+  assessments   AssessmentScore[]
+  triageRecords TriageRecord[]
+  notes         ClinicalNote[]
+  activities    Activity[]
+}
+
+model Booking {
+  id              String           @id @default(cuid())
+  specialistId    String
+  specialist      Specialist       @relation(fields: [specialistId], references: [id])
+  childId         String
+  child           Child            @relation(fields: [childId], references: [id])
+  parentId        String
+  parent          Parent           @relation(fields: [parentId], references: [id])
+  status          BookingStatus    @default(PENDING)
+  requestedAt     DateTime         @default(now())
+  scheduledAt     DateTime?
+  reason          String?
+  rejectionReason String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  proposals       BookingProposal[]
+
+  @@index([specialistId, status])
+  @@index([childId, specialistId])
+}
+
+model BookingProposal {
+  id         String        @id @default(cuid())
+  bookingId  String
+  booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  proposedAt DateTime
+  note       String?
+  status     ProposalStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+}
+
+model Consent {
+  id           String     @id @default(cuid())
+  childId      String
+  child        Child      @relation(fields: [childId], references: [id])
+  specialistId String
+  specialist   Specialist @relation(fields: [specialistId], references: [id])
+  isActive     Boolean    @default(true)
+  revokedAt    DateTime?
+  createdAt    DateTime   @default(now())
+
+  @@unique([childId, specialistId])
+}
+
+model Milestone {
+  id          String    @id @default(cuid())
+  childId     String
+  child       Child     @relation(fields: [childId], references: [id])
+  title       String
+  description String?
+  achievedAt  DateTime?
+}
+
+model MotherObservation {
+  id         String   @id @default(cuid())
+  childId    String
+  child      Child    @relation(fields: [childId], references: [id])
+  content    String   @db.Text
+  observedAt DateTime @default(now())
+}
+
+model AssessmentScore {
+  id        String   @id @default(cuid())
+  childId   String
+  child     Child    @relation(fields: [childId], references: [id])
+  gameName  String
+  score     Int
+  maxScore  Int      @default(100)
+  playedAt  DateTime @default(now())
+}
+
+model TriageRecord {
+  id        String   @id @default(cuid())
+  childId   String
+  child     Child    @relation(fields: [childId], references: [id])
+  riskLevel String
+  summary   String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model ClinicalNote {
+  id           String     @id @default(cuid())
+  childId      String
+  child        Child      @relation(fields: [childId], references: [id])
+  specialistId String
+  specialist   Specialist @relation(fields: [specialistId], references: [id])
+  content      String     @db.Text
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([childId, specialistId])
+}
+
+model Activity {
+  id             String     @id @default(cuid())
+  childId        String
+  child          Child      @relation(fields: [childId], references: [id])
+  specialistId   String
+  specialist     Specialist @relation(fields: [specialistId], references: [id])
+  title          String
+  instructions   String     @db.Text
+  mediaReference String?
+  durationMinutes Int
+  frequency      String
+  dueDate        DateTime?
+  completed      Boolean    @default(false)
+  retractedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([specialistId, childId])
+}
+
+model AvailabilitySlot {
+  id           String     @id @default(cuid())
+  specialistId String
+  specialist   Specialist @relation(fields: [specialistId], references: [id])
+  dayOfWeek    Int
+  startTime    String
+  endTime      String
+
+  @@unique([specialistId, dayOfWeek])
+}

@@ -1,0 +1,132 @@
+import { Router } from "express";
+import { body } from "express-validator";
+import {
+  approveBooking,
+  getBooking,
+  getCalendar,
+  listBookings,
+  proposeTime,
+  rejectBooking,
+} from "../controllers/booking.controller.js";
+import {
+  createActivity,
+  listActivities,
+  retractActivity,
+  updateActivity,
+} from "../controllers/activity.controller.js";
+import { getDashboard } from "../controllers/dashboard.controller.js";
+import {
+  createNote,
+  getClinicalRecord,
+  getPatient,
+  listNotes,
+  listPatients,
+} from "../controllers/patient.controller.js";
+import {
+  getAvailability,
+  getProfile,
+  putAvailability,
+  updateProfile,
+} from "../controllers/profile.controller.js";
+import { authenticate } from "../middleware/auth.middleware.js";
+import { validate } from "../middleware/validate.middleware.js";
+
+const router = Router();
+router.use(authenticate);
+
+const activityRules = (required) => {
+  const text = (field) =>
+    required
+      ? body(field).isString().trim().notEmpty()
+      : body(field).optional().isString().trim().notEmpty();
+  const optionalText = (field) =>
+    body(field).optional({ values: "null" }).isString();
+  const number = (field) =>
+    required
+      ? body(field).isInt({ min: 1 }).toInt()
+      : body(field).optional().isInt({ min: 1 }).toInt();
+
+  return [
+    text("title"),
+    text("instructions"),
+    optionalText("mediaReference"),
+    number("durationMinutes"),
+    text("frequency"),
+    body("dueDate").optional({ values: "null" }).isISO8601(),
+    body("completed").optional().isIn([true, false, "true", "false"]),
+  ];
+};
+
+// Dashboard
+router.get("/dashboard", getDashboard);
+
+// Bookings & schedule
+router.get("/bookings", listBookings);
+router.get("/bookings/:id", getBooking);
+router.post("/bookings/:id/approve", approveBooking);
+router.post(
+  "/bookings/:id/reject",
+  [body("reason").isString().trim().notEmpty()],
+  validate,
+  rejectBooking,
+);
+router.post(
+  "/bookings/:id/propose-time",
+  [body("proposedAt").isISO8601(), body("note").optional().isString()],
+  validate,
+  proposeTime,
+);
+router.get("/calendar", getCalendar);
+
+// My patients + clinical notes
+router.get("/patients", listPatients);
+router.get("/patients/:childId", getPatient);
+router.get("/patients/:childId/clinical-record", getClinicalRecord);
+router.get("/patients/:childId/notes", listNotes);
+router.post(
+  "/patients/:childId/notes",
+  [body("content").isString().trim().notEmpty()],
+  validate,
+  createNote,
+);
+
+// Activity creator
+router.get("/activities", listActivities);
+router.post(
+  "/patients/:childId/activities",
+  activityRules(true),
+  validate,
+  createActivity,
+);
+router.patch("/activities/:id", activityRules(false), validate, updateActivity);
+router.post("/activities/:id/retract", retractActivity);
+
+// Profile & availability
+router.get("/profile", getProfile);
+router.patch(
+  "/profile",
+  [
+    body("fullName").optional().isString().trim().notEmpty(),
+    body("specialty").optional().isString().trim().notEmpty(),
+    body("licenseNumber").optional({ values: "null" }).isString(),
+    body("phone").optional({ values: "null" }).isString(),
+    body("bio").optional({ values: "null" }).isString(),
+    body("email").optional().isEmail().normalizeEmail(),
+  ],
+  validate,
+  updateProfile,
+);
+router.get("/availability", getAvailability);
+router.put(
+  "/availability",
+  [
+    body("slots").isArray({ min: 1 }),
+    body("slots.*.dayOfWeek").isInt({ min: 0, max: 6 }).toInt(),
+    body("slots.*.startTime").matches(/^([01]\d|2[0-3]):[0-5]\d$/),
+    body("slots.*.endTime").matches(/^([01]\d|2[0-3]):[0-5]\d$/),
+  ],
+  validate,
+  putAvailability,
+);
+
+export default router;

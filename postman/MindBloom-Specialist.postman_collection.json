@@ -1,0 +1,380 @@
+{
+  "info": {
+    "_postman_id": "mindbloom-specialist-collection",
+    "name": "MindBloom Specialist Portal API",
+    "description": "Connect: MindBloom Local environment, run Auth > Login first (it saves the JWT into {{token}}). All other requests use the collection-level Bearer auth automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Consistent response envelope', function () {",
+          "  const body = pm.response.json();",
+          "  pm.expect(body).to.have.property('success');",
+          "  pm.expect(body).to.have.property('message');",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login (saves token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login returns JWT', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.token).to.be.a('string');",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.environment.set('token', pm.response.json().data.token);",
+                  "  console.log('JWT saved to environment variable: token');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{specialistEmail}}\",\n  \"password\": \"{{specialistPassword}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "POST /api/v1/auth/login. Returns data.token which is auto-saved to the environment."
+          },
+          "response": []
+        },
+        {
+          "name": "Get current specialist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/me",
+            "description": "GET /api/v1/auth/me — requires Bearer token."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Dashboard",
+      "item": [
+        {
+          "name": "Dashboard summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/dashboard",
+            "description": "GET /api/v1/specialist/dashboard"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Bookings & Schedule",
+      "item": [
+        {
+          "name": "List all bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/bookings",
+            "description": "GET /api/v1/specialist/bookings"
+          },
+          "response": []
+        },
+        {
+          "name": "List pending bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/bookings?status=PENDING",
+            "description": "GET /api/v1/specialist/bookings?status=PENDING"
+          },
+          "response": []
+        },
+        {
+          "name": "Get booking by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/bookings/{{bookingId}}",
+            "description": "GET /api/v1/specialist/bookings/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Approve pending booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/bookings/{{pendingBookingId}}/approve",
+            "description": "POST /api/v1/specialist/bookings/:id/approve"
+          },
+          "response": []
+        },
+        {
+          "name": "Reject booking (reason required)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Conflict with another session\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/bookings/{{rejectBookingId}}/reject",
+            "description": "POST /api/v1/specialist/bookings/:id/reject"
+          },
+          "response": []
+        },
+        {
+          "name": "Propose alternative time",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proposedAt\": \"2026-12-05T11:00:00.000Z\",\n  \"note\": \"Alternative time\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/bookings/{{pendingBookingId}}/propose-time",
+            "description": "POST /api/v1/specialist/bookings/:id/propose-time — proposal remains PENDING."
+          },
+          "response": []
+        },
+        {
+          "name": "Calendar (current month)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/calendar",
+            "description": "GET /api/v1/specialist/calendar — add ?from=YYYY-MM-DD&to=YYYY-MM-DD to filter."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. My Patients",
+      "item": [
+        {
+          "name": "List authorized patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients",
+            "description": "GET /api/v1/specialist/patients — only children with active consent + eligible appointment."
+          },
+          "response": []
+        },
+        {
+          "name": "Get patient detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}",
+            "description": "GET /api/v1/specialist/patients/:childId"
+          },
+          "response": []
+        },
+        {
+          "name": "Get clinical record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/clinical-record",
+            "description": "GET /api/v1/specialist/patients/:childId/clinical-record"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Clinical Notes",
+      "item": [
+        {
+          "name": "List notes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
+            "description": "GET /api/v1/specialist/patients/:childId/notes"
+          },
+          "response": []
+        },
+        {
+          "name": "Create note",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Follow-up: continue daily reading practice.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
+            "description": "POST /api/v1/specialist/patients/:childId/notes"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Activity Creator",
+      "item": [
+        {
+          "name": "List activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/activities",
+            "description": "GET /api/v1/specialist/activities — retracted activities are hidden."
+          },
+          "response": []
+        },
+        {
+          "name": "Create activity",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Emotion cards\",\n  \"instructions\": \"Name the feeling shown on each card.\",\n  \"mediaReference\": \"emotion-cards.pdf\",\n  \"durationMinutes\": 15,\n  \"frequency\": \"3 times per week\",\n  \"dueDate\": \"2026-12-01T18:00:00.000Z\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/activities",
+            "description": "POST /api/v1/specialist/patients/:childId/activities"
+          },
+          "response": []
+        },
+        {
+          "name": "Update activity",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completed\": true,\n  \"title\": \"Emotion cards (week 2)\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/activities/{{activityId}}",
+            "description": "PATCH /api/v1/specialist/activities/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Retract activity",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/activities/{{activityId}}/retract",
+            "description": "POST /api/v1/specialist/activities/:id/retract"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7. Profile & Availability",
+      "item": [
+        {
+          "name": "Get profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/profile",
+            "description": "GET /api/v1/specialist/profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"555-0199\",\n  \"bio\": \"Updated bio.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/profile",
+            "description": "PATCH /api/v1/specialist/profile"
+          },
+          "response": []
+        },
+        {
+          "name": "Get availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/availability",
+            "description": "GET /api/v1/specialist/availability"
+          },
+          "response": []
+        },
+        {
+          "name": "Replace availability",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slots\": [\n    { \"dayOfWeek\": 1, \"startTime\": \"09:00\", \"endTime\": \"17:00\" },\n    { \"dayOfWeek\": 2, \"startTime\": \"09:00\", \"endTime\": \"15:00\" }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/api/v1/specialist/availability",
+            "description": "PUT /api/v1/specialist/availability — replaces all slots. dayOfWeek: 0=Sunday ... 6=Saturday."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "8. Privacy checks (expected 403)",
+      "item": [
+        {
+          "name": "Revoked consent → CONSENT_REQUIRED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{revokedChildId}}/clinical-record",
+            "description": "Expected 403 with error.code = CONSENT_REQUIRED"
+          },
+          "response": []
+        },
+        {
+          "name": "Pending-only booking → NO_ELIGIBLE_APPOINTMENT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{pendingChildId}}/clinical-record",
+            "description": "Expected 403 with error.code = NO_ELIGIBLE_APPOINTMENT"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
