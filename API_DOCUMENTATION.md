@@ -69,7 +69,11 @@ Common error codes:
 | `NO_ELIGIBLE_APPOINTMENT` | 403 | No CONFIRMED/COMPLETED appointment for this child |
 | `NOT_FOUND` | 404 | Resource does not exist or is not owned by this specialist |
 | `INVALID_BOOKING_STATE` | 409 | Booking transition is not allowed |
-| `CONFLICT` | 409 | Unique field already in use |
+| `INVALID_ACTIVITY_STATE` | 409 | Activity is retracted and can no longer be changed |
+| `INVALID_BOOKING_REFERENCE` | 409 | Booking parent does not match the child's parent |
+| `BOOKING_CONFLICT` | 409 | Another confirmed booking overlaps this time |
+| `OUTSIDE_AVAILABILITY` | 409 | Slot is outside the specialist's configured availability |
+| `CONFLICT` | 409 | Unique field or time window already in use |
 | `INTERNAL_ERROR` | 500 | Unexpected server error |
 
 Except for `POST /api/v1/auth/login`, every endpoint requires:
@@ -85,7 +89,7 @@ A child is visible to a specialist only when **both** are true:
 1. Parental consent for that specialist is active.
 2. The specialist has a `CONFIRMED` or `COMPLETED` booking with the child.
 
-These checks are applied to patient list, patient detail, clinical record, notes, and activity endpoints. A revoked consent returns `403 CONSENT_REQUIRED`; a pending-only booking returns `403 NO_ELIGIBLE_APPOINTMENT`. Bookings and calendar endpoints are intentionally not filtered this way so that pending requests can still be reviewed.
+These checks are applied to the dashboard's upcoming appointments, patient list, patient detail, clinical record, notes, activity endpoints, and the telehealth meeting endpoint. A revoked consent returns `403 CONSENT_REQUIRED`; a pending-only booking returns `403 NO_ELIGIBLE_APPOINTMENT`. Bookings and calendar endpoints are intentionally not filtered this way so that pending requests can still be reviewed.
 
 ---
 
@@ -184,7 +188,7 @@ Response `200`:
 }
 ```
 
-Definitions: `todaySessions` = `CONFIRMED` bookings scheduled today; `activePatients` = authorized children (active consent + eligible appointment); `recentActivities` = latest 5 notes and non-retracted activities combined.
+Definitions: `todaySessions` = `CONFIRMED` bookings scheduled today; `activePatients` = authorized children (active consent + eligible appointment); `upcomingAppointments` is restricted to authorized children, so a child with revoked consent is never returned here; `recentActivities` = latest 5 notes and non-retracted activities combined.
 
 ---
 
@@ -238,7 +242,9 @@ Response `200` — single booking in the same shape as above. `404 NOT_FOUND` if
 
 ### POST `/api/v1/specialist/bookings/:id/approve`
 
-No request body. Allowed from `PENDING` or `RESCHEDULE_PENDING`; sets status to `CONFIRMED`.
+No request body. Allowed from `PENDING` or `RESCHEDULE_PENDING`; sets status to `CONFIRMED`. When approving a `RESCHEDULE_PENDING` booking, all of its pending proposals are marked `ACCEPTED`.
+
+Approval checks that the booking's parent matches the child's parent and that another `CONFIRMED` booking does not overlap within 30 minutes (`409 BOOKING_CONFLICT`). If the specialist has availability configured for that weekday, the time must fall inside one of the active windows (`409 OUTSIDE_AVAILABILITY`).
 
 Response `200` — updated booking. `409 INVALID_BOOKING_STATE` otherwise.
 
@@ -289,7 +295,44 @@ Response `200` — booking with `status: "RESCHEDULE_PENDING"`, updated `schedul
 }
 ```
 
-Alternative proposals always stay `PENDING` until a parent accepts them (parent acceptance is outside this portal's scope).
+Alternative proposals stay `PENDING` until this specialist approves the reschedule (which marks them `ACCEPTED`). Parent-side acceptance is outside this portal's scope. The proposed time is also checked against existing confirmed bookings and configured availability.
+
+### POST `/api/v1/specialist/bookings/:id/complete`
+
+Request body (optional):
+
+```json
+{
+  "note": "Session completed; continue daily reading practice."
+}
+```
+
+Allowed only from `CONFIRMED`. Stores `completedAt` (server time) and `completionNote`, and sets status to `COMPLETED`.
+
+Response `200` — updated booking. `409 INVALID_BOOKING_STATE` for any other status.
+
+### GET `/api/v1/specialist/bookings/:id/meeting`
+
+Prepares (or returns) the Jitsi meeting room for a `CONFIRMED` booking with active parental consent. The room name is deterministic: `mindbloom-<bookingId>`; it is stored on the booking the first time this endpoint is called.
+
+Response `200`:
+
+```json
+{
+  "success": true,
+  "data": {
+    "bookingId": "booking-1",
+    "status": "CONFIRMED",
+    "domain": "meet.jit.si",
+    "roomName": "mindbloom-booking-1",
+    "jwt": null,
+    "joinUrl": "https://meet.jit.si/mindbloom-booking-1"
+  },
+  "message": "Request completed successfully"
+}
+```
+
+`jwt` is `null` unless `JITSI_APP_ID` and `JITSI_APP_SECRET` are configured; when both are set, a one-hour HS256 Jitsi token is returned. Revoked consent returns `403 CONSENT_REQUIRED`; a non-confirmed booking or mismatched parent returns `403 NO_ELIGIBLE_APPOINTMENT`. Starting a new meeting is blocked this way, but an already-open room is not terminated by the backend.
 
 ### GET `/api/v1/specialist/calendar`
 
@@ -431,7 +474,10 @@ Response `200` — this specialist's notes for an authorized child, newest first
       "id": "note-1",
       "childId": "child-1",
       "specialistId": "spec-1",
+      "bookingId": "booking-1",
+      "booking": { "id": "booking-1", "status": "CONFIRMED", "scheduledAt": "2026-11-19T08:00:00.000Z", "completedAt": null },
       "content": "Liam showed steady progress in expressive language.",
+      "recommendation": "Continue daily reading practice.",
       "createdAt": "2026-11-17T14:00:00.000Z",
       "updatedAt": "2026-11-17T14:00:00.000Z"
     }
@@ -446,9 +492,13 @@ Request body:
 
 ```json
 {
-  "content": "Follow-up: continue daily reading practice."
+  "content": "Follow-up: continue daily reading practice.",
+  "bookingId": "booking-1",
+  "recommendation": "Continue daily reading practice."
 }
 ```
+
+`content` is required. `bookingId` is optional; when provided it must belong to this child/specialist and be `CONFIRMED` or `COMPLETED`, otherwise `403 NO_ELIGIBLE_APPOINTMENT`. When omitted, the most recent eligible appointment is linked automatically. `recommendation` is optional.
 
 Response `201` — created note in the same shape. Creating a note for a child whose consent is revoked returns `403 CONSENT_REQUIRED`.
 
@@ -456,7 +506,7 @@ Response `201` — created note in the same shape. Creating a note for a child w
 
 ## 6. Activity Creator
 
-Activity fields: `title`, `instructions`, optional `mediaReference`, `durationMinutes`, `frequency`, optional `dueDate`, `completed`.
+Activity fields: `title`, `instructions`, optional `category` (default `GENERAL`), optional `mediaReference`, `durationMinutes`, `frequency`, optional `dueDate`, optional `status` (`ASSIGNED` / `IN_PROGRESS` / `COMPLETED` / `RETRACTED`), `completed`, `completedAt`, and `source` (default `SPECIALIST`). Retracted activities are hidden from the list.
 
 ### GET `/api/v1/specialist/activities`
 
@@ -495,14 +545,17 @@ Request body:
 {
   "title": "Emotion cards",
   "instructions": "Name the feeling shown on each card.",
+  "category": "SOCIAL_EMOTIONAL",
   "mediaReference": "emotion-cards.pdf",
   "durationMinutes": 15,
   "frequency": "3 times per week",
-  "dueDate": "2026-12-01T18:00:00.000Z"
+  "dueDate": "2026-12-01T18:00:00.000Z",
+  "status": "ASSIGNED",
+  "source": "SPECIALIST"
 }
 ```
 
-`mediaReference` and `dueDate` are optional; `completed` defaults to `false`.
+`mediaReference`, `category`, `source`, `status` and `dueDate` are optional. `completed` defaults to `false`; sending `completed: true` or `status: "COMPLETED"` also sets `completedAt` to the server time.
 
 Response `201` — created activity (same shape as list item, without `child`).
 
@@ -517,11 +570,11 @@ Request body — any subset of the activity fields:
 }
 ```
 
-Response `200` — updated activity. `400 VALIDATION_ERROR` when no updatable field is provided.
+Response `200` — updated activity. `400 VALIDATION_ERROR` when no updatable field is provided; `409 INVALID_ACTIVITY_STATE` if the activity is already retracted.
 
 ### POST `/api/v1/specialist/activities/:id/retract`
 
-No request body. Sets `retractedAt`; retracted activities are hidden from the list.
+No request body. Sets `retractedAt` and `status: "RETRACTED"`; retracted activities are hidden from the list and can no longer be updated or retracted again.
 
 Response `200` — updated activity with a non-null `retractedAt`.
 
@@ -554,14 +607,14 @@ Response `200`:
 {
   "success": true,
   "data": [
-    { "id": "slot-1", "specialistId": "spec-1", "dayOfWeek": 1, "startTime": "09:00", "endTime": "17:00" },
-    { "id": "slot-2", "specialistId": "spec-1", "dayOfWeek": 2, "startTime": "09:00", "endTime": "17:00" }
+    { "id": "slot-1", "specialistId": "spec-1", "dayOfWeek": 1, "startTime": "09:00", "endTime": "17:00", "status": "ACTIVE", "lockedUntil": null },
+    { "id": "slot-1b", "specialistId": "spec-1", "dayOfWeek": 1, "startTime": "17:30", "endTime": "19:00", "status": "ACTIVE", "lockedUntil": null }
   ],
   "message": "Request completed successfully"
 }
 ```
 
-`dayOfWeek`: `0` = Sunday … `6` = Saturday. Times use `HH:mm` (24-hour).
+`dayOfWeek`: `0` = Sunday … `6` = Saturday. Times use `HH:mm` (24-hour). Multiple non-overlapping windows per weekday are allowed.
 
 ### PUT `/api/v1/specialist/availability`
 
@@ -571,17 +624,59 @@ Replaces all slots. Request body:
 {
   "slots": [
     { "dayOfWeek": 1, "startTime": "09:00", "endTime": "17:00" },
+    { "dayOfWeek": 1, "startTime": "17:30", "endTime": "19:00" },
     { "dayOfWeek": 2, "startTime": "09:00", "endTime": "15:00" }
   ]
 }
 ```
 
-Rules: at least one slot, unique days, `startTime < endTime`.
+Rules: at least one slot, `startTime < endTime`, and no two slots on the same weekday may overlap (`409 CONFLICT`).
 
 Response `200` — the new slot list.
 
+### POST `/api/v1/specialist/availability`
+
+Creates one slot. Request body:
+
+```json
+{
+  "dayOfWeek": 3,
+  "startTime": "09:00",
+  "endTime": "12:00",
+  "status": "ACTIVE",
+  "lockedUntil": null
+}
+```
+
+Response `201` — the created slot. Overlaps an existing window → `409 CONFLICT`.
+
+### PATCH `/api/v1/specialist/availability/:id`
+
+Updates any subset of `dayOfWeek`, `startTime`, `endTime`, `status`, `lockedUntil`.
+
+```json
+{
+  "endTime": "13:00",
+  "status": "INACTIVE"
+}
+```
+
+Response `200` — the updated slot. `404 NOT_FOUND` when the slot is not owned by this specialist; `409 CONFLICT` on overlap.
+
+### DELETE `/api/v1/specialist/availability/:id`
+
+Response `200`: `{ "id": "slot-1", "deleted": true }`.
+
 ---
 
-## Not implemented
+## 8. Telehealth configuration
 
-Telehealth has no endpoints. Video calls are a frontend placeholder; no live video or Jitsi integration is included.
+Telehealth uses an external Jitsi room; no video infrastructure is built in this backend. Configure:
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `JITSI_DOMAIN` | Domain used in `domain` and `joinUrl` | `meet.jit.si` |
+| `JITSI_APP_ID` | Jitsi/JaaS app ID for signed JWTs | empty (no JWT) |
+| `JITSI_APP_SECRET` | Secret used to sign the one-hour JWT | empty (no JWT) |
+
+Use `GET /api/v1/specialist/bookings/:id/meeting` to obtain the React-SDK-compatible `domain`, `roomName`, `jwt` and `joinUrl`. With public `meet.jit.si`, `jwt` is `null`; with a self-hosted app, set both app variables to receive a signed token.

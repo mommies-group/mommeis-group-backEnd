@@ -2,6 +2,8 @@ import prisma from "../config/database.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
+const ELIGIBLE_STATUSES = ["CONFIRMED", "COMPLETED"];
+
 export const listPatients = asyncHandler(async (req, res) => {
   const authorizedChildIds = await getAuthorizedChildIds(req.specialist.id);
 
@@ -44,6 +46,9 @@ export const getClinicalRecord = asyncHandler(async (req, res) => {
       }),
       prisma.clinicalNote.findMany({
         where: { childId: child.id, specialistId: req.specialist.id },
+        include: {
+          booking: { select: { id: true, status: true, scheduledAt: true, completedAt: true } },
+        },
         orderBy: { createdAt: "desc" },
       }),
     ]);
@@ -69,6 +74,9 @@ export const listNotes = asyncHandler(async (req, res) => {
 
   const notes = await prisma.clinicalNote.findMany({
     where: { childId: req.params.childId, specialistId: req.specialist.id },
+    include: {
+      booking: { select: { id: true, status: true, scheduledAt: true, completedAt: true } },
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -78,11 +86,38 @@ export const listNotes = asyncHandler(async (req, res) => {
 export const createNote = asyncHandler(async (req, res) => {
   await requirePatientAccess(req.specialist.id, req.params.childId);
 
+  let bookingId = req.body.bookingId || null;
+  if (bookingId) {
+    const booking = await prisma.booking.findFirst({
+      where: {
+        id: bookingId,
+        childId: req.params.childId,
+        specialistId: req.specialist.id,
+        status: { in: ELIGIBLE_STATUSES },
+      },
+      select: { id: true },
+    });
+    if (!booking) throw new AppError(403, "NO_ELIGIBLE_APPOINTMENT");
+  } else {
+    const booking = await prisma.booking.findFirst({
+      where: {
+        childId: req.params.childId,
+        specialistId: req.specialist.id,
+        status: { in: ELIGIBLE_STATUSES },
+      },
+      select: { id: true },
+      orderBy: { scheduledAt: "desc" },
+    });
+    bookingId = booking?.id || null;
+  }
+
   const note = await prisma.clinicalNote.create({
     data: {
       childId: req.params.childId,
       specialistId: req.specialist.id,
+      bookingId,
       content: req.body.content.trim(),
+      recommendation: req.body.recommendation?.trim() || null,
     },
   });
 

@@ -71,8 +71,8 @@ async function main() {
   await prisma.booking.createMany({
     data: [
       { id: "booking-1", specialistId: "spec-1", childId: "child-1", parentId: "parent-1", status: "CONFIRMED", requestedAt: at(-3, 9), scheduledAt: at(0, 10), reason: "Follow-up session" },
-      { id: "booking-2", specialistId: "spec-1", childId: "child-2", parentId: "parent-2", status: "COMPLETED", requestedAt: at(-10, 11), scheduledAt: at(-1, 14), reason: "Assessment review" },
-      { id: "booking-3", specialistId: "spec-1", childId: "child-4", parentId: "parent-4", status: "PENDING", requestedAt: at(-1, 9), scheduledAt: at(2, 11), reason: "Initial consultation request" },
+      { id: "booking-2", specialistId: "spec-1", childId: "child-2", parentId: "parent-2", status: "COMPLETED", requestedAt: at(-10, 11), scheduledAt: at(-1, 14), reason: "Assessment review", completedAt: at(-1, 14, 30), completionNote: "Assessment reviewed with parent." },
+      { id: "booking-3", specialistId: "spec-1", childId: "child-4", parentId: "parent-4", status: "PENDING", requestedAt: at(-1, 9), scheduledAt: at(4, 11), reason: "Initial consultation request" },
       { id: "booking-4", specialistId: "spec-1", childId: "child-1", parentId: "parent-1", status: "RESCHEDULE_PENDING", requestedAt: at(-2, 13), scheduledAt: at(3, 15), reason: "Reschedule request" },
       { id: "booking-5", specialistId: "spec-1", childId: "child-3", parentId: "parent-3", status: "CONFIRMED", requestedAt: at(-5, 10), scheduledAt: at(0, 15, 30), reason: "Progress review" },
       { id: "booking-6", specialistId: "spec-1", childId: "child-2", parentId: "parent-2", status: "REJECTED", requestedAt: at(-12, 8), scheduledAt: at(-7, 10), reason: "Additional session", rejectionReason: "Specialist unavailable that week" },
@@ -82,7 +82,7 @@ async function main() {
   await prisma.bookingProposal.createMany({
     data: [
       { id: "proposal-1", bookingId: "booking-4", proposedAt: at(3, 15), note: "Would Thursday afternoon work?", status: "PENDING", createdAt: at(-1, 12) },
-      { id: "proposal-2", bookingId: "booking-3", proposedAt: at(2, 11), note: "Alternative slot offered", status: "PENDING", createdAt: at(-1, 15) },
+      { id: "proposal-2", bookingId: "booking-3", proposedAt: at(4, 11), note: "Alternative slot offered", status: "PENDING", createdAt: at(-1, 15) },
     ],
   });
 
@@ -127,25 +127,26 @@ async function main() {
 
   await prisma.clinicalNote.createMany({
     data: [
-      { id: "note-1", childId: "child-1", specialistId: "spec-1", content: "Liam showed steady progress in expressive language. Parent reports improved confidence at preschool.", createdAt: at(-2, 16) },
-      { id: "note-2", childId: "child-2", specialistId: "spec-1", content: "Mia completed the assessment calmly. Fine motor skills are within expected range.", createdAt: at(-4, 16) },
-      { id: "note-3", childId: "child-3", specialistId: "spec-1", content: "Noah required extra transitions support during the session.", createdAt: at(-1, 16) },
+      { id: "note-1", childId: "child-1", specialistId: "spec-1", bookingId: "booking-1", content: "Liam showed steady progress in expressive language. Parent reports improved confidence at preschool.", recommendation: "Continue daily reading practice.", createdAt: at(-2, 16) },
+      { id: "note-2", childId: "child-2", specialistId: "spec-1", bookingId: "booking-2", content: "Mia completed the assessment calmly. Fine motor skills are within expected range.", recommendation: "Repeat the shape-sorting warm-up twice weekly.", createdAt: at(-4, 16) },
+      { id: "note-3", childId: "child-3", specialistId: "spec-1", bookingId: "booking-5", content: "Noah required extra transitions support during the session.", createdAt: at(-1, 16) },
     ],
   });
 
   await prisma.activity.createMany({
     data: [
-      { id: "activity-1", childId: "child-1", specialistId: "spec-1", title: "Daily reading practice", instructions: "Read together for 10 minutes and discuss two pictures.", mediaReference: "storybook.pdf", durationMinutes: 10, frequency: "Daily", dueDate: at(7, 18), completed: true, createdAt: at(-3, 12) },
-      { id: "activity-2", childId: "child-1", specialistId: "spec-1", title: "Emotion cards", instructions: "Name the feeling shown on each card and describe a time you felt that way.", mediaReference: null, durationMinutes: 15, frequency: "3 times per week", dueDate: at(5, 18), completed: false, createdAt: at(-1, 12) },
-      { id: "activity-3", childId: "child-2", specialistId: "spec-1", title: "Shape sorting warm-up", instructions: "Sort the shapes into matching groups without hints.", mediaReference: "shapes.png", durationMinutes: 12, frequency: "Twice weekly", dueDate: at(6, 18), completed: false, createdAt: at(-2, 12) },
-      { id: "activity-4", childId: "child-3", specialistId: "spec-1", title: "Transition timer", instructions: "Use a visual timer before each activity change.", mediaReference: null, durationMinutes: 5, frequency: "Daily", dueDate: at(4, 18), completed: false, createdAt: at(-1, 13) },
-      { id: "activity-5", childId: "child-1", specialistId: "spec-1", title: "Old breathing exercise", instructions: "Superseded by emotion cards.", mediaReference: null, durationMinutes: 5, frequency: "Daily", dueDate: at(-1, 18), completed: false, retractedAt: at(-1, 14), createdAt: at(-5, 12) },
+      { id: "activity-1", childId: "child-1", specialistId: "spec-1", title: "Daily reading practice", instructions: "Read together for 10 minutes and discuss two pictures.", category: "LANGUAGE", mediaReference: "storybook.pdf", durationMinutes: 10, frequency: "Daily", dueDate: at(7, 18), status: "COMPLETED", completed: true, completedAt: at(-2, 12), source: "SPECIALIST", createdAt: at(-3, 12) },
+      { id: "activity-2", childId: "child-1", specialistId: "spec-1", title: "Emotion cards", instructions: "Name the feeling shown on each card and describe a time you felt that way.", category: "SOCIAL_EMOTIONAL", mediaReference: null, durationMinutes: 15, frequency: "3 times per week", dueDate: at(5, 18), status: "ASSIGNED", completed: false, source: "SPECIALIST", createdAt: at(-1, 12) },
+      { id: "activity-3", childId: "child-2", specialistId: "spec-1", title: "Shape sorting warm-up", instructions: "Sort the shapes into matching groups without hints.", category: "COGNITIVE", mediaReference: "shapes.png", durationMinutes: 12, frequency: "Twice weekly", dueDate: at(6, 18), status: "IN_PROGRESS", completed: false, source: "SPECIALIST", createdAt: at(-2, 12) },
+      { id: "activity-4", childId: "child-3", specialistId: "spec-1", title: "Transition timer", instructions: "Use a visual timer before each activity change.", category: "BEHAVIOR", mediaReference: null, durationMinutes: 5, frequency: "Daily", dueDate: at(4, 18), status: "ASSIGNED", completed: false, source: "SPECIALIST", createdAt: at(-1, 13) },
+      { id: "activity-5", childId: "child-1", specialistId: "spec-1", title: "Old breathing exercise", instructions: "Superseded by emotion cards.", category: "WELLBEING", mediaReference: null, durationMinutes: 5, frequency: "Daily", dueDate: at(-1, 18), status: "RETRACTED", completed: false, source: "SPECIALIST", retractedAt: at(-1, 14), createdAt: at(-5, 12) },
     ],
   });
 
   await prisma.availabilitySlot.createMany({
     data: [
       ...[1, 2, 3, 4, 5].map((dayOfWeek) => ({ id: `slot-${dayOfWeek}`, specialistId: "spec-1", dayOfWeek, startTime: "09:00", endTime: "17:00" })),
+      { id: "slot-1b", specialistId: "spec-1", dayOfWeek: 1, startTime: "17:30", endTime: "19:00" },
       { id: "slot-6", specialistId: "spec-1", dayOfWeek: 6, startTime: "10:00", endTime: "14:00" },
     ],
   });

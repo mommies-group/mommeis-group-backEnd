@@ -9,9 +9,11 @@ const BOOKING_STATUSES = [
   "COMPLETED",
 ];
 
+const SESSION_MINUTES = 30;
+
 const bookingInclude = {
   child: {
-    select: { id: true, firstName: true, lastName: true, dateOfBirth: true },
+    select: { id: true, firstName: true, lastName: true, dateOfBirth: true, parentId: true },
   },
   parent: { select: { id: true, fullName: true, email: true } },
   proposals: { orderBy: { createdAt: "desc" } },
@@ -23,9 +25,49 @@ const findBooking = (id, specialistId) =>
     include: bookingInclude,
   });
 
+const assertBookingIntegrity = (booking) => {
+  if (booking.parentId !== booking.child.parentId) {
+    throw new AppError(409, "INVALID_BOOKING_REFERENCE");
+  }
+};
+
 const assertCanTransition = (booking) => {
   if (!["PENDING", "RESCHEDULE_PENDING"].includes(booking.status)) {
     throw new AppError(409, "INVALID_BOOKING_STATE");
+  }
+};
+
+const assertNoDoubleBooking = async (specialistId, scheduledAt, excludeBookingId) => {
+  if (!scheduledAt) return;
+
+  const windowMs = SESSION_MINUTES * 60 * 1000;
+  const conflicting = await prisma.booking.findFirst({
+    where: {
+      specialistId,
+      id: { not: excludeBookingId },
+      status: "CONFIRMED",
+      scheduledAt: {
+        gte: new Date(scheduledAt.getTime() - windowMs),
+        lte: new Date(scheduledAt.getTime() + windowMs),
+      },
+    },
+    select: { id: true },
+  });
+
+  if (conflicting) throw new AppError(409, "BOOKING_CONFLICT");
+
+  const dayOfWeek = scheduledAt.getDay();
+  const time = `${String(scheduledAt.getHours()).padStart(2, "0")}:${String(
+    scheduledAt.getMinutes(),
+  ).padStart(2, "0")}`;
+
+  const slots = await prisma.availabilitySlot.findMany({
+    where: { specialistId, dayOfWeek, status: "ACTIVE" },
+    select: { startTime: true, endTime: true },
+  });
+
+  if (slots.length > 0 && !slots.some((slot) => time >= slot.startTime && time < slot.endTime)) {
+    throw new AppError(409, "OUTSIDE_AVAILABILITY");
   }
 };
 
@@ -70,12 +112,27 @@ export const getBooking = asyncHandler(async (req, res) => {
 export const approveBooking = asyncHandler(async (req, res) => {
   const booking = await findBooking(req.params.id, req.specialist.id);
   if (!booking) throw new AppError(404, "NOT_FOUND");
+  assertBookingIntegrity(booking);
   assertCanTransition(booking);
+  await assertNoDoubleBooking(req.specialist.id, booking.scheduledAt, booking.id);
 
-  await prisma.booking.update({
-    where: { id: booking.id },
-    data: { status: "CONFIRMED", rejectionReason: null },
-  });
+  const operations = [
+    prisma.booking.update({
+      where: { id: booking.id },
+      data: { status: "CONFIRMED", rejectionReason: null },
+    }),
+  ];
+
+  if (booking.status === "RESCHEDULE_PENDING") {
+    operations.push(
+      prisma.bookingProposal.updateMany({
+        where: { bookingId: booking.id, status: "PENDING" },
+        data: { status: "ACCEPTED" },
+      }),
+    );
+  }
+
+  await prisma.$transaction(operations);
 
   sendSuccess(res, await findBooking(booking.id, req.specialist.id));
 });
@@ -83,6 +140,7 @@ export const approveBooking = asyncHandler(async (req, res) => {
 export const rejectBooking = asyncHandler(async (req, res) => {
   const booking = await findBooking(req.params.id, req.specialist.id);
   if (!booking) throw new AppError(404, "NOT_FOUND");
+  assertBookingIntegrity(booking);
   assertCanTransition(booking);
 
   await prisma.booking.update({
@@ -104,10 +162,13 @@ export const proposeTime = asyncHandler(async (req, res) => {
 
   const booking = await findBooking(req.params.id, req.specialist.id);
   if (!booking) throw new AppError(404, "NOT_FOUND");
+  assertBookingIntegrity(booking);
 
   if (!["PENDING", "CONFIRMED", "RESCHEDULE_PENDING"].includes(booking.status)) {
     throw new AppError(409, "INVALID_BOOKING_STATE");
   }
+
+  await assertNoDoubleBooking(req.specialist.id, proposedAt, booking.id);
 
   await prisma.$transaction([
     prisma.booking.update({
@@ -123,6 +184,27 @@ export const proposeTime = asyncHandler(async (req, res) => {
       },
     }),
   ]);
+
+  sendSuccess(res, await findBooking(booking.id, req.specialist.id));
+});
+
+export const completeBooking = asyncHandler(async (req, res) => {
+  const booking = await findBooking(req.params.id, req.specialist.id);
+  if (!booking) throw new AppError(404, "NOT_FOUND");
+  assertBookingIntegrity(booking);
+
+  if (booking.status !== "CONFIRMED") {
+    throw new AppError(409, "INVALID_BOOKING_STATE");
+  }
+
+  await prisma.booking.update({
+    where: { id: booking.id },
+    data: {
+      status: "COMPLETED",
+      completedAt: new Date(),
+      completionNote: req.body.note?.trim() || null,
+    },
+  });
 
   sendSuccess(res, await findBooking(booking.id, req.specialist.id));
 });

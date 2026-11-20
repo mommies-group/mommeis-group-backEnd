@@ -2,6 +2,38 @@ import prisma from "../config/database.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
 const PROFILE_FIELDS = ["fullName", "specialty", "licenseNumber", "phone", "bio", "email"];
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+const assertValidSlot = (slot) => {
+  if (!Number.isInteger(slot.dayOfWeek) || slot.dayOfWeek < 0 || slot.dayOfWeek > 6) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+  if (!TIME_PATTERN.test(slot.startTime) || !TIME_PATTERN.test(slot.endTime)) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+  if (slot.startTime >= slot.endTime) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+};
+
+const assertNoOverlap = (slots) => {
+  const byDay = new Map();
+  for (const slot of slots) {
+    const list = byDay.get(slot.dayOfWeek) || [];
+    if (
+      list.some(
+        (other) => slot.startTime < other.endTime && other.startTime < slot.endTime,
+      )
+    ) {
+      throw new AppError(409, "CONFLICT");
+    }
+    list.push(slot);
+    byDay.set(slot.dayOfWeek, list);
+  }
+};
+
+const findOwnedSlot = (id, specialistId) =>
+  prisma.availabilitySlot.findFirst({ where: { id, specialistId } });
 
 export const getProfile = asyncHandler(async (req, res) => {
   sendSuccess(res, req.specialist);
@@ -41,24 +73,16 @@ export const updateProfile = asyncHandler(async (req, res) => {
 export const getAvailability = asyncHandler(async (req, res) => {
   const slots = await prisma.availabilitySlot.findMany({
     where: { specialistId: req.specialist.id },
-    orderBy: { dayOfWeek: "asc" },
+    orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }],
   });
   sendSuccess(res, slots);
 });
 
 export const putAvailability = asyncHandler(async (req, res) => {
   const slots = req.body.slots;
-  const days = slots.map((slot) => slot.dayOfWeek);
 
-  if (new Set(days).size !== days.length) {
-    throw new AppError(400, "VALIDATION_ERROR");
-  }
-
-  for (const slot of slots) {
-    if (slot.startTime >= slot.endTime) {
-      throw new AppError(400, "VALIDATION_ERROR");
-    }
-  }
+  for (const slot of slots) assertValidSlot(slot);
+  assertNoOverlap(slots);
 
   await prisma.$transaction([
     prisma.availabilitySlot.deleteMany({ where: { specialistId: req.specialist.id } }),
@@ -68,13 +92,83 @@ export const putAvailability = asyncHandler(async (req, res) => {
         dayOfWeek: slot.dayOfWeek,
         startTime: slot.startTime,
         endTime: slot.endTime,
+        status: slot.status || "ACTIVE",
       })),
     }),
   ]);
 
   const updated = await prisma.availabilitySlot.findMany({
     where: { specialistId: req.specialist.id },
-    orderBy: { dayOfWeek: "asc" },
+    orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }],
   });
   sendSuccess(res, updated);
+});
+
+export const createAvailabilitySlot = asyncHandler(async (req, res) => {
+  const slot = {
+    dayOfWeek: req.body.dayOfWeek,
+    startTime: req.body.startTime,
+    endTime: req.body.endTime,
+  };
+  assertValidSlot(slot);
+
+  const existing = await prisma.availabilitySlot.findMany({
+    where: { specialistId: req.specialist.id },
+    select: { dayOfWeek: true, startTime: true, endTime: true },
+  });
+  assertNoOverlap([...existing, slot]);
+
+  const created = await prisma.availabilitySlot.create({
+    data: {
+      specialistId: req.specialist.id,
+      dayOfWeek: slot.dayOfWeek,
+      startTime: slot.startTime,
+      endTime: slot.endTime,
+      status: req.body.status || "ACTIVE",
+      lockedUntil: req.body.lockedUntil ? new Date(req.body.lockedUntil) : null,
+    },
+  });
+
+  sendSuccess(res, created, 201);
+});
+
+export const updateAvailabilitySlot = asyncHandler(async (req, res) => {
+  const slot = await findOwnedSlot(req.params.id, req.specialist.id);
+  if (!slot) throw new AppError(404, "NOT_FOUND");
+
+  const next = {
+    dayOfWeek: req.body.dayOfWeek ?? slot.dayOfWeek,
+    startTime: req.body.startTime ?? slot.startTime,
+    endTime: req.body.endTime ?? slot.endTime,
+  };
+  assertValidSlot(next);
+
+  const existing = await prisma.availabilitySlot.findMany({
+    where: { specialistId: req.specialist.id, id: { not: slot.id } },
+    select: { dayOfWeek: true, startTime: true, endTime: true },
+  });
+  assertNoOverlap([...existing, next]);
+
+  const updated = await prisma.availabilitySlot.update({
+    where: { id: slot.id },
+    data: {
+      dayOfWeek: next.dayOfWeek,
+      startTime: next.startTime,
+      endTime: next.endTime,
+      ...(req.body.status !== undefined ? { status: req.body.status } : {}),
+      ...(req.body.lockedUntil !== undefined
+        ? { lockedUntil: req.body.lockedUntil ? new Date(req.body.lockedUntil) : null }
+        : {}),
+    },
+  });
+
+  sendSuccess(res, updated);
+});
+
+export const deleteAvailabilitySlot = asyncHandler(async (req, res) => {
+  const slot = await findOwnedSlot(req.params.id, req.specialist.id);
+  if (!slot) throw new AppError(404, "NOT_FOUND");
+
+  await prisma.availabilitySlot.delete({ where: { id: slot.id } });
+  sendSuccess(res, { id: slot.id, deleted: true });
 });

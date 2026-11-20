@@ -2,6 +2,7 @@ import { Router } from "express";
 import { body } from "express-validator";
 import {
   approveBooking,
+  completeBooking,
   getBooking,
   getCalendar,
   listBookings,
@@ -15,6 +16,7 @@ import {
   updateActivity,
 } from "../controllers/activity.controller.js";
 import { getDashboard } from "../controllers/dashboard.controller.js";
+import { getMeetingInfo } from "../controllers/meeting.controller.js";
 import {
   createNote,
   getClinicalRecord,
@@ -23,9 +25,12 @@ import {
   listPatients,
 } from "../controllers/patient.controller.js";
 import {
+  createAvailabilitySlot,
+  deleteAvailabilitySlot,
   getAvailability,
   getProfile,
   putAvailability,
+  updateAvailabilitySlot,
   updateProfile,
 } from "../controllers/profile.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
@@ -49,11 +54,25 @@ const activityRules = (required) => {
   return [
     text("title"),
     text("instructions"),
+    optionalText("category"),
+    optionalText("source"),
     optionalText("mediaReference"),
     number("durationMinutes"),
     text("frequency"),
     body("dueDate").optional({ values: "null" }).isISO8601(),
+    body("status").optional().isIn(["ASSIGNED", "IN_PROGRESS", "COMPLETED"]),
     body("completed").optional().isIn([true, false, "true", "false"]),
+  ];
+};
+
+const slotRules = (single) => {
+  const field = (chain) => (single ? chain : chain.optional());
+  return [
+    field(body("dayOfWeek").isInt({ min: 0, max: 6 }).toInt()),
+    field(body("startTime").matches(/^([01]\d|2[0-3]):[0-5]\d$/)),
+    field(body("endTime").matches(/^([01]\d|2[0-3]):[0-5]\d$/)),
+    body("status").optional().isIn(["ACTIVE", "INACTIVE"]),
+    body("lockedUntil").optional({ values: "null" }).isISO8601(),
   ];
 };
 
@@ -76,6 +95,13 @@ router.post(
   validate,
   proposeTime,
 );
+router.post(
+  "/bookings/:id/complete",
+  [body("note").optional().isString()],
+  validate,
+  completeBooking,
+);
+router.get("/bookings/:id/meeting", getMeetingInfo);
 router.get("/calendar", getCalendar);
 
 // My patients + clinical notes
@@ -85,7 +111,11 @@ router.get("/patients/:childId/clinical-record", getClinicalRecord);
 router.get("/patients/:childId/notes", listNotes);
 router.post(
   "/patients/:childId/notes",
-  [body("content").isString().trim().notEmpty()],
+  [
+    body("content").isString().trim().notEmpty(),
+    body("bookingId").optional({ values: "null" }).isString(),
+    body("recommendation").optional({ values: "null" }).isString(),
+  ],
   validate,
   createNote,
 );
@@ -128,5 +158,8 @@ router.put(
   validate,
   putAvailability,
 );
+router.post("/availability", slotRules(true), validate, createAvailabilitySlot);
+router.patch("/availability/:id", slotRules(false), validate, updateAvailabilitySlot);
+router.delete("/availability/:id", deleteAvailabilitySlot);
 
 export default router;

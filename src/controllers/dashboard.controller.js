@@ -24,6 +24,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
       prisma.booking.findMany({
         where: {
           specialistId,
+          childId: { in: authorizedChildIds },
           status: { in: ["CONFIRMED", "RESCHEDULE_PENDING"] },
           scheduledAt: { gte: new Date() },
         },
