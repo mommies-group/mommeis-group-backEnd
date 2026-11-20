@@ -1,4 +1,5 @@
 import prisma from "../config/database.js";
+import { BOOKING_STATUS_ENUM, withBookingStatus } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
 const BOOKING_STATUSES = [
@@ -100,13 +101,13 @@ export const listBookings = asyncHandler(async (req, res) => {
     orderBy: { requestedAt: "desc" },
   });
 
-  sendSuccess(res, bookings);
+  sendSuccess(res, bookings.map(withBookingStatus));
 });
 
 export const getBooking = asyncHandler(async (req, res) => {
   const booking = await findBooking(req.params.id, req.specialist.id);
   if (!booking) throw new AppError(404, "NOT_FOUND");
-  sendSuccess(res, booking);
+  sendSuccess(res, withBookingStatus(booking));
 });
 
 export const approveBooking = asyncHandler(async (req, res) => {
@@ -134,7 +135,7 @@ export const approveBooking = asyncHandler(async (req, res) => {
 
   await prisma.$transaction(operations);
 
-  sendSuccess(res, await findBooking(booking.id, req.specialist.id));
+  sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));
 });
 
 export const rejectBooking = asyncHandler(async (req, res) => {
@@ -151,7 +152,7 @@ export const rejectBooking = asyncHandler(async (req, res) => {
     },
   });
 
-  sendSuccess(res, await findBooking(booking.id, req.specialist.id));
+  sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));
 });
 
 export const proposeTime = asyncHandler(async (req, res) => {
@@ -185,7 +186,7 @@ export const proposeTime = asyncHandler(async (req, res) => {
     }),
   ]);
 
-  sendSuccess(res, await findBooking(booking.id, req.specialist.id));
+  sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));
 });
 
 export const completeBooking = asyncHandler(async (req, res) => {
@@ -206,7 +207,7 @@ export const completeBooking = asyncHandler(async (req, res) => {
     },
   });
 
-  sendSuccess(res, await findBooking(booking.id, req.specialist.id));
+  sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));
 });
 
 export const getCalendar = asyncHandler(async (req, res) => {
@@ -238,6 +239,7 @@ export const getCalendar = asyncHandler(async (req, res) => {
     events: bookings.map((booking) => ({
       id: booking.id,
       status: booking.status,
+      statusEnum: BOOKING_STATUS_ENUM,
       scheduledAt: booking.scheduledAt,
       child: booking.child,
     })),

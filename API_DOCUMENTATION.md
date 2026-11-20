@@ -55,6 +55,29 @@ Error:
 }
 ```
 
+### Status enum arrays
+
+Any response object that contains a `status` field also contains a sibling `statusEnum` array with every value accepted for that field. This applies to:
+
+| Response object | `statusEnum` values |
+| --- | --- |
+| Booking, calendar event, dashboard appointment, meeting info | `PENDING`, `CONFIRMED`, `REJECTED`, `RESCHEDULE_PENDING`, `COMPLETED` |
+| Booking proposal (nested in a booking) | `PENDING`, `ACCEPTED`, `DECLINED` |
+| Activity | `ASSIGNED`, `IN_PROGRESS`, `COMPLETED`, `RETRACTED` |
+| Availability slot | `ACTIVE`, `INACTIVE` |
+
+Example:
+
+```json
+{
+  "id": "booking-1",
+  "status": "CONFIRMED",
+  "statusEnum": ["PENDING", "CONFIRMED", "REJECTED", "RESCHEDULE_PENDING", "COMPLETED"]
+}
+```
+
+Nested statuses are covered too: a clinical note's `booking.statusEnum`, a booking's `proposals[].statusEnum`, and a booking's `slot.statusEnum`.
+
 Common error codes:
 
 | Code | HTTP | Meaning |

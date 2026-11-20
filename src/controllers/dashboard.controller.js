@@ -1,5 +1,6 @@
 import prisma from "../config/database.js";
 import { getAuthorizedChildIds } from "../utils/access.js";
+import { BOOKING_STATUS_ENUM } from "../utils/enums.js";
 import { asyncHandler, sendSuccess } from "../utils/response.js";
 
 export const getDashboard = asyncHandler(async (req, res) => {
@@ -85,6 +86,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
     upcomingAppointments: upcomingAppointments.map((booking) => ({
       id: booking.id,
       status: booking.status,
+      statusEnum: BOOKING_STATUS_ENUM,
       scheduledAt: booking.scheduledAt,
       child: booking.child,
     })),

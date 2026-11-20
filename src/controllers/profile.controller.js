@@ -1,4 +1,5 @@
 import prisma from "../config/database.js";
+import { withAvailabilityStatus } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
 const PROFILE_FIELDS = ["fullName", "specialty", "licenseNumber", "phone", "bio", "email"];
@@ -75,7 +76,7 @@ export const getAvailability = asyncHandler(async (req, res) => {
     where: { specialistId: req.specialist.id },
     orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }],
   });
-  sendSuccess(res, slots);
+  sendSuccess(res, slots.map(withAvailabilityStatus));
 });
 
 export const putAvailability = asyncHandler(async (req, res) => {
@@ -101,7 +102,7 @@ export const putAvailability = asyncHandler(async (req, res) => {
     where: { specialistId: req.specialist.id },
     orderBy: [{ dayOfWeek: "asc" }, { startTime: "asc" }],
   });
-  sendSuccess(res, updated);
+  sendSuccess(res, updated.map(withAvailabilityStatus));
 });
 
 export const createAvailabilitySlot = asyncHandler(async (req, res) => {
@@ -129,7 +130,7 @@ export const createAvailabilitySlot = asyncHandler(async (req, res) => {
     },
   });
 
-  sendSuccess(res, created, 201);
+  sendSuccess(res, withAvailabilityStatus(created), 201);
 });
 
 export const updateAvailabilitySlot = asyncHandler(async (req, res) => {
@@ -162,7 +163,7 @@ export const updateAvailabilitySlot = asyncHandler(async (req, res) => {
     },
   });
 
-  sendSuccess(res, updated);
+  sendSuccess(res, withAvailabilityStatus(updated));
 });
 
 export const deleteAvailabilitySlot = asyncHandler(async (req, res) => {

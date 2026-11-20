@@ -1,4 +1,5 @@
 import prisma from "../config/database.js";
+import { BOOKING_STATUS_ENUM } from "../utils/enums.js";
 import { buildMeetingInfo, buildRoomName } from "../utils/jitsi.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
@@ -41,6 +42,7 @@ export const getMeetingInfo = asyncHandler(async (req, res) => {
   sendSuccess(res, {
     bookingId: booking.id,
     status: booking.status,
+    statusEnum: BOOKING_STATUS_ENUM,
     ...meeting,
   });
 });

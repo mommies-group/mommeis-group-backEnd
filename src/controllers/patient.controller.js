@@ -1,5 +1,6 @@
 import prisma from "../config/database.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
+import { withNoteStatuses } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
 const ELIGIBLE_STATUSES = ["CONFIRMED", "COMPLETED"];
@@ -65,7 +66,7 @@ export const getClinicalRecord = asyncHandler(async (req, res) => {
     observations,
     assessments,
     triageHistory: triageRecords,
-    clinicalNotes: notes,
+    clinicalNotes: notes.map(withNoteStatuses),
   });
 });
 
@@ -80,7 +81,7 @@ export const listNotes = asyncHandler(async (req, res) => {
     orderBy: { createdAt: "desc" },
   });
 
-  sendSuccess(res, notes);
+  sendSuccess(res, notes.map(withNoteStatuses));
 });
 
 export const createNote = asyncHandler(async (req, res) => {

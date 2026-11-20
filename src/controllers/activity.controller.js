@@ -1,5 +1,6 @@
 import prisma from "../config/database.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
+import { withActivityStatus } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
 const ACTIVITY_FIELDS = [
@@ -69,7 +70,7 @@ export const listActivities = asyncHandler(async (req, res) => {
     orderBy: { createdAt: "desc" },
   });
 
-  sendSuccess(res, activities);
+  sendSuccess(res, activities.map(withActivityStatus));
 });
 
 export const createActivity = asyncHandler(async (req, res) => {
@@ -86,7 +87,7 @@ export const createActivity = asyncHandler(async (req, res) => {
     },
   });
 
-  sendSuccess(res, activity, 201);
+  sendSuccess(res, withActivityStatus(activity), 201);
 });
 
 export const updateActivity = asyncHandler(async (req, res) => {
@@ -100,7 +101,10 @@ export const updateActivity = asyncHandler(async (req, res) => {
     throw new AppError(400, "VALIDATION_ERROR");
   }
 
-  sendSuccess(res, await prisma.activity.update({ where: { id: activity.id }, data }));
+  sendSuccess(
+    res,
+    withActivityStatus(await prisma.activity.update({ where: { id: activity.id }, data })),
+  );
 });
 
 export const retractActivity = asyncHandler(async (req, res) => {
@@ -111,9 +115,11 @@ export const retractActivity = asyncHandler(async (req, res) => {
 
   sendSuccess(
     res,
-    await prisma.activity.update({
-      where: { id: activity.id },
-      data: { retractedAt: new Date(), status: "RETRACTED" },
-    }),
+    withActivityStatus(
+      await prisma.activity.update({
+        where: { id: activity.id },
+        data: { retractedAt: new Date(), status: "RETRACTED" },
+      }),
+    ),
   );
 });
