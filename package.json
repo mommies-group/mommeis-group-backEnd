@@ -1,7 +1,7 @@
 {
   "name": "mindbloom-specialist-backend",
   "version": "1.0.0",
-  "description": "MindBloom Specialist Portal backend (prototype)",
+  "description": "MindBloom backend (Specialist Portal + Mother Portal MVP)",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

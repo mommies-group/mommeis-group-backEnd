@@ -27,13 +27,14 @@ export const getClinicalRecord = asyncHandler(async (req, res) => {
   const child = await requirePatientAccess(req.specialist.id, req.params.childId);
   if (!child) throw new AppError(404, "NOT_FOUND");
 
-  const [milestones, observations, assessments, triageRecords, notes] =
+  const [childMilestones, observations, assessments, triageRecords, notes] =
     await Promise.all([
-      prisma.milestone.findMany({
+      prisma.childMilestone.findMany({
         where: { childId: child.id },
-        orderBy: { achievedAt: "asc" },
+        include: { milestone: true },
+        orderBy: [{ achievedAt: "asc" }, { createdAt: "asc" }],
       }),
-      prisma.motherObservation.findMany({
+      prisma.behaviorObservation.findMany({
         where: { childId: child.id },
         orderBy: { observedAt: "desc" },
       }),
@@ -54,12 +55,25 @@ export const getClinicalRecord = asyncHandler(async (req, res) => {
       }),
     ]);
 
+  const milestones = childMilestones.map((item) => ({
+    id: item.id,
+    milestoneId: item.milestoneId,
+    title: item.milestone.title,
+    description: item.milestone.description,
+    domain: item.milestone.domain,
+    achieved: item.achieved,
+    achievedAt: item.achievedAt,
+    notes: item.notes,
+  }));
+
   sendSuccess(res, {
     child: {
       id: child.id,
       firstName: child.firstName,
       lastName: child.lastName,
       dateOfBirth: child.dateOfBirth,
+      gender: child.gender,
+      photoUrl: child.photoUrl,
     },
     parent: child.parent,
     milestones,

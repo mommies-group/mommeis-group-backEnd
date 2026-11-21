@@ -56,3 +56,81 @@
 
 - `postman/MindBloom-Specialist.postman_collection.json` — 9 folders، 34 request
 - `postman/MindBloom-Local.postman_environment.json` — 17 environment variable
+
+---
+
+# MindBloom Mother Portal — Postman Operations Table
+
+كل الـ 50 request الموجودين في `postman/MindBloom-Mother.postman_collection.json`.
+
+> الـ endpoints العامة (Register / Login / Health) لا محتاجة توكن. باقي الـ mother endpoints محتاجة `Authorization: Bearer {{motherToken}}`. الـ negative tests بتستخدم `{{secondMotherToken}}` أو `{{specialistToken}}`.
+
+| # | المجموعة | نوع العملية | Method | Endpoint | Body / Query | ملاحظة |
+|---|---|---|---|---|---|---|
+| 1 | Public | Health / Read | `GET` | `{{baseUrl}}/` | — | رسالة ترحيب عامة |
+| 2 | Public | Health / Read | `GET` | `{{baseUrl}}/api/health` | — | Health check عام |
+| 3 | Mother Auth | Auth / Create token | `POST` | `/api/v1/auth/mother/register` | `{ fullName, email, password, phone }` | بيحفظ `{{motherToken}}` + `{{motherId}}` |
+| 4 | Mother Auth | Auth / Create token | `POST` | `/api/v1/auth/mother/login` | `{ email, password }` | بيحفظ `{{motherToken}}` + `{{motherId}}` |
+| 5 | Mother Auth | Auth / Create token | `POST` | `/api/v1/auth/mother/login` | `{ email: secondMotherEmail, password }` | بيحفظ `{{secondMotherToken}}` للـ isolation tests |
+| 6 | Mother Auth | Read / Auth | `GET` | `/api/v1/auth/mother/me` | — | بيانات الأم الحالية بدون `passwordHash` |
+| 7 | Mother Auth | Auth / Negative | `POST` | `/api/v1/auth/mother/login` | كلمة سر غلط | متوقع `401 INVALID_CREDENTIALS` |
+| 8 | Children | Read / List | `GET` | `/api/v1/mother/children` | — | أطفال الأم بس + `age` محسوب |
+| 9 | Children | Create | `POST` | `/api/v1/mother/children` | `{ fullName, birthDate, gender, photoUrl }` | بيحفظ `{{newChildId}}` و `{{childId}}` |
+| 10 | Children | Read / Detail | `GET` | `/api/v1/mother/children/{{childId}}` | — | تفاصيل طفل + `_count` |
+| 11 | Children | Update | `PATCH` | `/api/v1/mother/children/{{childId}}` | `{ firstName, gender }` | تحديث جزئي |
+| 12 | Children | Read / Negative | `GET` | `/api/v1/mother/children/{{secondMotherChildId}}` | — | متوقع `404 NOT_FOUND` |
+| 13 | Children | Delete | `DELETE` | `/api/v1/mother/children/{{newChildId}}` | — | بس لو مفيش dependent records |
+| 14 | Milestones | Read / List | `GET` | `/api/v1/mother/milestones` | — | الـ catalog العام |
+| 15 | Milestones | Read / Filter | `GET` | `/api/v1/mother/milestones?domain=LANGUAGE&ageMonths=48&search=words` | `domain`, `ageMonths`, `search` | فلترة الـ catalog |
+| 16 | Milestones | Read / Child | `GET` | `/api/v1/mother/children/child-1/milestones` | — | إنجازات الطفل + `summary` |
+| 17 | Milestones | Update / Upsert | `PUT` | `/api/v1/mother/children/child-1/milestones/{{milestoneId}}` | `{ achieved, achievedAt, notes }` | تحديد تاريخ الإنجاز |
+| 18 | Milestones | Update / Upsert | `PATCH` | `/api/v1/mother/children/child-1/milestones/{{milestoneId}}` | `{ achieved: false }` | إلغاء الإنجاز |
+| 19 | Observations | Create | `POST` | `/api/v1/mother/children/child-1/observations` | `{ category, content, observedAt }` | بيحفظ `{{observationId}}` |
+| 20 | Observations | Read / List | `GET` | `/api/v1/mother/children/child-1/observations?category=SOCIAL&page=1&limit=10` | `category`, `from`, `to`, `page`, `limit` | الأحدث أولاً + pagination |
+| 21 | Observations | Read / Detail | `GET` | `/api/v1/mother/observations/{{observationId}}` | — | تفاصيل ملاحظة |
+| 22 | Observations | Read / Negative | `GET` | `/api/v1/mother/observations/{{observationId}}` | `secondMotherToken` | متوقع `404 NOT_FOUND` |
+| 23 | Specialists | Read / List | `GET` | `/api/v1/mother/specialists` | — | دليل عام بدون بيانات حساسة |
+| 24 | Specialists | Read / Filter | `GET` | `/api/v1/mother/specialists?specialty=Speech&page=1&limit=20` | `specialty`, `search`, `verificationStatus` | فلترة بالتخصص |
+| 25 | Specialists | Read / Detail | `GET` | `/api/v1/mother/specialists/spec-1` | — | البروفايل + `availability` |
+| 26 | Specialists | Read / Slots | `GET` | `/api/v1/mother/specialists/spec-1/slots?from={{slotsFrom}}&to={{slotsTo}}&durationMinutes=30` | `from`, `to`, `durationMinutes` | بيحفظ أول slot في `{{slotStartAt}}` |
+| 27 | Appointments | Create | `POST` | `/api/v1/mother/appointments` | `{ childId, specialistId, scheduledAt: {{slotStartAt}}, durationMinutes, consultationType, reason }` | بيحفظ `{{appointmentId}}`؛ منع double booking |
+| 28 | Appointments | Create / Negative | `POST` | `/api/v1/mother/appointments` | نفس الـ slot | متوقع `409 BOOKING_CONFLICT` |
+| 29 | Appointments | Read / List | `GET` | `/api/v1/mother/appointments/upcoming` | — | الحجوزات النشطة المستقبلية بس |
+| 30 | Appointments | Read / History | `GET` | `/api/v1/mother/appointments/history?page=1&limit=10` | `page`, `limit` | الأحدث أولاً + pagination |
+| 31 | Appointments | Read / Detail | `GET` | `/api/v1/mother/appointments/{{appointmentId}}` | — | specialist + child + proposals |
+| 32 | Appointments | Read / Negative | `GET` | `/api/v1/mother/appointments/{{appointmentId}}` | `secondMotherToken` | متوقع `404 NOT_FOUND` |
+| 33 | Appointments | Cancel | `POST` | `/api/v1/mother/appointments/{{appointmentId}}/cancel` | `{ reason }` | بيضبط `CANCELLED` + `cancelledAt` |
+| 34 | Appointments | Cancel / Negative | `POST` | `/api/v1/mother/appointments/{{appointmentId}}/cancel` | `{ reason }` | متوقع `409 INVALID_BOOKING_STATE` |
+| 35 | Consent | Auth (specialist) | `POST` | `/api/v1/auth/login` | `{ specialistEmail, specialistPassword }` | بيحفظ `{{specialistToken}}` لاختبار الـ revoke |
+| 36 | Consent | Read / List | `GET` | `/api/v1/mother/children/child-1/consents` | — | كل الـ consents including revoked |
+| 37 | Consent | Create | `POST` | `/api/v1/mother/children/child-1/consents` | `{ specialistId: spec-4 }` | بيحفظ `{{consentId}}` |
+| 38 | Consent | Create / Negative | `POST` | `/api/v1/mother/children/child-1/consents` | `{ specialistId: spec-4 }` | متوقع `409 CONSENT_ALREADY_ACTIVE` |
+| 39 | Consent | Revoke | `DELETE` | `/api/v1/mother/children/child-1/consents/{{consentId}}` | — | `isActive=false` + `revokedAt` |
+| 40 | Consent | Revoke | `DELETE` | `/api/v1/mother/children/child-1/consents/consent-1` | — | إلغاء consent الأخصائي الأساسي |
+| 41 | Consent | Read / Negative | `GET` | `/api/v1/specialist/patients/child-1/clinical-record` | `specialistToken` | متوقع `403 CONSENT_REQUIRED` فوراً |
+| 42 | Consent | Create / Restore | `POST` | `/api/v1/mother/children/child-1/consents` | `{ specialistId: spec-1 }` | إعادة تفعيل consent الأخصائي |
+| 43 | Consent | Read / Restore check | `GET` | `/api/v1/specialist/patients/child-1/clinical-record` | `specialistToken` | متوقع `200` بعد الإعادة |
+| 44 | Consent | Create / Negative | `POST` | `/api/v1/mother/children/child-1/consents` | `secondMotherToken` | متوقع `404 NOT_FOUND` |
+| 45 | Activities | Read / List | `GET` | `/api/v1/mother/activities?page=1&limit=20` | `status`, `category`, `childId`, `page`, `limit` | كل مهام أطفال الأم |
+| 46 | Activities | Read / Child | `GET` | `/api/v1/mother/children/child-1/activities?page=1&limit=20` | `status`, `category`, `page`, `limit` | مهام طفل واحد |
+| 47 | Activities | Read / Detail | `GET` | `/api/v1/mother/activities/assignment-2` | — | بيحفظ `{{assignmentId}}` |
+| 48 | Activities | Complete | `POST` | `/api/v1/mother/activities/assignment-2/complete` | — | `COMPLETED` + `completedAt` |
+| 49 | Activities | Complete / Idempotent | `POST` | `/api/v1/mother/activities/assignment-2/complete` | — | متوقع `200` (idempotent) |
+| 50 | Activities | Complete / Negative | `POST` | `/api/v1/mother/activities/assignment-2/complete` | `secondMotherToken` | متوقع `404 NOT_FOUND` |
+
+## ملخص Mother Portal حسب نوع العملية
+
+| نوع العملية | العدد | مثال |
+|---|---:|---|
+| Read / List / Detail / Filter | 20 | `GET /children`, `GET /specialists/:id/slots` |
+| Create | 10 | Register، login، observation، booking، consent |
+| Update (PATCH / PUT / POST-action) | 12 | milestone، cancel، complete، re-grant |
+| Delete | 3 | child، consent ×2 |
+| Privacy / ownership negative checks | 7 | `404` cross-mother، `409` conflict، `403` consent |
+| Health | 2 | `GET /`, `GET /api/health` |
+
+## ملفات Postman الإضافية
+
+- `postman/MindBloom-Mother.postman_collection.json` — 9 folders، 50 request
+- `postman/MindBloom-Mother.postman_environment.json` — 29 environment variable
+- التفاصيل الكاملة: `MOTHER_API_DOCUMENTATION.md`

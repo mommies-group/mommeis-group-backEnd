@@ -1,0 +1,1838 @@
+{
+  "info": {
+    "_postman_id": "mindbloom-mother-collection",
+    "name": "MindBloom Mother Portal API",
+    "description": "Complete Mother Portal MVP collection. Import MindBloom-Mother.postman_environment.json, then run 1. Mother Authentication > Login mother first. The JWT is saved into {{motherToken}} and inherited by all protected requests. Seeded IDs (child-1, spec-1, ms-6, assignment-2) exist after `npm run db:seed`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{motherToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Consistent response envelope', function () {",
+          "  const body = pm.response.json();",
+          "  pm.expect(body).to.have.property('success');",
+          "  pm.expect(body).to.have.property('message');",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Public",
+      "item": [
+        {
+          "name": "Welcome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/",
+            "description": "GET / — public welcome message.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/health",
+            "description": "GET /api/health — public health check.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. Mother Authentication",
+      "item": [
+        {
+          "name": "Register mother (saves token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/mother/register",
+            "description": "POST /api/v1/auth/mother/register — public. Saves data.token into {{motherToken}} and data.mother.id into {{motherId}}. Use a unique {{newMotherEmail}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"{{newMotherName}}\",\n  \"email\": \"{{newMotherEmail}}\",\n  \"password\": \"{{motherPassword}}\",\n  \"phone\": \"555-0199\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Registration returns a JWT', function () {",
+                  "  pm.expect(pm.response.json().data.token).to.be.a('string');",
+                  "  pm.expect(pm.response.json().data.mother).to.not.have.property('passwordHash');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.environment.set('motherToken', data.token);",
+                  "  pm.environment.set('motherId', data.mother.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login mother (saves token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/mother/login",
+            "description": "POST /api/v1/auth/mother/login — public. Saves data.token into {{motherToken}} and data.mother.id into {{motherId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{motherEmail}}\",\n  \"password\": \"{{motherPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Login returns a JWT and hides the password hash', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.token).to.be.a('string');",
+                  "  pm.expect(data.mother).to.not.have.property('passwordHash');",
+                  "  pm.expect(data.mother.email).to.eql(pm.environment.get('motherEmail'));",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.environment.set('motherToken', data.token);",
+                  "  pm.environment.set('motherId', data.mother.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login second mother (saves token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/mother/login",
+            "description": "POST /api/v1/auth/mother/login — saves a second mother's JWT into {{secondMotherToken}} for ownership-isolation checks.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{secondMotherEmail}}\",\n  \"password\": \"{{secondMotherPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.environment.set('secondMotherToken', pm.response.json().data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get current mother",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/mother/me",
+            "description": "GET /api/v1/auth/mother/me — current mother profile (no password hash)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Mother profile is safe', function () {",
+                  "  const mother = pm.response.json().data;",
+                  "  pm.expect(mother).to.not.have.property('passwordHash');",
+                  "  pm.expect(mother.id).to.eql(pm.environment.get('motherId'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login mother with wrong password (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/mother/login",
+            "description": "Expected 401 INVALID_CREDENTIALS.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{motherEmail}}\",\n  \"password\": \"not-the-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(401);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Invalid credentials code', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('INVALID_CREDENTIALS');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Children",
+      "item": [
+        {
+          "name": "List children",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children",
+            "description": "GET /api/v1/mother/children — only this mother's children, with computed age."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Children include computed age', function () {",
+                  "  const children = pm.response.json().data;",
+                  "  pm.expect(children).to.be.an('array');",
+                  "  pm.expect(children.every((child) => child.age && Number.isInteger(child.age.years))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create child (saves childId)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children",
+            "description": "POST /api/v1/mother/children — saves data.id into {{newChildId}} and {{childId}} for later requests.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"{{newChildName}}\",\n  \"birthDate\": \"{{newChildBirthDate}}\",\n  \"gender\": \"FEMALE\",\n  \"photoUrl\": \"https://example.test/child.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('newChildId', pm.response.json().data.id);",
+                  "  pm.environment.set('childId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get child",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/{{childId}}",
+            "description": "GET /api/v1/mother/children/:childId — owned child detail with counts."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update child",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/{{childId}}",
+            "description": "PATCH /api/v1/mother/children/:childId — partial update.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"{{updatedChildFirstName}}\",\n  \"gender\": \"MALE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read another mother's child (negative)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/{{secondMotherChildId}}",
+            "description": "Expected 404 NOT_FOUND — child-2 belongs to the second mother.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{motherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Ownership is enforced', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete created child",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/{{newChildId}}",
+            "description": "DELETE /api/v1/mother/children/:childId — only allowed when the child has no dependent records."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Developmental Milestones",
+      "item": [
+        {
+          "name": "Milestone catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/milestones",
+            "description": "GET /api/v1/mother/milestones — global active catalog."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Catalog is not empty', function () {",
+                  "  pm.expect(pm.response.json().data.length).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Milestone catalog filtered",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/milestones?domain=LANGUAGE&ageMonths=48&search=words",
+            "description": "GET /api/v1/mother/milestones?domain=&ageMonths=&search= — filters the catalog."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Child milestone progress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/milestones",
+            "description": "GET /api/v1/mother/children/:childId/milestones — catalog joined with the child's achievement state and a summary."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Summary is present', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.summary).to.include.keys('total', 'achieved', 'pending');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark milestone achieved",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/milestones/{{milestoneId}}",
+            "description": "PUT /api/v1/mother/children/:childId/milestones/:milestoneId — upserts the child's achievement.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"achieved\": true,\n  \"achievedAt\": \"{{achievedAt}}\",\n  \"notes\": \"Reached during play.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Milestone marked achieved', function () {",
+                  "  pm.expect(pm.response.json().data.achieved).to.eql(true);",
+                  "  pm.expect(pm.response.json().data.achievedAt).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unmark milestone",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/milestones/{{milestoneId}}",
+            "description": "PATCH — same upsert endpoint; achieving state can be reverted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"achieved\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Milestone unmarked', function () {",
+                  "  pm.expect(pm.response.json().data.achieved).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Behavior Observations",
+      "item": [
+        {
+          "name": "Create observation (saves observationId)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/observations",
+            "description": "POST /api/v1/mother/children/:childId/observations — category and observation date are optional.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"SOCIAL\",\n  \"content\": \"Shared toys with a friend without prompting.\",\n  \"observedAt\": \"{{observationAt}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('observationId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List observations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/observations?category=SOCIAL&page=1&limit=10",
+            "description": "GET /api/v1/mother/children/:childId/observations?category=&from=&to=&page=&limit= — newest first."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Pagination metadata', function () {",
+                  "  pm.expect(pm.response.json().data.pagination).to.include.keys('page', 'limit', 'total', 'totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get observation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/observations/{{observationId}}",
+            "description": "GET /api/v1/mother/observations/:observationId — ownership checked through the child."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read another mother's observation (negative)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/observations/{{observationId}}",
+            "description": "Expected 404 NOT_FOUND.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondMotherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Observation ownership is enforced', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Specialist Directory",
+      "item": [
+        {
+          "name": "List specialists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/specialists",
+            "description": "GET /api/v1/mother/specialists — public directory (no email/password), with verificationStatusEnum."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Directory is public-safe', function () {",
+                  "  const items = pm.response.json().data.items;",
+                  "  pm.expect(items.length).to.be.above(0);",
+                  "  pm.expect(items.every((item) => !('passwordHash' in item) && !('email' in item))).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter specialists by specialty",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/specialists?specialty=Speech&page=1&limit=20",
+            "description": "GET /?specialty=&search=&verificationStatus=&page=&limit="
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get specialist",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/specialists/spec-1",
+            "description": "GET /api/v1/mother/specialists/:specialistId — profile plus availability windows."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Availability included', function () {",
+                  "  pm.expect(pm.response.json().data.availability).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get available slots (saves slotStartAt)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/specialists/spec-1/slots?from={{slotsFrom}}&to={{slotsTo}}&durationMinutes=30",
+            "description": "GET /api/v1/mother/specialists/:specialistId/slots?from=&to=&durationMinutes= — generated from recurring availability minus active bookings. Saves the first slot start into {{slotStartAt}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Slots are returned', function () {",
+                  "  pm.expect(pm.response.json().data.slots).to.be.an('array');",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  const slots = pm.response.json().data.slots;",
+                  "  if (slots.length) pm.environment.set('slotStartAt', slots[0].startAt);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Appointments",
+      "item": [
+        {
+          "name": "Book appointment (saves appointmentId)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/appointments",
+            "description": "POST /api/v1/mother/appointments — serializable transaction prevents double booking. Run 'Get available slots' first to fill {{slotStartAt}}. Saves data.id into {{appointmentId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"childId\": \"child-1\",\n  \"specialistId\": \"spec-1\",\n  \"scheduledAt\": \"{{slotStartAt}}\",\n  \"durationMinutes\": 30,\n  \"consultationType\": \"ONLINE\",\n  \"reason\": \"Mother portal booking\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Booking status contract', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.statusEnum).to.include('CANCELLED');",
+                  "  pm.expect(data.statusEnum).to.include('NO_SHOW');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('appointmentId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Double-book same slot (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/appointments",
+            "description": "Expected 409 BOOKING_CONFLICT.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"childId\": \"child-1\",\n  \"specialistId\": \"spec-1\",\n  \"scheduledAt\": \"{{slotStartAt}}\",\n  \"durationMinutes\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(409);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Conflict code', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('BOOKING_CONFLICT');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upcoming appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/upcoming",
+            "description": "GET /api/v1/mother/appointments/upcoming — active statuses only, soonest first."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Appointment history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/history?page=1&limit=10",
+            "description": "GET /api/v1/mother/appointments/history?page=&limit= — newest first, paginated."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('History is paginated', function () {",
+                  "  pm.expect(pm.response.json().data.pagination).to.include.keys('page', 'limit', 'total', 'totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get appointment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/{{appointmentId}}",
+            "description": "GET /api/v1/mother/appointments/:id — includes specialist, child summary and proposals."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read another mother's appointment (negative)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/{{appointmentId}}",
+            "description": "Expected 404 NOT_FOUND.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondMotherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Appointment ownership is enforced', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/{{appointmentId}}/cancel",
+            "description": "POST /api/v1/mother/appointments/:id/cancel — sets CANCELLED, cancelledAt and reason.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Schedule changed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Appointment cancelled', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.status).to.eql('CANCELLED');",
+                  "  pm.expect(data.cancelledAt).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel twice (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/appointments/{{appointmentId}}/cancel",
+            "description": "Expected 409 INVALID_BOOKING_STATE.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Again\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(409);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Invalid transition code', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('INVALID_BOOKING_STATE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Consent Management",
+      "item": [
+        {
+          "name": "Login specialist (for consent checks)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Public specialist login; saves {{specialistToken}} to verify consent revocation immediately.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{specialistEmail}}\",\n  \"password\": \"{{specialistPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.environment.set('specialistToken', pm.response.json().data.token);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List consents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents",
+            "description": "GET /api/v1/mother/children/:childId/consents — sharing is disabled by default; only explicit grants are active."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Grant consent (saves consentId)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents",
+            "description": "POST /api/v1/mother/children/:childId/consents — explicitly activates sharing with one specialist.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialistId\": \"spec-4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "  pm.environment.set('consentId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Grant duplicate consent (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents",
+            "description": "Expected 409 CONSENT_ALREADY_ACTIVE.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialistId\": \"spec-4\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(409);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Duplicate consent code', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('CONSENT_ALREADY_ACTIVE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke granted consent",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents/{{consentId}}",
+            "description": "DELETE /api/v1/mother/children/:childId/consents/:consentId — sets isActive=false and revokedAt."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Consent revoked', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.isActive).to.eql(false);",
+                  "  pm.expect(data.revokedAt).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoke spec-1 consent (consent-1)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents/consent-1",
+            "description": "Revokes the seeded consent used by the specialist portal, proving revocation takes effect immediately."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Seeded consent revoked', function () {",
+                  "  pm.expect(pm.response.json().data.isActive).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Specialist access blocked after revoke (negative)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/child-1/clinical-record",
+            "description": "Expected 403 CONSENT_REQUIRED.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{specialistToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(403);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Consent gate code', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('CONSENT_REQUIRED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Re-grant spec-1 consent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents",
+            "description": "Restores the seeded consent so the specialist collection still works.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialistId\": \"spec-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Consent re-granted', function () {",
+                  "  pm.expect(pm.response.json().data.isActive).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Specialist access restored",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/child-1/clinical-record",
+            "description": "Expected 200 after re-granting consent.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{specialistToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cross-mother consent grant (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/consents",
+            "description": "Expected 404 NOT_FOUND — child-1 is not owned by the second mother.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialistId\": \"spec-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondMotherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Consent ownership is enforced', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8. Assigned Activities",
+      "item": [
+        {
+          "name": "List assigned activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/activities?page=1&limit=20",
+            "description": "GET /api/v1/mother/activities?status=&category=&childId=&page=&limit= — only assignments for this mother's children; retracted hidden."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Activities are flattened and scoped', function () {",
+                  "  const items = pm.response.json().data.items;",
+                  "  pm.expect(items.every((item) => item.title && item.activityId)).to.eql(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List child activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/children/child-1/activities?page=1&limit=20",
+            "description": "GET /api/v1/mother/children/:childId/activities?status=&category= — assignments for one child."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get assigned activity (saves assignmentId)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/activities/assignment-2",
+            "description": "GET /api/v1/mother/activities/:id — assignment plus its Activity catalog record."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.environment.set('assignmentId', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complete activity (saves completedAt)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/activities/assignment-2/complete",
+            "description": "POST /api/v1/mother/activities/:id/complete — sets COMPLETED, completed=true and completedAt. The Activity and ActivityAssignment records stay separate."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Activity completed', function () {",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.status).to.eql('COMPLETED');",
+                  "  pm.expect(data.completedAt).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complete activity again (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/activities/assignment-2/complete",
+            "description": "Expected 200 — reconsidering an already completed assignment is a no-op."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cross-mother activity completion (negative)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/activities/assignment-2/complete",
+            "description": "Expected 404 NOT_FOUND.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondMotherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);",
+                  "pm.test('Consistent response envelope', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body).to.have.property('success');",
+                  "  pm.expect(body).to.have.property('message');",
+                  "});",
+                  "pm.test('Activity ownership is enforced', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
         orderBy: { createdAt: "desc" },
         take: 5,
       }),
-      prisma.activity.findMany({
+      prisma.activityAssignment.findMany({
         where: {
           specialistId,
           childId: { in: authorizedChildIds },
@@ -53,7 +53,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
         },
         select: {
           id: true,
-          title: true,
+          activity: { select: { title: true } },
           createdAt: true,
           child: { select: { firstName: true, lastName: true } },
         },
@@ -72,7 +72,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
     ...activities.map((activity) => ({
       id: activity.id,
       type: "ACTIVITY",
-      title: activity.title,
+      title: activity.activity.title,
       createdAt: activity.createdAt,
     })),
   ]

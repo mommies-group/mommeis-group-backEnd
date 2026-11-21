@@ -62,6 +62,7 @@ const activityRules = (required) => {
     body("dueDate").optional({ values: "null" }).isISO8601(),
     body("status").optional().isIn(["ASSIGNED", "IN_PROGRESS", "COMPLETED"]),
     body("completed").optional().isIn([true, false, "true", "false"]),
+    body("activityId").optional({ values: "null" }).isString().trim().notEmpty(),
   ];
 };
 

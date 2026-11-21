@@ -44,6 +44,8 @@ export async function requirePatientAccess(specialistId, childId) {
 
   return prisma.child.findUnique({
     where: { id: childId },
-    include: { parent: true },
+    include: {
+      parent: { select: { id: true, fullName: true, email: true, phone: true } },
+    },
   });
 }

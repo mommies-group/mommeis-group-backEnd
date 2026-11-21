@@ -1,20 +1,26 @@
 import prisma from "../config/database.js";
-import { BOOKING_STATUS_ENUM, withBookingStatus } from "../utils/enums.js";
+import {
+  ACTIVE_BOOKING_STATUSES,
+  BOOKING_STATUS_ENUM,
+  withBookingStatus,
+} from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
 
-const BOOKING_STATUSES = [
-  "PENDING",
-  "CONFIRMED",
-  "REJECTED",
-  "RESCHEDULE_PENDING",
-  "COMPLETED",
-];
+const BOOKING_STATUSES = BOOKING_STATUS_ENUM;
 
 const SESSION_MINUTES = 30;
 
 const bookingInclude = {
   child: {
-    select: { id: true, firstName: true, lastName: true, dateOfBirth: true, parentId: true },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      dateOfBirth: true,
+      gender: true,
+      photoUrl: true,
+      parentId: true,
+    },
   },
   parent: { select: { id: true, fullName: true, email: true } },
   proposals: { orderBy: { createdAt: "desc" } },
@@ -46,7 +52,7 @@ const assertNoDoubleBooking = async (specialistId, scheduledAt, excludeBookingId
     where: {
       specialistId,
       id: { not: excludeBookingId },
-      status: "CONFIRMED",
+      status: { in: ACTIVE_BOOKING_STATUSES },
       scheduledAt: {
         gte: new Date(scheduledAt.getTime() - windowMs),
         lte: new Date(scheduledAt.getTime() + windowMs),
@@ -225,7 +231,7 @@ export const getCalendar = asyncHandler(async (req, res) => {
     where: {
       specialistId: req.specialist.id,
       scheduledAt: { gte: from, lte: to },
-      status: { not: "REJECTED" },
+      status: { notIn: ["REJECTED", "CANCELLED", "NO_SHOW"] },
     },
     include: {
       child: { select: { id: true, firstName: true, lastName: true } },

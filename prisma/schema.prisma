@@ -14,6 +14,8 @@ enum BookingStatus {
   REJECTED
   RESCHEDULE_PENDING
   COMPLETED
+  CANCELLED
+  NO_SHOW
 }
 
 enum ProposalStatus {
@@ -29,73 +31,112 @@ enum ActivityStatus {
   RETRACTED
 }
 
+enum ConsultationType {
+  ONLINE
+  IN_PERSON
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
 model Specialist {
-  id            String             @id @default(cuid())
-  email         String             @unique
-  passwordHash  String
-  fullName      String
-  specialty     String
-  licenseNumber String?
-  phone         String?
-  bio           String?
-  createdAt     DateTime           @default(now())
-  updatedAt     DateTime           @updatedAt
-  bookings      Booking[]
-  consents      Consent[]
-  notes         ClinicalNote[]
-  activities    Activity[]
-  availability  AvailabilitySlot[]
+  id                 String               @id @default(cuid())
+  email              String               @unique
+  passwordHash       String
+  fullName           String
+  specialty          String
+  specialties        String[]             @default([])
+  licenseNumber      String?
+  phone              String?
+  bio                String?
+  profileImageUrl    String?
+  yearsExperience    Int                  @default(0)
+  consultationFee    Int                  @default(0)
+  verificationStatus VerificationStatus   @default(VERIFIED)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  bookings           Booking[]
+  consents           Consent[]
+  notes              ClinicalNote[]
+  activities         ActivityAssignment[]
+  availability       AvailabilitySlot[]
 }
 
 model Parent {
-  id       String    @id @default(cuid())
-  fullName String
-  email    String?   @unique
-  children Child[]
-  bookings Booking[]
+  id           String    @id @default(cuid())
+  fullName     String
+  email        String?   @unique
+  passwordHash String?
+  phone        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  children     Child[]
+  bookings     Booking[]
 }
 
 model Child {
-  id            String              @id @default(cuid())
-  firstName     String
-  lastName      String
-  dateOfBirth   DateTime
-  parentId      String
-  parent        Parent              @relation(fields: [parentId], references: [id])
-  bookings      Booking[]
-  consents      Consent[]
-  milestones    Milestone[]
-  observations  MotherObservation[]
-  assessments   AssessmentScore[]
-  triageRecords TriageRecord[]
-  notes         ClinicalNote[]
-  activities    Activity[]
+  id                  String                @id @default(cuid())
+  firstName           String
+  lastName            String
+  dateOfBirth         DateTime
+  gender              Gender?
+  photoUrl            String?
+  parentId            String
+  parent              Parent                @relation(fields: [parentId], references: [id])
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  bookings            Booking[]
+  consents            Consent[]
+  childMilestones     ChildMilestone[]
+  observations        BehaviorObservation[]
+  assessments         AssessmentScore[]
+  triageRecords       TriageRecord[]
+  notes               ClinicalNote[]
+  activityAssignments ActivityAssignment[]
+
+  @@index([parentId])
 }
 
 model Booking {
-  id              String            @id @default(cuid())
-  specialistId    String
-  specialist      Specialist        @relation(fields: [specialistId], references: [id])
-  childId         String
-  child           Child             @relation(fields: [childId], references: [id])
-  parentId        String
-  parent          Parent            @relation(fields: [parentId], references: [id])
-  status          BookingStatus     @default(PENDING)
-  requestedAt     DateTime          @default(now())
-  scheduledAt     DateTime?
-  reason          String?
-  rejectionReason String?
-  completedAt     DateTime?
-  completionNote  String?           @db.Text
-  jitsiRoom       String?           @unique
-  createdAt       DateTime          @default(now())
-  updatedAt       DateTime          @updatedAt
-  proposals       BookingProposal[]
-  notes           ClinicalNote[]
+  id                 String            @id @default(cuid())
+  specialistId       String
+  specialist         Specialist        @relation(fields: [specialistId], references: [id])
+  childId            String
+  child              Child             @relation(fields: [childId], references: [id])
+  parentId           String
+  parent             Parent            @relation(fields: [parentId], references: [id])
+  status             BookingStatus     @default(PENDING)
+  requestedAt        DateTime          @default(now())
+  scheduledAt        DateTime?
+  durationMinutes    Int               @default(30)
+  consultationType   ConsultationType  @default(ONLINE)
+  meetingUrl         String?
+  reason             String?
+  rejectionReason    String?
+  cancelledAt        DateTime?
+  cancellationReason String?
+  completedAt        DateTime?
+  completionNote     String?           @db.Text
+  jitsiRoom          String?           @unique
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  proposals          BookingProposal[]
+  notes              ClinicalNote[]
 
   @@index([specialistId, status])
   @@index([childId, specialistId])
   @@index([specialistId, scheduledAt])
+  @@index([parentId, status])
+  @@index([parentId, scheduledAt])
 }
 
 model BookingProposal {
@@ -114,28 +155,55 @@ model Consent {
   child        Child      @relation(fields: [childId], references: [id])
   specialistId String
   specialist   Specialist @relation(fields: [specialistId], references: [id])
-  isActive     Boolean    @default(true)
+  isActive     Boolean    @default(false)
   revokedAt    DateTime?
   createdAt    DateTime   @default(now())
 
   @@unique([childId, specialistId])
+  @@index([specialistId, isActive])
 }
 
 model Milestone {
+  id              String           @id @default(cuid())
+  title           String
+  description     String?
+  domain          String           @default("GENERAL")
+  minAgeMonths    Int?
+  maxAgeMonths    Int?
+  isActive        Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  childMilestones ChildMilestone[]
+
+  @@index([domain])
+}
+
+model ChildMilestone {
   id          String    @id @default(cuid())
   childId     String
   child       Child     @relation(fields: [childId], references: [id])
-  title       String
-  description String?
+  milestoneId String
+  milestone   Milestone @relation(fields: [milestoneId], references: [id])
+  achieved    Boolean   @default(false)
   achievedAt  DateTime?
+  notes       String?   @db.Text
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([childId, milestoneId])
+  @@index([childId, achieved])
 }
 
-model MotherObservation {
+model BehaviorObservation {
   id         String   @id @default(cuid())
   childId    String
   child      Child    @relation(fields: [childId], references: [id])
+  category   String   @default("GENERAL")
   content    String   @db.Text
   observedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+
+  @@index([childId, observedAt])
+  @@index([childId, category])
 }
 
 model AssessmentScore {
@@ -175,29 +243,42 @@ model ClinicalNote {
 }
 
 model Activity {
-  id              String         @id @default(cuid())
-  childId         String
-  child           Child          @relation(fields: [childId], references: [id])
-  specialistId    String
-  specialist      Specialist     @relation(fields: [specialistId], references: [id])
+  id              String               @id @default(cuid())
   title           String
-  instructions    String         @db.Text
-  category        String         @default("GENERAL")
+  instructions    String               @db.Text
+  category        String               @default("GENERAL")
   mediaReference  String?
   durationMinutes Int
-  frequency       String
-  dueDate         DateTime?
-  status          ActivityStatus @default(ASSIGNED)
-  completed       Boolean        @default(false)
-  completedAt     DateTime?
-  source          String         @default("SPECIALIST")
-  assignedAt      DateTime       @default(now())
-  retractedAt     DateTime?
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
+  isActive        Boolean              @default(true)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  assignments     ActivityAssignment[]
+
+  @@index([category])
+}
+
+model ActivityAssignment {
+  id           String         @id @default(cuid())
+  activityId   String
+  activity     Activity       @relation(fields: [activityId], references: [id])
+  childId      String
+  child        Child          @relation(fields: [childId], references: [id])
+  specialistId String
+  specialist   Specialist     @relation(fields: [specialistId], references: [id])
+  frequency    String
+  dueDate      DateTime?
+  status       ActivityStatus @default(ASSIGNED)
+  completed    Boolean        @default(false)
+  completedAt  DateTime?
+  source       String         @default("SPECIALIST")
+  assignedAt   DateTime       @default(now())
+  retractedAt  DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
 
   @@index([specialistId, childId])
   @@index([childId, status])
+  @@index([activityId])
 }
 
 model AvailabilitySlot {

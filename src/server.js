@@ -6,6 +6,7 @@ import morgan from "morgan";
 
 import prisma from "./config/database.js";
 import authRoutes from "./routes/auth.routes.js";
+import motherRoutes from "./routes/mother.routes.js";
 import specialistRoutes from "./routes/specialist.routes.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js";
 
@@ -25,6 +26,7 @@ app.get("/api/health", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/mother", motherRoutes);
 app.use("/api/v1/specialist", specialistRoutes);
 
 app.use(notFoundHandler);

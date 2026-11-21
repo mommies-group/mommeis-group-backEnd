@@ -1,6 +1,8 @@
-# MindBloom Specialist Portal — Backend API
+# MindBloom Backend API — Specialist Portal
 
-Prototype REST API for the Specialist Portal only. Built with Node.js, Express, PostgreSQL and Prisma.
+Prototype REST API for the Specialist Portal, with the Mother Portal MVP added on top of the same backend. Built with Node.js, Express, PostgreSQL and Prisma.
+
+> Mother Portal endpoints, credentials and workflows are documented separately in [`MOTHER_API_DOCUMENTATION.md`](./MOTHER_API_DOCUMENTATION.md).
 
 Base URL: `http://localhost:5000`
 
@@ -28,6 +30,8 @@ Import both files from `backend/postman/`:
 - `MindBloom-Local.postman_environment.json`
 
 Select the **MindBloom Local** environment, then run **1. Authentication → Login** first. Its test script saves `data.token` into the `token` environment variable; all other requests inherit Bearer auth from the collection.
+
+For the Mother Portal, import `MindBloom-Mother.postman_collection.json` with `MindBloom-Mother.postman_environment.json` and run **1. Mother Authentication → Login mother** first; it saves `{{motherToken}}`.
 
 ## Response format
 
@@ -61,7 +65,7 @@ Any response object that contains a `status` field also contains a sibling `stat
 
 | Response object | `statusEnum` values |
 | --- | --- |
-| Booking, calendar event, dashboard appointment, meeting info | `PENDING`, `CONFIRMED`, `REJECTED`, `RESCHEDULE_PENDING`, `COMPLETED` |
+| Booking, calendar event, dashboard appointment, meeting info | `PENDING`, `CONFIRMED`, `REJECTED`, `RESCHEDULE_PENDING`, `COMPLETED`, `CANCELLED`, `NO_SHOW` |
 | Booking proposal (nested in a booking) | `PENDING`, `ACCEPTED`, `DECLINED` |
 | Activity | `ASSIGNED`, `IN_PROGRESS`, `COMPLETED`, `RETRACTED` |
 | Availability slot | `ACTIVE`, `INACTIVE` |
@@ -72,7 +76,7 @@ Example:
 {
   "id": "booking-1",
   "status": "CONFIRMED",
-  "statusEnum": ["PENDING", "CONFIRMED", "REJECTED", "RESCHEDULE_PENDING", "COMPLETED"]
+  "statusEnum": ["PENDING", "CONFIRMED", "REJECTED", "RESCHEDULE_PENDING", "COMPLETED", "CANCELLED", "NO_SHOW"]
 }
 ```
 
@@ -87,23 +91,31 @@ Common error codes:
 | `UNAUTHORIZED` | 401 | No/invalid credentials or unknown specialist |
 | `INVALID_TOKEN` | 401 | JWT is invalid or expired |
 | `INVALID_CREDENTIALS` | 401 | Wrong email or password |
-| `FORBIDDEN` | 403 | Token role is not a specialist |
+| `FORBIDDEN` | 403 | Token role does not match this portal |
 | `CONSENT_REQUIRED` | 403 | Parental consent is missing or revoked |
 | `NO_ELIGIBLE_APPOINTMENT` | 403 | No CONFIRMED/COMPLETED appointment for this child |
-| `NOT_FOUND` | 404 | Resource does not exist or is not owned by this specialist |
+| `NOT_FOUND` | 404 | Resource does not exist or is not owned by this account |
+| `EMAIL_IN_USE` | 409 | Mother registration email already exists |
+| `CHILD_HAS_DEPENDENCIES` | 409 | Child still has bookings, notes, consents or activities |
+| `CONSENT_ALREADY_ACTIVE` | 409 | Consent for this child/specialist is already active |
 | `INVALID_BOOKING_STATE` | 409 | Booking transition is not allowed |
 | `INVALID_ACTIVITY_STATE` | 409 | Activity is retracted and can no longer be changed |
 | `INVALID_BOOKING_REFERENCE` | 409 | Booking parent does not match the child's parent |
-| `BOOKING_CONFLICT` | 409 | Another confirmed booking overlaps this time |
+| `BOOKING_CONFLICT` | 409 | Another active booking overlaps this specialist/time |
+| `CHILD_BOOKING_CONFLICT` | 409 | The same child already has an active booking at this time |
+| `SLOT_IN_PAST` | 409 | Appointment start is in the past |
 | `OUTSIDE_AVAILABILITY` | 409 | Slot is outside the specialist's configured availability |
+| `DATE_RANGE_TOO_LARGE` | 400 | Slot range exceeds 62 days |
 | `CONFLICT` | 409 | Unique field or time window already in use |
 | `INTERNAL_ERROR` | 500 | Unexpected server error |
 
-Except for `POST /api/v1/auth/login`, every endpoint requires:
+Except for the public auth endpoints (`POST /api/v1/auth/login`, `POST /api/v1/auth/mother/register`, `POST /api/v1/auth/mother/login`) and the public health routes, every endpoint requires:
 
 ```http
 Authorization: Bearer <token>
 ```
+
+Mother portal requests use the `MOTHER` JWT; specialist portal requests use the `SPECIALIST` JWT. The two roles are not interchangeable.
 
 ## Privacy and consent rules
 
@@ -529,7 +541,7 @@ Response `201` — created note in the same shape. Creating a note for a child w
 
 ## 6. Activity Creator
 
-Activity fields: `title`, `instructions`, optional `category` (default `GENERAL`), optional `mediaReference`, `durationMinutes`, `frequency`, optional `dueDate`, optional `status` (`ASSIGNED` / `IN_PROGRESS` / `COMPLETED` / `RETRACTED`), `completed`, `completedAt`, and `source` (default `SPECIALIST`). Retracted activities are hidden from the list.
+The reusable content lives in the `Activity` catalog (`title`, `instructions`, `category`, `mediaReference`, `durationMinutes`). Assigning it to a child creates a separate `ActivityAssignment` with `frequency`, optional `dueDate`, `status` (`ASSIGNED` / `IN_PROGRESS` / `COMPLETED` / `RETRACTED`), `completed`, `completedAt` and `source` (default `SPECIALIST`). Specialist responses flatten the catalog fields onto the assignment for convenience; the two records remain separate. Retracted assignments are hidden from the list. Activity responses include `statusEnum`.
 
 ### GET `/api/v1/specialist/activities`
 
@@ -578,7 +590,7 @@ Request body:
 }
 ```
 
-`mediaReference`, `category`, `source`, `status` and `dueDate` are optional. `completed` defaults to `false`; sending `completed: true` or `status: "COMPLETED"` also sets `completedAt` to the server time.
+`mediaReference`, `category`, `source`, `status` and `dueDate` are optional. `completed` defaults to `false`; sending `completed: true` or `status: "COMPLETED"` also sets `completedAt` to the server time. Pass an optional `activityId` to reuse an existing catalog activity instead of creating a new one.
 
 Response `201` — created activity (same shape as list item, without `child`).
 
