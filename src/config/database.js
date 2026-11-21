@@ -1,6 +1,7 @@
 import "./env.js";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Prisma } from "../prisma-client/index.js";
 
 const prisma = new PrismaClient();
 
+export { Prisma, PrismaClient };
 export default prisma;

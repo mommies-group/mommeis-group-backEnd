@@ -102,6 +102,23 @@ export const createNote = asyncHandler(async (req, res) => {
   await requirePatientAccess(req.specialist.id, req.params.childId);
 
   let bookingId = req.body.bookingId || null;
+  let treatmentPlanSessionId = req.body.treatmentPlanSessionId || null;
+
+  if (treatmentPlanSessionId) {
+    const session = await prisma.treatmentPlanSession.findFirst({
+      where: {
+        id: treatmentPlanSessionId,
+        childId: req.params.childId,
+        specialistId: req.specialist.id,
+      },
+      include: { booking: { select: { id: true } } },
+    });
+    if (!session) throw new AppError(404, "NOT_FOUND");
+    if (!bookingId && session.booking?.id) {
+      bookingId = session.booking.id;
+    }
+  }
+
   if (bookingId) {
     const booking = await prisma.booking.findFirst({
       where: {
@@ -113,7 +130,7 @@ export const createNote = asyncHandler(async (req, res) => {
       select: { id: true },
     });
     if (!booking) throw new AppError(403, "NO_ELIGIBLE_APPOINTMENT");
-  } else {
+  } else if (!treatmentPlanSessionId) {
     const booking = await prisma.booking.findFirst({
       where: {
         childId: req.params.childId,
@@ -131,6 +148,7 @@ export const createNote = asyncHandler(async (req, res) => {
       childId: req.params.childId,
       specialistId: req.specialist.id,
       bookingId,
+      treatmentPlanSessionId: treatmentPlanSessionId || null,
       content: req.body.content.trim(),
       recommendation: req.body.recommendation?.trim() || null,
     },

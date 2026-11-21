@@ -10,6 +10,8 @@ export const specialistPublicSelect = {
   profileImageUrl: true,
   yearsExperience: true,
   consultationFee: true,
+  sessionFee: true,
+  currency: true,
   verificationStatus: true,
   createdAt: true,
   updatedAt: true,

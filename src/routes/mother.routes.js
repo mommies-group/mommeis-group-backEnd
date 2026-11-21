@@ -40,9 +40,23 @@ import {
   getSpecialistSlots,
   listSpecialists,
 } from "../controllers/motherSpecialist.controller.js";
+import {
+  approveMotherPlan,
+  declineMotherPlan,
+  getMotherPlan,
+  getMotherPlanInvoice,
+  listMotherPlans,
+  payMotherPlan,
+  requestModification,
+} from "../controllers/motherTreatmentPlan.controller.js";
 import { authenticateMother } from "../middleware/motherAuth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
-import { ACTIVITY_STATUS_ENUM, GENDER_ENUM, VERIFICATION_STATUS_ENUM } from "../utils/enums.js";
+import {
+  ACTIVITY_STATUS_ENUM,
+  GENDER_ENUM,
+  TREATMENT_PLAN_STATUS_ENUM,
+  VERIFICATION_STATUS_ENUM,
+} from "../utils/enums.js";
 
 const router = Router();
 
@@ -271,5 +285,53 @@ router.get(
 
 router.get("/activities/:id", getAssignedActivity);
 router.post("/activities/:id/complete", completeAssignedActivity);
+
+// ---------------------------------------------------------------------------
+// Treatment Plans & Invoices
+// ---------------------------------------------------------------------------
+router.get(
+  "/treatment-plans",
+  [
+    query("status").optional().isIn(TREATMENT_PLAN_STATUS_ENUM),
+    query("childId").optional().isString().trim().notEmpty(),
+    query("page").optional().isInt({ min: 1 }).toInt(),
+    query("limit").optional().isInt({ min: 1, max: 100 }).toInt(),
+  ],
+  validate,
+  listMotherPlans,
+);
+
+router.get("/treatment-plans/:id", getMotherPlan);
+router.post("/treatment-plans/:id/approve", approveMotherPlan);
+router.post("/treatment-plans/:id/accept", approveMotherPlan);
+
+router.post(
+  "/treatment-plans/:id/request-modification",
+  [
+    body("reason").optional().isString().trim(),
+    body("requestedChanges").optional().isString().trim(),
+  ],
+  validate,
+  requestModification,
+);
+
+router.post(
+  "/treatment-plans/:id/decline",
+  [body("reason").optional().isString().trim()],
+  validate,
+  declineMotherPlan,
+);
+
+router.get("/treatment-plans/:id/invoice", getMotherPlanInvoice);
+
+router.post(
+  "/treatment-plans/:id/pay",
+  [
+    body("paymentMethod").optional().isString().trim(),
+    body("transactionReference").optional().isString().trim(),
+  ],
+  validate,
+  payMotherPlan,
+);
 
 export default router;

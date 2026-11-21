@@ -1296,7 +1296,9 @@
                   "  pm.expect(body).to.have.property('message');",
                   "});",
                   "if (pm.response.code === 200) {",
-                  "  pm.environment.set('specialistToken', pm.response.json().data.token);",
+                  "  const jwtToken = pm.response.json().data.token;",
+                  "  pm.environment.set('specialistToken', jwtToken);",
+                  "  pm.environment.set('token', jwtToken);",
                   "}"
                 ]
               }
@@ -1826,6 +1828,226 @@
                   "});",
                   "pm.test('Activity ownership is enforced', function () {",
                   "  pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "9. Treatment Plans & Payments",
+      "item": [
+        {
+          "name": "List Treatment Plans for My Children",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans",
+            "description": "GET /api/v1/mother/treatment-plans — mother lists plans proposed for her authorized children."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mother plans listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.items).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Treatment Plan Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}",
+            "description": "GET /api/v1/mother/treatment-plans/:id — mother inspects schedule dates/times, goals, and pricing."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Mother plan details retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data).to.have.property('title');",
+                  "  pm.expect(data).to.have.property('sessions');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Request Plan Schedule Modification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}/request-modification",
+            "description": "POST /api/v1/mother/treatment-plans/:id/request-modification — requests changes to dates/times.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Could we shift sessions after 14:00 to accommodate school timing?\",\n  \"requestedChanges\": \"Prefer afternoon slots on Tuesdays or Thursdays.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Modification requested', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('MODIFICATION_REQUESTED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Accept / Approve Treatment Plan",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}/approve",
+            "description": "POST /api/v1/mother/treatment-plans/:id/approve — mother approves plan; generates invoice and transitions to PENDING_PAYMENT."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Plan approved; pending payment', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('PENDING_PAYMENT');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Plan Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}/invoice",
+            "description": "GET /api/v1/mother/treatment-plans/:id/invoice — inspect invoice price snapshot and total amount."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invoice snapshot retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data).to.have.property('totalAmount');",
+                  "  pm.expect(data).to.have.property('currency');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirm Plan Payment (Mock Gateway)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}/pay",
+            "description": "POST /api/v1/mother/treatment-plans/:id/pay — development mock payment confirming invoice; activates plan and generates calendar bookings.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentMethod\": \"MOCK_GATEWAY\",\n  \"transactionReference\": \"TX-POSTMAN-MOTHER-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Payment confirmed and plan activated', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.plan.status).to.eql('ACTIVE');",
+                  "  pm.expect(pm.response.json().data.payment.status).to.eql('PAID');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Decline Treatment Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/mother/treatment-plans/{{motherTreatmentPlanId}}/decline",
+            "description": "POST /api/v1/mother/treatment-plans/:id/decline — mother declines proposed plan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Family relocating to another clinic\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Plan declined', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('DECLINED');",
                   "});"
                 ]
               }

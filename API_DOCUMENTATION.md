@@ -346,6 +346,20 @@ Allowed only from `CONFIRMED`. Stores `completedAt` (server time) and `completio
 
 Response `200` — updated booking. `409 INVALID_BOOKING_STATE` for any other status.
 
+### POST `/api/v1/specialist/bookings/:id/no-show`
+
+Request body (optional):
+
+```json
+{
+  "note": "Patient did not attend scheduled consultation."
+}
+```
+
+Allowed only from `CONFIRMED` or `RESCHEDULE_PENDING`. Sets booking status to `NO_SHOW` (and linked treatment session to `NO_SHOW` if applicable) and records optional note.
+
+Response `200` — updated booking with `status: "NO_SHOW"`. `409 INVALID_BOOKING_STATE` for any other status.
+
 ### GET `/api/v1/specialist/bookings/:id/meeting`
 
 Prepares (or returns) the Jitsi meeting room for a `CONFIRMED` booking with active parental consent. The room name is deterministic: `mindbloom-<bookingId>`; it is stored on the booking the first time this endpoint is called.
@@ -687,12 +701,22 @@ Response `201` — the created slot. Overlaps an existing window → `409 CONFLI
 
 ### PATCH `/api/v1/specialist/availability/:id`
 
-Updates any subset of `dayOfWeek`, `startTime`, `endTime`, `status`, `lockedUntil`.
+Updates any subset of `dayOfWeek`, `startTime` (or alias `start`), `endTime` (or alias `end`), `status` (`ACTIVE` / `INACTIVE`), `lockedUntil`.
 
 ```json
 {
+  "startTime": "09:00",
   "endTime": "13:00",
-  "status": "INACTIVE"
+  "status": "ACTIVE"
+}
+```
+
+Aliases `"start"` and `"end"` are also supported:
+```json
+{
+  "start": "09:00",
+  "end": "13:00",
+  "status": "ACTIVE"
 }
 ```
 
@@ -715,3 +739,172 @@ Telehealth uses an external Jitsi room; no video infrastructure is built in this
 | `JITSI_APP_SECRET` | Secret used to sign the one-hour JWT | empty (no JWT) |
 
 Use `GET /api/v1/specialist/bookings/:id/meeting` to obtain the React-SDK-compatible `domain`, `roomName`, `jwt` and `joinUrl`. With public `meet.jit.si`, `jwt` is `null`; with a self-hosted app, set both app variables to receive a signed token.
+
+
+---
+
+## 9. Specialist Pricing & Treatment Plan System
+
+### Pricing Settings
+
+#### GET `/api/v1/specialist/pricing`
+Returns the specialist's current consultation fee, follow-up session fee, and currency.
+
+Response `200`:
+```json
+{
+  "success": true,
+  "data": {
+    "consultationFee": 250,
+    "sessionFee": 200,
+    "currency": "EGP"
+  },
+  "message": "Request completed successfully"
+}
+```
+
+#### PATCH `/api/v1/specialist/pricing`
+Updates the specialist's pricing settings. Values must be non-negative integers.
+
+Request body:
+```json
+{
+  "consultationFee": 250,
+  "sessionFee": 200,
+  "currency": "EGP"
+}
+```
+
+Response `200`:
+```json
+{
+  "success": true,
+  "data": {
+    "consultationFee": 250,
+    "sessionFee": 200,
+    "currency": "EGP"
+  },
+  "message": "Request completed successfully"
+}
+```
+
+---
+
+### Treatment Plans
+
+A Treatment Plan is created by a specialist after an initial consultation assessment. Doctor manually schedules every session date and time.
+
+#### Status Lifecycle:
+`DRAFT` → `PENDING_MOTHER_APPROVAL` ⇄ `MODIFICATION_REQUESTED` → `PENDING_PAYMENT` → `ACTIVE` → `COMPLETED`
+(Plans may also transition to `CANCELLED` or `DECLINED` where permitted).
+
+#### POST `/api/v1/specialist/treatment-plans`
+Creates a new Treatment Plan in `DRAFT` status with doctor-scheduled sessions.
+
+Request body:
+```json
+{
+  "childId": "child-1",
+  "title": "Comprehensive Language & Expression Intervention",
+  "description": "Multi-week structured development plan targeting expressive sentence structures.",
+  "treatmentGoals": "Child will formulate 3-word sentences and respond to open questions.",
+  "totalSessions": 2,
+  "sessionDurationMinutes": 30,
+  "sessionFee": 250,
+  "currency": "EGP",
+  "discount": 0,
+  "sessions": [
+    {
+      "sessionNumber": 1,
+      "scheduledAt": "2026-12-07T10:00:00.000Z",
+      "durationMinutes": 30,
+      "notes": "Session 1 - Phonemic awareness"
+    },
+    {
+      "sessionNumber": 2,
+      "scheduledAt": "2026-12-14T10:00:00.000Z",
+      "durationMinutes": 30,
+      "notes": "Session 2 - Expressive vocabulary practice"
+    }
+  ]
+}
+```
+
+Response `201`:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "plan-1",
+    "title": "Comprehensive Language & Expression Intervention",
+    "status": "DRAFT",
+    "statusEnum": ["DRAFT", "PENDING_MOTHER_APPROVAL", "MODIFICATION_REQUESTED", "APPROVED", "PENDING_PAYMENT", "ACTIVE", "COMPLETED", "CANCELLED", "DECLINED"],
+    "totalSessions": 2,
+    "sessionDurationMinutes": 30,
+    "sessionFee": 250,
+    "subtotal": 500,
+    "discount": 0,
+    "totalAmount": 500,
+    "currency": "EGP",
+    "sessions": [
+      {
+        "id": "plan-1-s1",
+        "sessionNumber": 1,
+        "scheduledAt": "2026-12-07T10:00:00.000Z",
+        "durationMinutes": 30,
+        "sessionFee": 250,
+        "currency": "EGP",
+        "status": "SCHEDULED",
+        "statusEnum": ["SCHEDULED", "COMPLETED", "CANCELLED", "RESCHEDULED", "NO_SHOW"]
+      }
+    ],
+    "progress": {
+      "totalSessions": 2,
+      "completedSessions": 0,
+      "upcomingSessions": 2,
+      "cancelledSessions": 0,
+      "remainingSessions": 2,
+      "progressPercentage": 0
+    }
+  },
+  "message": "Request completed successfully"
+}
+```
+
+#### GET `/api/v1/specialist/treatment-plans`
+Lists treatment plans created by the specialist. Supports `status`, `childId`, `page`, `limit` query parameters.
+
+#### GET `/api/v1/specialist/treatment-plans/:id`
+Retrieves treatment plan details, sessions, invoices, progress calculation, and revision history.
+
+#### PATCH `/api/v1/specialist/treatment-plans/:id`
+Updates a plan in `DRAFT` or `MODIFICATION_REQUESTED` state. Allows revising proposed session dates/times and financial fields.
+
+#### POST `/api/v1/specialist/treatment-plans/:id/submit`
+Submits the treatment plan to the mother for approval. All planned sessions must be scheduled. Status transitions to `PENDING_MOTHER_APPROVAL`.
+
+#### POST `/api/v1/specialist/treatment-plans/:id/cancel`
+Cancels the treatment plan and uncompleted sessions.
+
+---
+
+### Treatment Plan Sessions
+
+#### GET `/api/v1/specialist/treatment-plans/:id/sessions`
+Lists all sessions for the treatment plan.
+
+#### GET `/api/v1/specialist/treatment-plans/:id/sessions/:sessionId`
+Gets detailed session information, including linked Booking.
+
+#### POST `/api/v1/specialist/treatment-plans/:id/sessions/:sessionId/complete`
+Marks a session as `COMPLETED`. Updates progress, linked `Booking`, and if all sessions in the plan are completed, transitions the plan to `COMPLETED`.
+
+Request body:
+```json
+{
+  "note": "Session completed successfully."
+}
+```
+
+#### GET `/api/v1/specialist/treatment-plans/:id/invoice`
+Gets the financial invoice, price snapshots, and payment status for the plan.

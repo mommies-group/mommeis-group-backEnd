@@ -38,6 +38,36 @@ export const HISTORY_BOOKING_STATUSES = [
   "NO_SHOW",
 ];
 
+export const TREATMENT_PLAN_STATUS_ENUM = [
+  "DRAFT",
+  "PENDING_MOTHER_APPROVAL",
+  "MODIFICATION_REQUESTED",
+  "APPROVED",
+  "PENDING_PAYMENT",
+  "ACTIVE",
+  "COMPLETED",
+  "CANCELLED",
+  "DECLINED",
+];
+
+export const TREATMENT_SESSION_STATUS_ENUM = [
+  "SCHEDULED",
+  "COMPLETED",
+  "CANCELLED",
+  "RESCHEDULED",
+  "NO_SHOW",
+];
+
+export const INVOICE_STATUS_ENUM = ["ISSUED", "PAID", "CANCELLED", "REFUNDED"];
+
+export const PAYMENT_STATUS_ENUM = [
+  "UNPAID",
+  "PENDING",
+  "PAID",
+  "FAILED",
+  "REFUNDED",
+];
+
 export const withBookingStatus = (booking) => {
   if (!booking) return booking;
 
@@ -123,5 +153,82 @@ export const withChildProfile = (child) => {
     birthDate,
     age: { years, months, days, totalMonths: years * 12 + months },
     genderEnum: GENDER_ENUM,
+  };
+};
+
+export const withTreatmentSessionStatus = (session) => {
+  if (!session) return session;
+  return {
+    ...session,
+    statusEnum: TREATMENT_SESSION_STATUS_ENUM,
+  };
+};
+
+export const withInvoiceStatus = (invoice) => {
+  if (!invoice) return invoice;
+  return {
+    ...invoice,
+    statusEnum: INVOICE_STATUS_ENUM,
+    paymentStatusEnum: PAYMENT_STATUS_ENUM,
+    ...(Array.isArray(invoice.payments)
+      ? {
+          payments: invoice.payments.map((p) => ({
+            ...p,
+            statusEnum: PAYMENT_STATUS_ENUM,
+          })),
+        }
+      : {}),
+  };
+};
+
+export const withTreatmentPlanStatus = (plan) => {
+  if (!plan) return plan;
+
+  const sessions = Array.isArray(plan.sessions)
+    ? plan.sessions.map((s) => ({
+        ...withTreatmentSessionStatus(s),
+        ...(s.booking ? { booking: withBookingStatus(s.booking) } : {}),
+      }))
+    : undefined;
+
+  const invoices = Array.isArray(plan.invoices)
+    ? plan.invoices.map(withInvoiceStatus)
+    : undefined;
+
+  let progress;
+  if (Array.isArray(plan.sessions)) {
+    const total = plan.totalSessions || plan.sessions.length;
+    const completed = plan.sessions.filter((s) => s.status === "COMPLETED").length;
+    const cancelled = plan.sessions.filter((s) => s.status === "CANCELLED").length;
+    const upcoming = plan.sessions.filter(
+      (s) => s.status === "SCHEDULED" && new Date(s.scheduledAt) >= new Date(),
+    ).length;
+    const remaining = total - completed - cancelled;
+
+    progress = {
+      totalSessions: total,
+      completedSessions: completed,
+      upcomingSessions: upcoming,
+      cancelledSessions: cancelled,
+      remainingSessions: Math.max(0, remaining),
+      progressPercentage: total > 0 ? Math.round((completed / total) * 100) : 0,
+    };
+  }
+
+  return {
+    ...plan,
+    statusEnum: TREATMENT_PLAN_STATUS_ENUM,
+    ...(sessions !== undefined ? { sessions } : {}),
+    ...(invoices !== undefined ? { invoices } : {}),
+    ...(progress ? { progress } : {}),
+    ...(plan.child ? { child: withChildProfile(plan.child) } : {}),
+    ...(plan.specialist
+      ? {
+          specialist: {
+            ...plan.specialist,
+            verificationStatusEnum: VERIFICATION_STATUS_ENUM,
+          },
+        }
+      : {}),
   };
 };

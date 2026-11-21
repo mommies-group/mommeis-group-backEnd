@@ -51,6 +51,8 @@ export const bookAppointment = asyncHandler(async (req, res) => {
     consultationType: req.body.consultationType || "ONLINE",
     reason: req.body.reason,
     meetingUrl: req.body.meetingUrl,
+    priceSnapshot: specialist.consultationFee,
+    currency: specialist.currency || "EGP",
   });
 
   sendSuccess(res, serializeAppointment(booking), 201);

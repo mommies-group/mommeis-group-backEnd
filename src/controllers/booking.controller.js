@@ -204,13 +204,92 @@ export const completeBooking = asyncHandler(async (req, res) => {
     throw new AppError(409, "INVALID_BOOKING_STATE");
   }
 
-  await prisma.booking.update({
-    where: { id: booking.id },
-    data: {
-      status: "COMPLETED",
-      completedAt: new Date(),
-      completionNote: req.body.note?.trim() || null,
-    },
+  const now = new Date();
+  const note = req.body.note?.trim() || null;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.booking.update({
+      where: { id: booking.id },
+      data: {
+        status: "COMPLETED",
+        completedAt: now,
+        completionNote: note,
+      },
+    });
+
+    if (booking.treatmentPlanSessionId) {
+      await tx.treatmentPlanSession.update({
+        where: { id: booking.treatmentPlanSessionId },
+        data: {
+          status: "COMPLETED",
+          completedAt: now,
+          completionNote: note,
+        },
+      });
+
+      if (booking.treatmentPlanId) {
+        const remaining = await tx.treatmentPlanSession.count({
+          where: {
+            treatmentPlanId: booking.treatmentPlanId,
+            status: { not: "COMPLETED" },
+          },
+        });
+
+        if (remaining === 0) {
+          await tx.treatmentPlan.update({
+            where: { id: booking.treatmentPlanId },
+            data: {
+              status: "COMPLETED",
+              completedAt: now,
+              revisionHistory: {
+                create: {
+                  action: "PLAN_COMPLETED",
+                  fromStatus: "ACTIVE",
+                  toStatus: "COMPLETED",
+                  actorRole: "SPECIALIST",
+                  actorId: req.specialist.id,
+                  note: "All planned sessions completed via appointment completion",
+                },
+              },
+            },
+          });
+        }
+      }
+    }
+  });
+
+  sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));
+});
+
+export const noShowBooking = asyncHandler(async (req, res) => {
+  const booking = await findBooking(req.params.id, req.specialist.id);
+  if (!booking) throw new AppError(404, "NOT_FOUND");
+  assertBookingIntegrity(booking);
+
+  if (!["CONFIRMED", "RESCHEDULE_PENDING"].includes(booking.status)) {
+    throw new AppError(409, "INVALID_BOOKING_STATE");
+  }
+
+  const note = req.body.note?.trim() || null;
+
+  await prisma.$transaction(async (tx) => {
+    await tx.booking.update({
+      where: { id: booking.id },
+      data: {
+        status: "NO_SHOW",
+        completionNote: note,
+      },
+    });
+
+    if (booking.treatmentPlanSessionId) {
+      await tx.treatmentPlanSession.update({
+        where: { id: booking.treatmentPlanSessionId },
+        data: {
+          status: "NO_SHOW",
+          completionNote: note,
+        },
+      });
+    }
   });
 
   sendSuccess(res, withBookingStatus(await findBooking(booking.id, req.specialist.id)));

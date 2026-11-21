@@ -102,7 +102,9 @@
                   "  pm.expect(pm.response.json().data.token).to.be.a('string');",
                   "});",
                   "if (pm.response.code === 200) {",
-                  "  pm.environment.set('token', pm.response.json().data.token);",
+                  "  const jwtToken = pm.response.json().data.token;",
+                  "  pm.environment.set('token', jwtToken);",
+                  "  pm.environment.set('specialistToken', jwtToken);",
                   "}"
                 ]
               }
@@ -272,6 +274,44 @@
                 "exec": [
                   "pm.test('Booking completed', function () {",
                   "  pm.expect(pm.response.json().data.status).to.eql('COMPLETED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark booking as no show",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/bookings/{{confirmedBookingId}}/no-show",
+            "description": "POST /api/v1/specialist/bookings/:id/no-show — marks a confirmed booking as NO_SHOW with optional note.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Patient did not attend scheduled consultation.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Booking marked as NO_SHOW', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('NO_SHOW');",
                   "});"
                 ]
               }
@@ -619,10 +659,10 @@
               }
             ],
             "url": "{{baseUrl}}/api/v1/specialist/availability/{{slotId}}",
-            "description": "PATCH /api/v1/specialist/availability/:id",
+            "description": "PATCH /api/v1/specialist/availability/:id — updates slot start, end, and status (supports startTime/start, endTime/end, status).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"endTime\": \"13:00\",\n  \"status\": \"ACTIVE\"\n}",
+              "raw": "{\n  \"startTime\": \"09:00\",\n  \"endTime\": \"13:00\",\n  \"status\": \"ACTIVE\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -641,6 +681,72 @@
             "description": "DELETE /api/v1/specialist/availability/:id"
           },
           "response": []
+        },
+        {
+          "name": "Get pricing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/pricing",
+            "description": "GET /api/v1/specialist/pricing — retrieves specialist consultationFee, sessionFee, and currency."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pricing retrieved successfully', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data).to.have.property('consultationFee');",
+                  "  pm.expect(data).to.have.property('sessionFee');",
+                  "  pm.expect(data).to.have.property('currency');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update pricing",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/pricing",
+            "description": "PATCH /api/v1/specialist/pricing — updates specialist consultation and therapy session fees.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consultationFee\": 250,\n  \"sessionFee\": 200,\n  \"currency\": \"EGP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Pricing updated successfully', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.sessionFee).to.eql(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -713,6 +819,354 @@
                   "pm.test('Expected error CONSENT_REQUIRED', function () {",
                   "  pm.response.to.have.status(403);",
                   "  pm.expect(pm.response.json().error.code).to.eql('CONSENT_REQUIRED');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "9. Treatment Plans & Doctor Sessions",
+      "item": [
+        {
+          "name": "Create Treatment Plan with Doctor Sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans",
+            "description": "POST /api/v1/specialist/treatment-plans — doctor defines every session date/time manually. Sets {{treatmentPlanId}} and {{treatmentSessionId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"childId\": \"{{childId}}\",\n  \"title\": \"Comprehensive Language & Expression Intervention\",\n  \"description\": \"Multi-week structured development plan targeting expressive sentence structures.\",\n  \"treatmentGoals\": \"Child will formulate 3-word sentences and respond to open questions.\",\n  \"totalSessions\": 2,\n  \"sessionDurationMinutes\": 30,\n  \"sessionFee\": 250,\n  \"currency\": \"EGP\",\n  \"discount\": 0,\n  \"sessions\": [\n    {\n      \"sessionNumber\": 1,\n      \"scheduledAt\": \"2026-12-07T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Session 1 - Phonemic awareness\"\n    },\n    {\n      \"sessionNumber\": 2,\n      \"scheduledAt\": \"2026-12-14T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Session 2 - Expressive vocabulary practice\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Treatment plan created in draft', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.status).to.eql('DRAFT');",
+                  "  pm.expect(data.sessions.length).to.eql(2);",
+                  "  pm.environment.set('treatmentPlanId', data.id);",
+                  "  if (data.sessions && data.sessions[0]) {",
+                  "    pm.environment.set('treatmentSessionId', data.sessions[0].id);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List My Treatment Plans",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans?page=1&limit=10",
+            "description": "GET /api/v1/specialist/treatment-plans — lists all treatment plans created by the specialist."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('List treatment plans', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.items).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Treatment Plan Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}",
+            "description": "GET /api/v1/specialist/treatment-plans/:id — plan overview, sessions, progress, and history."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Plan details retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.id).to.eql(pm.environment.get('treatmentPlanId'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Draft Treatment Plan Schedule",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}",
+            "description": "PATCH /api/v1/specialist/treatment-plans/:id — doctor modifies dates, times, or details.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Comprehensive Language & Expression Intervention - Revised\",\n  \"totalSessions\": 2,\n  \"sessionFee\": 250,\n  \"sessions\": [\n    {\n      \"sessionNumber\": 1,\n      \"scheduledAt\": \"2026-12-07T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 1 notes\"\n    },\n    {\n      \"sessionNumber\": 2,\n      \"scheduledAt\": \"2026-12-14T11:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 2 notes\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Draft plan updated', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Submit Treatment Plan to Mother",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/submit",
+            "description": "POST /api/v1/specialist/treatment-plans/:id/submit — changes status to PENDING_MOTHER_APPROVAL."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Submitted for mother approval', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('PENDING_MOTHER_APPROVAL');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Treatment Plan Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/sessions",
+            "description": "GET /api/v1/specialist/treatment-plans/:id/sessions — view all planned sessions."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sessions listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Treatment Plan Session Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/sessions/{{treatmentSessionId}}",
+            "description": "GET /api/v1/specialist/treatment-plans/:id/sessions/:sessionId"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Session details retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complete Active Plan Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{activeTreatmentPlanId}}/sessions/{{activeTreatmentSessionId}}/complete",
+            "description": "POST /api/v1/specialist/treatment-plans/:id/sessions/:sessionId/complete — marks session complete and updates progress.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Patient engaged actively and met fine motor balance targets.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Session completed and progress updated', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.session.status).to.eql('COMPLETED');",
+                  "  pm.expect(data.plan.progress).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark Active Plan Session as NO_SHOW",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{activeTreatmentPlanId}}/sessions/{{activeTreatmentSessionId}}/no-show",
+            "description": "POST /api/v1/specialist/treatment-plans/:id/sessions/:sessionId/no-show — marks a scheduled session as NO_SHOW when patient fails to attend.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Patient did not attend scheduled treatment session.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Session marked as NO_SHOW', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.session.status).to.eql('NO_SHOW');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Treatment Plan Invoice",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{activeTreatmentPlanId}}/invoice",
+            "description": "GET /api/v1/specialist/treatment-plans/:id/invoice — view invoice snapshot and payment status."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invoice details retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data).to.have.property('invoiceNumber');",
+                  "  pm.expect(data).to.have.property('totalAmount');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel Treatment Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{draftTreatmentPlanId}}/cancel",
+            "description": "POST /api/v1/specialist/treatment-plans/:id/cancel — cancels a plan and any uncompleted sessions.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Treatment discontinued by care team\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Treatment plan cancelled', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.status).to.eql('CANCELLED');",
                   "});"
                 ]
               }

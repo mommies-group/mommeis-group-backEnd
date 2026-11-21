@@ -620,3 +620,85 @@ Marks the assignment `COMPLETED`, `completed: true`, `completedAt: now`. Does no
 | 28 | `GET` | `/api/v1/mother/children/:childId/activities` | Mother | Child activities |
 | 29 | `GET` | `/api/v1/mother/activities/:id` | Mother | Assignment detail |
 | 30 | `POST` | `/api/v1/mother/activities/:id/complete` | Mother | Mark assignment complete |
+
+
+---
+
+## 9. Treatment Plans & Invoices (Mother Portal)
+
+### Overview
+When a specialist completes an assessment and creates a Treatment Plan with scheduled therapy sessions, the mother reviews the plan. The mother controls approval, schedule modification requests, and plan decline.
+
+### GET `/api/v1/mother/treatment-plans`
+Lists all treatment plans proposed for the mother's children.
+
+Query parameters:
+- `childId`: Filter by child.
+- `status`: Filter by status (`DRAFT`, `PENDING_MOTHER_APPROVAL`, `MODIFICATION_REQUESTED`, `APPROVED`, `PENDING_PAYMENT`, `ACTIVE`, `COMPLETED`, `CANCELLED`, `DECLINED`).
+- `page`, `limit`: Pagination.
+
+### GET `/api/v1/mother/treatment-plans/:id`
+Retrieves treatment plan details, proposed sessions, specialist info, invoice, and progress.
+
+### POST `/api/v1/mother/treatment-plans/:id/approve`
+Approves the treatment plan. Automatically generates the financial invoice with price snapshots and transitions the plan to `PENDING_PAYMENT`.
+
+Response `200`:
+```json
+{
+  "success": true,
+  "data": {
+    "id": "plan-1",
+    "status": "PENDING_PAYMENT",
+    "approvedAt": "2026-11-21T22:00:00.000Z",
+    "invoices": [
+      {
+        "invoiceNumber": "INV-1763762400000-1234",
+        "sessionCount": 4,
+        "sessionFee": 250,
+        "subtotal": 1000,
+        "totalAmount": 1000,
+        "currency": "EGP",
+        "status": "ISSUED",
+        "paymentStatus": "UNPAID"
+      }
+    ]
+  },
+  "message": "Request completed successfully"
+}
+```
+
+### POST `/api/v1/mother/treatment-plans/:id/request-modification`
+Requests adjustments to one or more proposed session dates/times. Status changes to `MODIFICATION_REQUESTED`.
+
+Request body:
+```json
+{
+  "reason": "Could we shift sessions to the afternoon to fit school timings?",
+  "requestedChanges": "Prefer slots after 14:00 on Tuesdays."
+}
+```
+
+### POST `/api/v1/mother/treatment-plans/:id/decline`
+Declines the treatment plan. Status changes to `DECLINED`.
+
+Request body:
+```json
+{
+  "reason": "Family relocating."
+}
+```
+
+### GET `/api/v1/mother/treatment-plans/:id/invoice`
+Retrieves the financial invoice for the treatment plan.
+
+### POST `/api/v1/mother/treatment-plans/:id/pay`
+Development/mock payment confirmation. Records payment, updates invoice to `PAID`, activates the treatment plan (`ACTIVE`), and creates confirmed appointments in the calendar for all planned sessions.
+
+Request body:
+```json
+{
+  "paymentMethod": "MOCK_GATEWAY",
+  "transactionReference": "TX-TEST-001"
+}
+```

@@ -1,5 +1,6 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/prisma-client"
 }
 
 datasource db {
@@ -48,6 +49,41 @@ enum Gender {
   OTHER
 }
 
+enum TreatmentPlanStatus {
+  DRAFT
+  PENDING_MOTHER_APPROVAL
+  MODIFICATION_REQUESTED
+  APPROVED
+  PENDING_PAYMENT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  DECLINED
+}
+
+enum TreatmentSessionStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  RESCHEDULED
+  NO_SHOW
+}
+
+enum InvoiceStatus {
+  ISSUED
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
 model Specialist {
   id                 String               @id @default(cuid())
   email              String               @unique
@@ -61,6 +97,8 @@ model Specialist {
   profileImageUrl    String?
   yearsExperience    Int                  @default(0)
   consultationFee    Int                  @default(0)
+  sessionFee         Int                  @default(0)
+  currency           String               @default("EGP")
   verificationStatus VerificationStatus   @default(VERIFIED)
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
@@ -69,74 +107,89 @@ model Specialist {
   notes              ClinicalNote[]
   activities         ActivityAssignment[]
   availability       AvailabilitySlot[]
+  treatmentPlans     TreatmentPlan[]
+  invoices           Invoice[]
 }
 
 model Parent {
-  id           String    @id @default(cuid())
-  fullName     String
-  email        String?   @unique
-  passwordHash String?
-  phone        String?
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  children     Child[]
-  bookings     Booking[]
+  id             String          @id @default(cuid())
+  fullName       String
+  email          String?         @unique
+  passwordHash   String?
+  phone          String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  children       Child[]
+  bookings       Booking[]
+  treatmentPlans TreatmentPlan[]
+  invoices       Invoice[]
 }
 
 model Child {
-  id                  String                @id @default(cuid())
-  firstName           String
-  lastName            String
-  dateOfBirth         DateTime
-  gender              Gender?
-  photoUrl            String?
-  parentId            String
-  parent              Parent                @relation(fields: [parentId], references: [id])
-  createdAt           DateTime              @default(now())
-  updatedAt           DateTime              @updatedAt
-  bookings            Booking[]
-  consents            Consent[]
-  childMilestones     ChildMilestone[]
-  observations        BehaviorObservation[]
-  assessments         AssessmentScore[]
-  triageRecords       TriageRecord[]
-  notes               ClinicalNote[]
-  activityAssignments ActivityAssignment[]
+  id                    String                 @id @default(cuid())
+  firstName             String
+  lastName              String
+  dateOfBirth           DateTime
+  gender                Gender?
+  photoUrl              String?
+  parentId              String
+  parent                Parent                 @relation(fields: [parentId], references: [id])
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  bookings              Booking[]
+  consents              Consent[]
+  childMilestones       ChildMilestone[]
+  observations          BehaviorObservation[]
+  assessments           AssessmentScore[]
+  triageRecords         TriageRecord[]
+  notes                 ClinicalNote[]
+  activityAssignments   ActivityAssignment[]
+  treatmentPlans        TreatmentPlan[]
+  treatmentPlanSessions TreatmentPlanSession[]
+  invoices              Invoice[]
 
   @@index([parentId])
 }
 
 model Booking {
-  id                 String            @id @default(cuid())
-  specialistId       String
-  specialist         Specialist        @relation(fields: [specialistId], references: [id])
-  childId            String
-  child              Child             @relation(fields: [childId], references: [id])
-  parentId           String
-  parent             Parent            @relation(fields: [parentId], references: [id])
-  status             BookingStatus     @default(PENDING)
-  requestedAt        DateTime          @default(now())
-  scheduledAt        DateTime?
-  durationMinutes    Int               @default(30)
-  consultationType   ConsultationType  @default(ONLINE)
-  meetingUrl         String?
-  reason             String?
-  rejectionReason    String?
-  cancelledAt        DateTime?
-  cancellationReason String?
-  completedAt        DateTime?
-  completionNote     String?           @db.Text
-  jitsiRoom          String?           @unique
-  createdAt          DateTime          @default(now())
-  updatedAt          DateTime          @updatedAt
-  proposals          BookingProposal[]
-  notes              ClinicalNote[]
+  id                     String                @id @default(cuid())
+  specialistId           String
+  specialist             Specialist            @relation(fields: [specialistId], references: [id])
+  childId                String
+  child                  Child                 @relation(fields: [childId], references: [id])
+  parentId               String
+  parent                 Parent                @relation(fields: [parentId], references: [id])
+  status                 BookingStatus         @default(PENDING)
+  requestedAt            DateTime              @default(now())
+  scheduledAt            DateTime?
+  durationMinutes        Int                   @default(30)
+  consultationType       ConsultationType      @default(ONLINE)
+  meetingUrl             String?
+  reason                 String?
+  rejectionReason        String?
+  cancelledAt            DateTime?
+  cancellationReason     String?
+  completedAt            DateTime?
+  completionNote         String?               @db.Text
+  jitsiRoom              String?               @unique
+  priceSnapshot          Int?
+  currency               String?               @default("EGP")
+  treatmentPlanId        String?
+  treatmentPlan          TreatmentPlan?        @relation("PlanBookings", fields: [treatmentPlanId], references: [id], onDelete: SetNull)
+  treatmentPlanSessionId String?               @unique
+  treatmentPlanSession   TreatmentPlanSession? @relation("SessionBooking", fields: [treatmentPlanSessionId], references: [id], onDelete: SetNull)
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
+  proposals              BookingProposal[]
+  notes                  ClinicalNote[]
+  consultationPlans      TreatmentPlan[]       @relation("ConsultationBooking")
 
   @@index([specialistId, status])
   @@index([childId, specialistId])
   @@index([specialistId, scheduledAt])
   @@index([parentId, status])
   @@index([parentId, scheduledAt])
+  @@index([treatmentPlanId])
 }
 
 model BookingProposal {
@@ -226,20 +279,23 @@ model TriageRecord {
 }
 
 model ClinicalNote {
-  id             String     @id @default(cuid())
-  childId        String
-  child          Child      @relation(fields: [childId], references: [id])
-  specialistId   String
-  specialist     Specialist @relation(fields: [specialistId], references: [id])
-  bookingId      String?
-  booking        Booking?   @relation(fields: [bookingId], references: [id], onDelete: SetNull)
-  content        String     @db.Text
-  recommendation String?    @db.Text
-  createdAt      DateTime   @default(now())
-  updatedAt      DateTime   @updatedAt
+  id                     String                @id @default(cuid())
+  childId                String
+  child                  Child                 @relation(fields: [childId], references: [id])
+  specialistId           String
+  specialist             Specialist            @relation(fields: [specialistId], references: [id])
+  bookingId              String?
+  booking                Booking?              @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  treatmentPlanSessionId String?
+  treatmentPlanSession   TreatmentPlanSession? @relation(fields: [treatmentPlanSessionId], references: [id], onDelete: SetNull)
+  content                String                @db.Text
+  recommendation         String?               @db.Text
+  createdAt              DateTime              @default(now())
+  updatedAt              DateTime              @updatedAt
 
   @@index([childId, specialistId])
   @@index([bookingId])
+  @@index([treatmentPlanSessionId])
 }
 
 model Activity {
@@ -292,4 +348,138 @@ model AvailabilitySlot {
   lockedUntil  DateTime?
 
   @@index([specialistId, dayOfWeek])
+}
+
+model TreatmentPlan {
+  id                        String                 @id @default(cuid())
+  specialistId              String
+  specialist                Specialist             @relation(fields: [specialistId], references: [id])
+  childId                   String
+  child                     Child                  @relation(fields: [childId], references: [id])
+  parentId                  String
+  parent                    Parent                 @relation(fields: [parentId], references: [id])
+  consultationBookingId     String?
+  consultationBooking       Booking?               @relation("ConsultationBooking", fields: [consultationBookingId], references: [id], onDelete: SetNull)
+  title                     String
+  description               String?                @db.Text
+  treatmentGoals            String?                @db.Text
+  totalSessions             Int
+  sessionDurationMinutes    Int                    @default(30)
+  sessionFee                Int
+  currency                  String                 @default("EGP")
+  subtotal                  Int
+  discount                  Int                    @default(0)
+  totalAmount               Int
+  startDate                 DateTime?
+  endDate                   DateTime?
+  status                    TreatmentPlanStatus    @default(DRAFT)
+  motherModificationRequest String?                @db.Text
+  modificationRequestedAt   DateTime?
+  approvedAt                DateTime?
+  activatedAt               DateTime?
+  completedAt               DateTime?
+  cancelledAt               DateTime?
+  cancellationReason        String?                @db.Text
+  createdAt                 DateTime               @default(now())
+  updatedAt                 DateTime               @updatedAt
+  sessions                  TreatmentPlanSession[]
+  invoices                  Invoice[]
+  bookings                  Booking[]              @relation("PlanBookings")
+  revisionHistory           TreatmentPlanHistory[]
+
+  @@index([specialistId, status])
+  @@index([childId, specialistId])
+  @@index([parentId, status])
+}
+
+model TreatmentPlanSession {
+  id              String                 @id @default(cuid())
+  treatmentPlanId String
+  treatmentPlan   TreatmentPlan          @relation(fields: [treatmentPlanId], references: [id], onDelete: Cascade)
+  sessionNumber   Int
+  specialistId    String
+  childId         String
+  child           Child                  @relation(fields: [childId], references: [id])
+  scheduledAt     DateTime
+  durationMinutes Int                    @default(30)
+  sessionFee      Int
+  currency        String                 @default("EGP")
+  status          TreatmentSessionStatus @default(SCHEDULED)
+  notes           String?                @db.Text
+  completedAt     DateTime?
+  completionNote  String?                @db.Text
+  booking         Booking?               @relation("SessionBooking")
+  clinicalNotes   ClinicalNote[]
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  @@unique([treatmentPlanId, sessionNumber])
+  @@index([treatmentPlanId, status])
+  @@index([specialistId, scheduledAt])
+  @@index([childId, scheduledAt])
+}
+
+model TreatmentPlanHistory {
+  id              String               @id @default(cuid())
+  treatmentPlanId String
+  treatmentPlan   TreatmentPlan        @relation(fields: [treatmentPlanId], references: [id], onDelete: Cascade)
+  action          String
+  fromStatus      TreatmentPlanStatus?
+  toStatus        TreatmentPlanStatus
+  actorRole       String
+  actorId         String
+  note            String?              @db.Text
+  snapshot        Json?
+  createdAt       DateTime             @default(now())
+
+  @@index([treatmentPlanId, createdAt])
+}
+
+model Invoice {
+  id              String        @id @default(cuid())
+  invoiceNumber   String        @unique
+  treatmentPlanId String
+  treatmentPlan   TreatmentPlan @relation(fields: [treatmentPlanId], references: [id])
+  parentId        String
+  parent          Parent        @relation(fields: [parentId], references: [id])
+  childId         String
+  child           Child         @relation(fields: [childId], references: [id])
+  specialistId    String
+  specialist      Specialist    @relation(fields: [specialistId], references: [id])
+  sessionCount    Int
+  sessionFee      Int
+  subtotal        Int
+  discount        Int           @default(0)
+  totalAmount     Int
+  currency        String        @default("EGP")
+  status          InvoiceStatus @default(ISSUED)
+  paymentStatus   PaymentStatus @default(UNPAID)
+  dueDate         DateTime?
+  paidAt          DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  payments        Payment[]
+
+  @@index([treatmentPlanId])
+  @@index([parentId, paymentStatus])
+  @@index([specialistId])
+}
+
+model Payment {
+  id                   String        @id @default(cuid())
+  invoiceId            String
+  invoice              Invoice       @relation(fields: [invoiceId], references: [id])
+  treatmentPlanId      String
+  parentId             String
+  amount               Int
+  currency             String        @default("EGP")
+  paymentMethod        String        @default("MOCK_GATEWAY")
+  transactionReference String?
+  status               PaymentStatus @default(PENDING)
+  paidAt               DateTime?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  @@index([invoiceId])
+  @@index([treatmentPlanId])
 }

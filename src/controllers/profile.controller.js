@@ -1,8 +1,19 @@
 import prisma from "../config/database.js";
 import { withAvailabilityStatus } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
+import { specialistPublicSelect } from "../utils/select.js";
 
-const PROFILE_FIELDS = ["fullName", "specialty", "licenseNumber", "phone", "bio", "email"];
+const PROFILE_FIELDS = [
+  "fullName",
+  "specialty",
+  "licenseNumber",
+  "phone",
+  "bio",
+  "email",
+  "consultationFee",
+  "sessionFee",
+  "currency",
+];
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 const assertValidSlot = (slot) => {
@@ -44,7 +55,22 @@ export const updateProfile = asyncHandler(async (req, res) => {
   const data = {};
   for (const field of PROFILE_FIELDS) {
     if (Object.prototype.hasOwnProperty.call(req.body, field)) {
-      data[field] = field === "email" ? req.body[field].toLowerCase().trim() : req.body[field];
+      if (field === "email") {
+        data[field] = req.body[field].toLowerCase().trim();
+      } else if (field === "consultationFee" || field === "sessionFee") {
+        const fee = Number(req.body[field]);
+        if (!Number.isInteger(fee) || fee < 0) {
+          throw new AppError(400, "VALIDATION_ERROR");
+        }
+        data[field] = fee;
+      } else if (field === "currency") {
+        if (typeof req.body[field] !== "string" || !req.body[field].trim()) {
+          throw new AppError(400, "VALIDATION_ERROR");
+        }
+        data[field] = req.body[field].trim().toUpperCase();
+      } else {
+        data[field] = req.body[field];
+      }
     }
   }
 
@@ -55,25 +81,69 @@ export const updateProfile = asyncHandler(async (req, res) => {
   const specialist = await prisma.specialist.update({
     where: { id: req.specialist.id },
     data,
-    select: {
-      id: true,
-      email: true,
-      fullName: true,
-      specialty: true,
-      specialties: true,
-      licenseNumber: true,
-      phone: true,
-      bio: true,
-      profileImageUrl: true,
-      yearsExperience: true,
-      consultationFee: true,
-      verificationStatus: true,
-      createdAt: true,
-      updatedAt: true,
-    },
+    select: specialistPublicSelect,
   });
 
   sendSuccess(res, specialist);
+});
+
+export const getPricing = asyncHandler(async (req, res) => {
+  const specialist = await prisma.specialist.findUnique({
+    where: { id: req.specialist.id },
+    select: {
+      consultationFee: true,
+      sessionFee: true,
+      currency: true,
+    },
+  });
+
+  if (!specialist) throw new AppError(404, "NOT_FOUND");
+
+  sendSuccess(res, specialist);
+});
+
+export const updatePricing = asyncHandler(async (req, res) => {
+  const { consultationFee, sessionFee, currency } = req.body;
+  const data = {};
+
+  if (consultationFee !== undefined) {
+    const fee = Number(consultationFee);
+    if (!Number.isInteger(fee) || fee < 0) {
+      throw new AppError(400, "VALIDATION_ERROR");
+    }
+    data.consultationFee = fee;
+  }
+
+  if (sessionFee !== undefined) {
+    const fee = Number(sessionFee);
+    if (!Number.isInteger(fee) || fee < 0) {
+      throw new AppError(400, "VALIDATION_ERROR");
+    }
+    data.sessionFee = fee;
+  }
+
+  if (currency !== undefined) {
+    if (typeof currency !== "string" || !currency.trim()) {
+      throw new AppError(400, "VALIDATION_ERROR");
+    }
+    data.currency = currency.trim().toUpperCase();
+  }
+
+  if (Object.keys(data).length === 0) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+
+  const updated = await prisma.specialist.update({
+    where: { id: req.specialist.id },
+    data,
+    select: {
+      consultationFee: true,
+      sessionFee: true,
+      currency: true,
+    },
+  });
+
+  sendSuccess(res, updated);
 });
 
 export const getAvailability = asyncHandler(async (req, res) => {
@@ -111,10 +181,12 @@ export const putAvailability = asyncHandler(async (req, res) => {
 });
 
 export const createAvailabilitySlot = asyncHandler(async (req, res) => {
+  const startTime = req.body.startTime ?? req.body.start;
+  const endTime = req.body.endTime ?? req.body.end;
   const slot = {
     dayOfWeek: req.body.dayOfWeek,
-    startTime: req.body.startTime,
-    endTime: req.body.endTime,
+    startTime,
+    endTime,
   };
   assertValidSlot(slot);
 
@@ -142,18 +214,26 @@ export const updateAvailabilitySlot = asyncHandler(async (req, res) => {
   const slot = await findOwnedSlot(req.params.id, req.specialist.id);
   if (!slot) throw new AppError(404, "NOT_FOUND");
 
+  const startTime = req.body.startTime ?? req.body.start ?? slot.startTime;
+  const endTime = req.body.endTime ?? req.body.end ?? slot.endTime;
+  const dayOfWeek = req.body.dayOfWeek ?? slot.dayOfWeek;
+  const status = req.body.status ?? slot.status;
+
   const next = {
-    dayOfWeek: req.body.dayOfWeek ?? slot.dayOfWeek,
-    startTime: req.body.startTime ?? slot.startTime,
-    endTime: req.body.endTime ?? slot.endTime,
+    dayOfWeek,
+    startTime,
+    endTime,
   };
   assertValidSlot(next);
 
   const existing = await prisma.availabilitySlot.findMany({
     where: { specialistId: req.specialist.id, id: { not: slot.id } },
-    select: { dayOfWeek: true, startTime: true, endTime: true },
+    select: { dayOfWeek: true, startTime: true, endTime: true, status: true },
   });
-  assertNoOverlap([...existing, next]);
+  if (status === "ACTIVE") {
+    const activeExisting = existing.filter((s) => s.status === "ACTIVE");
+    assertNoOverlap([...activeExisting, next]);
+  }
 
   const updated = await prisma.availabilitySlot.update({
     where: { id: slot.id },

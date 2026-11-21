@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../config/database.js";
 import prisma from "../config/database.js";
 import { assertSlotIsBookable } from "./slots.service.js";
 import { childSummarySelect, specialistDirectorySelect } from "../utils/mother.js";
@@ -28,6 +28,8 @@ export const createAppointment = async ({
   consultationType,
   reason,
   meetingUrl,
+  priceSnapshot,
+  currency,
 }) => {
   try {
     return await prisma.$transaction(
@@ -56,6 +58,8 @@ export const createAppointment = async ({
             meetingUrl: meetingUrl || null,
             reason: reason?.trim() || null,
             status: "PENDING",
+            priceSnapshot: priceSnapshot !== undefined ? priceSnapshot : null,
+            currency: currency || "EGP",
           },
           include: appointmentInclude,
         });

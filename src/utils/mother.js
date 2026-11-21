@@ -19,6 +19,8 @@ export const specialistDirectorySelect = {
   profileImageUrl: true,
   yearsExperience: true,
   consultationFee: true,
+  sessionFee: true,
+  currency: true,
   verificationStatus: true,
 };
 

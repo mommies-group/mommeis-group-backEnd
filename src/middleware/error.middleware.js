@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma } from "../config/database.js";
 import { AppError, sendError } from "../utils/response.js";
 
 export const notFoundHandler = (req, res, next) => {
