@@ -888,6 +888,15 @@ Response `200`:
 
 A Treatment Plan is created by a specialist after an initial consultation assessment. Doctor manually schedules every session date and time.
 
+Scheduling rule: the specialist may choose any future date/time for plan
+sessions, including times outside their own `AvailabilitySlot` windows — those
+windows are informational and are never enforced for plan sessions. The only
+scheduling rejection is a real conflict: another active booking overlapping the
+slot (`409 BOOKING_CONFLICT` / `409 CHILD_BOOKING_CONFLICT`), overlapping sessions
+inside the same plan (`409 INTERNAL_SCHEDULE_CONFLICT`), or a past time
+(`409 SLOT_IN_PAST`). Mother appointment booking still respects availability
+windows.
+
 Every plan is linked to the consultation booking that produced it:
 
 - If `consultationBookingId` is supplied and belongs to the same specialist/child
@@ -984,7 +993,30 @@ Lists treatment plans created by the specialist. Supports `status`, `childId`, `
 Retrieves treatment plan details, sessions, invoices, progress calculation, and revision history.
 
 #### PATCH `/api/v1/specialist/treatment-plans/:id`
-Updates a plan in `DRAFT` or `MODIFICATION_REQUESTED` state. Allows revising proposed session dates/times and financial fields.
+Updates a plan in `DRAFT` or `MODIFICATION_REQUESTED` state. Accepts `title`,
+`description`, `treatmentGoals` (alias: `goals`), `status`, `totalSessions`,
+`sessionFee`, `currency`, `sessionDurationMinutes`, `discount`, and `sessions`.
+
+`description` and `treatmentGoals` may be strings or `null`; both are persisted
+on the plan and returned in the response. `status` is validated against
+`TREATMENT_PLAN_STATUS_ENUM` (all `TreatmentPlanStatus` values: `DRAFT`,
+`PENDING_MOTHER_APPROVAL`, `MODIFICATION_REQUESTED`, `APPROVED`,
+`PENDING_PAYMENT`, `ACTIVE`, `COMPLETED`, `CANCELLED`, `DECLINED`). An invalid
+value returns `400 VALIDATION_ERROR`. The response always includes the
+`statusEnum` array. Changing `status` records `fromStatus`/`toStatus` in the
+revision history.
+
+```json
+{
+  "description": "Revised multi-week intervention description.",
+  "treatmentGoals": "Child will formulate 4-word sentences independently.",
+  "status": "MODIFICATION_REQUESTED"
+}
+```
+
+Note: because a draft may be moved to any status directly, the normal
+`submit`/`approve`/`pay` transitions should still be used for the standard
+workflow.
 
 #### POST `/api/v1/specialist/treatment-plans/:id/submit`
 Submits the treatment plan to the mother for approval. All planned sessions must be scheduled. Status transitions to `PENDING_MOTHER_APPROVAL`.

@@ -2,7 +2,10 @@ import { Prisma } from "../config/database.js";
 import prisma from "../config/database.js";
 import { assertSlotIsBookable, normalizeDuration } from "./slots.service.js";
 import { requirePatientAccess } from "../utils/access.js";
-import { ACTIVE_BOOKING_STATUSES } from "../utils/enums.js";
+import {
+  ACTIVE_BOOKING_STATUSES,
+  TREATMENT_PLAN_STATUS_ENUM,
+} from "../utils/enums.js";
 import { AppError } from "../utils/response.js";
 import { requireOwnedChild } from "../utils/mother.js";
 
@@ -230,7 +233,8 @@ export const assertValidSessionsSchedule = async ({
     }
   }
 
-  // Validate each session against specialist availability and external bookings
+  // The specialist may schedule outside their own availability window; only
+  // real booking conflicts are rejected here.
   for (const session of parsedSessions) {
     await assertSlotIsBookable({
       db,
@@ -238,6 +242,7 @@ export const assertValidSessionsSchedule = async ({
       childId,
       scheduledAt: session.scheduledAt,
       durationMinutes: session.durationMinutes,
+      enforceAvailability: false,
     });
   }
 
@@ -389,6 +394,15 @@ export const updateDraftPlan = async ({
     : plan.sessionDurationMinutes;
   const currency = data.currency ? data.currency.trim().toUpperCase() : plan.currency;
 
+  // `goals` is accepted as a legacy alias of `treatmentGoals`.
+  const treatmentGoals =
+    data.treatmentGoals !== undefined ? data.treatmentGoals : data.goals;
+
+  const nextStatus = data.status !== undefined ? data.status : plan.status;
+  if (!TREATMENT_PLAN_STATUS_ENUM.includes(nextStatus)) {
+    throw new AppError(400, "VALIDATION_ERROR");
+  }
+
   const totals = calculatePlanTotals({ sessionFee, totalSessions, discount });
 
   let validatedSessions = null;
@@ -441,9 +455,10 @@ export const updateDraftPlan = async ({
       data: {
         ...(data.title ? { title: data.title.trim() } : {}),
         ...(data.description !== undefined ? { description: data.description?.trim() || null } : {}),
-        ...(data.treatmentGoals !== undefined
-          ? { treatmentGoals: data.treatmentGoals?.trim() || null }
+        ...(treatmentGoals !== undefined
+          ? { treatmentGoals: treatmentGoals?.trim() || null }
           : {}),
+        status: nextStatus,
         totalSessions: totals.totalSessions,
         sessionDurationMinutes: duration,
         sessionFee: totals.sessionFee,
@@ -457,7 +472,7 @@ export const updateDraftPlan = async ({
           create: {
             action: "UPDATE_PLAN",
             fromStatus: plan.status,
-            toStatus: plan.status,
+            toStatus: nextStatus,
             actorRole: "SPECIALIST",
             actorId: specialistId,
             note: "Specialist updated draft details or schedule",
@@ -487,7 +502,8 @@ export const submitPlanToMother = async ({ planId, specialistId }) => {
     throw new AppError(400, "ALL_SESSIONS_REQUIRED");
   }
 
-  // Validate that all sessions are still bookable and in the future
+  // Only re-check conflicts and the future date; availability windows are
+  // informational for the specialist and must not block submission.
   for (const session of plan.sessions) {
     await assertSlotIsBookable({
       db: prisma,
@@ -495,6 +511,7 @@ export const submitPlanToMother = async ({ planId, specialistId }) => {
       childId: plan.childId,
       scheduledAt: session.scheduledAt,
       durationMinutes: session.durationMinutes,
+      enforceAvailability: false,
     });
   }
 

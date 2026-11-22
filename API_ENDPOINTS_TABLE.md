@@ -46,7 +46,7 @@
 | 37 | Treatment Plans | Create | `POST` | `/api/v1/specialist/treatment-plans` | `{ childId, title, totalSessions, sessionFee, sessions: [...], consultationBookingId? }` | إنشاء خطة علاج وربطها بأول حجز `COMPLETED` (أو بالـ ID المرسل لو صحيح) |
 | 38 | Treatment Plans | Read / List | `GET` | `/api/v1/specialist/treatment-plans?page=1&limit=10` | `status`, `childId`, `page`, `limit` | قائمة خطط علاج الأخصائي |
 | 39 | Treatment Plans | Read / Detail | `GET` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}` | — | تفاصيل الخطة والجلسات والـ progress |
-| 40 | Treatment Plans | Update / Draft | `PATCH` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}` | `{ title, totalSessions, sessions: [...] }` | تعديل المسودة وتحديث المواعيد |
+| 40 | Treatment Plans | Update / Draft | `PATCH` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}` | `{ title, description, treatmentGoals, status, totalSessions, sessions: [...] }` | تعديل المسودة (الوصف والهدف والحالة من الـ enum) وتحديث المواعيد |
 | 41 | Treatment Plans | Submit | `POST` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/submit` | — | إرسال للأم وحالة `PENDING_MOTHER_APPROVAL` |
 | 42 | Treatment Plans | Read / Sessions | `GET` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/sessions` | — | قائمة جلسات الخطة |
 | 43 | Treatment Plans | Read / Session | `GET` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}/sessions/{{treatmentSessionId}}` | — | تفاصيل جلسة محددة |

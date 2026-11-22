@@ -275,6 +275,7 @@ router.patch(
     body("description").optional({ values: "null" }).isString(),
     body("treatmentGoals").optional({ values: "null" }).isString(),
     body("goals").optional({ values: "null" }).isString(),
+    body("status").optional().isIn(TREATMENT_PLAN_STATUS_ENUM),
     body("discount").optional().isInt({ min: 0 }).toInt(),
     body("sessions").optional().isArray(),
     body("sessions.*.sessionNumber").optional().isInt({ min: 1 }).toInt(),

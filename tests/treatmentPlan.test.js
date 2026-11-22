@@ -84,24 +84,29 @@ describe("Treatment Plan Lifecycle & Financial System", () => {
     assert.ok(Array.isArray(res.body.data.statusEnum));
   });
 
-  test("Session outside specialist availability window is rejected (409 OUTSIDE_AVAILABILITY)", async () => {
-    // 04:00 AM is outside 09:00 - 17:00 availability
-    const sessionBad = getFutureMonday(4, 4);
+  test("Specialist may schedule a session outside their availability window", async () => {
+    // 04:00 AM is outside 09:00 - 17:00 availability but must still be accepted.
+    const sessionOutsideWindow = getFutureMonday(4, 4);
 
     const res = await apiRequest("/api/v1/specialist/treatment-plans", {
       method: "POST",
       headers: { Authorization: `Bearer ${specialistToken}` },
       body: JSON.stringify({
         childId: "child-1",
-        title: "Bad Timing Plan",
+        title: "Outside Availability Plan",
         totalSessions: 1,
-        sessions: [{ sessionNumber: 1, scheduledAt: sessionBad, durationMinutes: 30 }],
+        sessions: [
+          { sessionNumber: 1, scheduledAt: sessionOutsideWindow, durationMinutes: 30 },
+        ],
       }),
     });
 
-    assert.equal(res.status, 409);
-    assert.equal(res.body.success, false);
-    assert.equal(res.body.error.code, "OUTSIDE_AVAILABILITY");
+    assert.equal(res.status, 201, JSON.stringify(res.body));
+    assert.equal(res.body.data.status, "DRAFT");
+    assert.equal(res.body.data.sessions[0].scheduledAt, sessionOutsideWindow);
+
+    // Clean up the plan so it cannot affect later tests.
+    await prisma.treatmentPlan.delete({ where: { id: res.body.data.id } });
   });
 
   test("Overlapping sessions within the proposed plan are rejected (409 INTERNAL_SCHEDULE_CONFLICT)", async () => {

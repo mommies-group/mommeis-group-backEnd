@@ -150,6 +150,10 @@ export const assertSlotIsBookable = async ({
   scheduledAt,
   durationMinutes = DEFAULT_DURATION,
   excludeBookingId,
+  // Mother bookings must respect the availability windows. A specialist
+  // scheduling treatment-plan sessions may pick any time; only real
+  // booking conflicts are rejected for that flow.
+  enforceAvailability = true,
 }) => {
   if (!(scheduledAt instanceof Date) || Number.isNaN(scheduledAt.getTime())) {
     throw new AppError(400, "VALIDATION_ERROR");
@@ -158,24 +162,27 @@ export const assertSlotIsBookable = async ({
 
   const duration = normalizeDuration(durationMinutes);
   const end = new Date(scheduledAt.getTime() + duration * 60 * 1000);
-  const dayOfWeek = scheduledAt.getDay();
-  const startTime = `${pad(scheduledAt.getHours())}:${pad(scheduledAt.getMinutes())}`;
-  const endTime = `${pad(end.getHours())}:${pad(end.getMinutes())}`;
-  const now = new Date();
 
-  const windows = await db.availabilitySlot.findMany({
-    where: { specialistId, dayOfWeek, status: "ACTIVE" },
-    select: { startTime: true, endTime: true, lockedUntil: true },
-  });
+  if (enforceAvailability) {
+    const dayOfWeek = scheduledAt.getDay();
+    const startTime = `${pad(scheduledAt.getHours())}:${pad(scheduledAt.getMinutes())}`;
+    const endTime = `${pad(end.getHours())}:${pad(end.getMinutes())}`;
+    const now = new Date();
 
-  const fitsAvailability = windows.some(
-    (window) =>
-      (!window.lockedUntil || new Date(window.lockedUntil) <= now) &&
-      startTime >= window.startTime &&
-      endTime <= window.endTime,
-  );
+    const windows = await db.availabilitySlot.findMany({
+      where: { specialistId, dayOfWeek, status: "ACTIVE" },
+      select: { startTime: true, endTime: true, lockedUntil: true },
+    });
 
-  if (!fitsAvailability) throw new AppError(409, "OUTSIDE_AVAILABILITY");
+    const fitsAvailability = windows.some(
+      (window) =>
+        (!window.lockedUntil || new Date(window.lockedUntil) <= now) &&
+        startTime >= window.startTime &&
+        endTime <= window.endTime,
+    );
+
+    if (!fitsAvailability) throw new AppError(409, "OUTSIDE_AVAILABILITY");
+  }
 
   const windowStart = new Date(scheduledAt.getTime() - 2 * 60 * 60 * 1000);
   const windowEnd = new Date(end.getTime() + 2 * 60 * 60 * 1000);

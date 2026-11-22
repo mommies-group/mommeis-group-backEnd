@@ -1255,10 +1255,10 @@
               }
             ],
             "url": "{{baseUrl}}/api/v1/specialist/treatment-plans/{{treatmentPlanId}}",
-            "description": "PATCH /api/v1/specialist/treatment-plans/:id — doctor modifies dates, times, or details.",
+            "description": "PATCH /api/v1/specialist/treatment-plans/:id — doctor modifies description, treatmentGoals, status (any TreatmentPlanStatus), dates, times or details. `goals` is accepted as an alias of `treatmentGoals`.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Comprehensive Language & Expression Intervention - Revised\",\n  \"totalSessions\": 2,\n  \"sessionFee\": 250,\n  \"sessions\": [\n    {\n      \"sessionNumber\": 1,\n      \"scheduledAt\": \"2026-12-07T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 1 notes\"\n    },\n    {\n      \"sessionNumber\": 2,\n      \"scheduledAt\": \"2026-12-14T11:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 2 notes\"\n    }\n  ]\n}",
+              "raw": "{\n  \"title\": \"Comprehensive Language & Expression Intervention - Revised\",\n  \"description\": \"Revised multi-week structured intervention description.\",\n  \"treatmentGoals\": \"Child will formulate 4-word sentences and answer open questions.\",\n  \"status\": \"MODIFICATION_REQUESTED\",\n  \"totalSessions\": 2,\n  \"sessionFee\": 250,\n  \"sessions\": [\n    {\n      \"sessionNumber\": 1,\n      \"scheduledAt\": \"2026-12-07T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 1 notes\"\n    },\n    {\n      \"sessionNumber\": 2,\n      \"scheduledAt\": \"2026-12-14T11:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Revised Session 2 notes\"\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1275,6 +1275,11 @@
                 "exec": [
                   "pm.test('Draft plan updated', function () {",
                   "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.description).to.exist;",
+                  "  pm.expect(data.treatmentGoals).to.exist;",
+                  "  pm.expect(data.status).to.eql('MODIFICATION_REQUESTED');",
+                  "  pm.expect(data.statusEnum).to.be.an('array');",
                   "});"
                 ]
               }
