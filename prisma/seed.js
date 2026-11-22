@@ -1,6 +1,7 @@
 import { PrismaClient } from "../src/prisma-client/index.js";
 import bcrypt from "bcryptjs";
 import "../src/config/env.js";
+import { seedSystemActivities } from "./systemActivities.js";
 
 const prisma = new PrismaClient();
 
@@ -631,6 +632,8 @@ async function main() {
   });
 
   // Seed a draft plan
+  await seedSystemActivities(prisma);
+
   await prisma.treatmentPlan.create({
     data: {
       id: "plan-3",

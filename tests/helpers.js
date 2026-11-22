@@ -5,11 +5,12 @@ import prisma from "../src/config/database.js";
 let server;
 let baseUrl;
 let specialistToken;
+let secondSpecialistToken;
 let motherToken;
 let secondMotherToken;
 
 export const setupTestServer = async () => {
-  if (server) return { baseUrl, specialistToken, motherToken, secondMotherToken };
+  if (server) return { baseUrl, specialistToken, secondSpecialistToken, motherToken, secondMotherToken };
 
   await new Promise((resolve) => {
     server = http.createServer(app);
@@ -31,6 +32,18 @@ export const setupTestServer = async () => {
   });
   const specData = await specRes.json();
   specialistToken = specData.data.token;
+
+  // Login second specialist
+  const spec2Res = await fetch(`${baseUrl}/api/v1/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: "omar.haddad@mindbloom.test",
+      password: "Password123!",
+    }),
+  });
+  const spec2Data = await spec2Res.json();
+  secondSpecialistToken = spec2Data.data.token;
 
   // Login mother 1
   const m1Res = await fetch(`${baseUrl}/api/v1/auth/mother/login`, {
@@ -56,7 +69,7 @@ export const setupTestServer = async () => {
   const m2Data = await m2Res.json();
   secondMotherToken = m2Data.data.token;
 
-  return { baseUrl, specialistToken, motherToken, secondMotherToken };
+  return { baseUrl, specialistToken, secondSpecialistToken, motherToken, secondMotherToken };
 };
 
 export const closeTestServer = async () => {

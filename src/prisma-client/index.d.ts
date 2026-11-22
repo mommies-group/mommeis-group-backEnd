@@ -15,102 +15,107 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
 
 /**
  * Model Specialist
- * 
+ *
  */
 export type Specialist = $Result.DefaultSelection<Prisma.$SpecialistPayload>
 /**
  * Model Parent
- * 
+ *
  */
 export type Parent = $Result.DefaultSelection<Prisma.$ParentPayload>
 /**
  * Model Child
- * 
+ *
  */
 export type Child = $Result.DefaultSelection<Prisma.$ChildPayload>
 /**
  * Model Booking
- * 
+ *
  */
 export type Booking = $Result.DefaultSelection<Prisma.$BookingPayload>
 /**
  * Model BookingProposal
- * 
+ *
  */
 export type BookingProposal = $Result.DefaultSelection<Prisma.$BookingProposalPayload>
 /**
  * Model Consent
- * 
+ *
  */
 export type Consent = $Result.DefaultSelection<Prisma.$ConsentPayload>
 /**
  * Model Milestone
- * 
+ *
  */
 export type Milestone = $Result.DefaultSelection<Prisma.$MilestonePayload>
 /**
  * Model ChildMilestone
- * 
+ *
  */
 export type ChildMilestone = $Result.DefaultSelection<Prisma.$ChildMilestonePayload>
 /**
  * Model BehaviorObservation
- * 
+ *
  */
 export type BehaviorObservation = $Result.DefaultSelection<Prisma.$BehaviorObservationPayload>
 /**
  * Model AssessmentScore
- * 
+ *
  */
 export type AssessmentScore = $Result.DefaultSelection<Prisma.$AssessmentScorePayload>
 /**
  * Model TriageRecord
- * 
+ *
  */
 export type TriageRecord = $Result.DefaultSelection<Prisma.$TriageRecordPayload>
 /**
  * Model ClinicalNote
- * 
+ *
  */
 export type ClinicalNote = $Result.DefaultSelection<Prisma.$ClinicalNotePayload>
 /**
  * Model Activity
- * 
+ *
  */
 export type Activity = $Result.DefaultSelection<Prisma.$ActivityPayload>
 /**
+ * Model ClinicalNoteActivity
+ *
+ */
+export type ClinicalNoteActivity = $Result.DefaultSelection<Prisma.$ClinicalNoteActivityPayload>
+/**
  * Model ActivityAssignment
- * 
+ *
  */
 export type ActivityAssignment = $Result.DefaultSelection<Prisma.$ActivityAssignmentPayload>
 /**
  * Model AvailabilitySlot
- * 
+ *
  */
 export type AvailabilitySlot = $Result.DefaultSelection<Prisma.$AvailabilitySlotPayload>
 /**
  * Model TreatmentPlan
- * 
+ *
  */
 export type TreatmentPlan = $Result.DefaultSelection<Prisma.$TreatmentPlanPayload>
 /**
  * Model TreatmentPlanSession
- * 
+ *
  */
 export type TreatmentPlanSession = $Result.DefaultSelection<Prisma.$TreatmentPlanSessionPayload>
 /**
  * Model TreatmentPlanHistory
- * 
+ *
  */
 export type TreatmentPlanHistory = $Result.DefaultSelection<Prisma.$TreatmentPlanHistoryPayload>
 /**
  * Model Invoice
- * 
+ *
  */
 export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
 /**
  * Model Payment
- * 
+ *
  */
 export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
 
@@ -370,7 +375,7 @@ export class PrismaClient<
    *   prisma.user.create({ data: { name: 'Alice' } }),
    * ])
    * ```
-   * 
+   *
    * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
    */
   $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
@@ -511,6 +516,16 @@ export class PrismaClient<
     * ```
     */
   get activity(): Prisma.ActivityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.clinicalNoteActivity`: Exposes CRUD operations for the **ClinicalNoteActivity** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ClinicalNoteActivities
+    * const clinicalNoteActivities = await prisma.clinicalNoteActivity.findMany()
+    * ```
+    */
+  get clinicalNoteActivity(): Prisma.ClinicalNoteActivityDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.activityAssignment`: Exposes CRUD operations for the **ActivityAssignment** model.
@@ -1035,6 +1050,7 @@ export namespace Prisma {
     TriageRecord: 'TriageRecord',
     ClinicalNote: 'ClinicalNote',
     Activity: 'Activity',
+    ClinicalNoteActivity: 'ClinicalNoteActivity',
     ActivityAssignment: 'ActivityAssignment',
     AvailabilitySlot: 'AvailabilitySlot',
     TreatmentPlan: 'TreatmentPlan',
@@ -1060,7 +1076,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "specialist" | "parent" | "child" | "booking" | "bookingProposal" | "consent" | "milestone" | "childMilestone" | "behaviorObservation" | "assessmentScore" | "triageRecord" | "clinicalNote" | "activity" | "activityAssignment" | "availabilitySlot" | "treatmentPlan" | "treatmentPlanSession" | "treatmentPlanHistory" | "invoice" | "payment"
+      modelProps: "specialist" | "parent" | "child" | "booking" | "bookingProposal" | "consent" | "milestone" | "childMilestone" | "behaviorObservation" | "assessmentScore" | "triageRecord" | "clinicalNote" | "activity" | "clinicalNoteActivity" | "activityAssignment" | "availabilitySlot" | "treatmentPlan" | "treatmentPlanSession" | "treatmentPlanHistory" | "invoice" | "payment"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2026,6 +2042,80 @@ export namespace Prisma {
           }
         }
       }
+      ClinicalNoteActivity: {
+        payload: Prisma.$ClinicalNoteActivityPayload<ExtArgs>
+        fields: Prisma.ClinicalNoteActivityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ClinicalNoteActivityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ClinicalNoteActivityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          findFirst: {
+            args: Prisma.ClinicalNoteActivityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ClinicalNoteActivityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          findMany: {
+            args: Prisma.ClinicalNoteActivityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>[]
+          }
+          create: {
+            args: Prisma.ClinicalNoteActivityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          createMany: {
+            args: Prisma.ClinicalNoteActivityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ClinicalNoteActivityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>[]
+          }
+          delete: {
+            args: Prisma.ClinicalNoteActivityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          update: {
+            args: Prisma.ClinicalNoteActivityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          deleteMany: {
+            args: Prisma.ClinicalNoteActivityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ClinicalNoteActivityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ClinicalNoteActivityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>[]
+          }
+          upsert: {
+            args: Prisma.ClinicalNoteActivityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalNoteActivityPayload>
+          }
+          aggregate: {
+            args: Prisma.ClinicalNoteActivityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateClinicalNoteActivity>
+          }
+          groupBy: {
+            args: Prisma.ClinicalNoteActivityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ClinicalNoteActivityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ClinicalNoteActivityCountArgs<ExtArgs>
+            result: $Utils.Optional<ClinicalNoteActivityCountAggregateOutputType> | number
+          }
+        }
+      }
       ActivityAssignment: {
         payload: Prisma.$ActivityAssignmentPayload<ExtArgs>
         fields: Prisma.ActivityAssignmentFieldRefs
@@ -2589,7 +2679,7 @@ export namespace Prisma {
      * ```
      * // Shorthand for `emit: 'stdout'`
      * log: ['query', 'info', 'warn', 'error']
-     * 
+     *
      * // Emit as events only
      * log: [
      *   { emit: 'event', level: 'query' },
@@ -2597,14 +2687,14 @@ export namespace Prisma {
      *   { emit: 'event', level: 'warn' }
      *   { emit: 'event', level: 'error' }
      * ]
-     * 
+     *
      * / Emit as events and log to stdout
      * og: [
      *  { emit: 'stdout', level: 'query' },
      *  { emit: 'stdout', level: 'info' },
      *  { emit: 'stdout', level: 'warn' }
      *  { emit: 'stdout', level: 'error' }
-     * 
+     *
      * ```
      * Read more in our [docs](https://www.prisma.io/docs/reference/tools-and-interfaces/prisma-client/logging#the-log-option).
      */
@@ -2625,7 +2715,7 @@ export namespace Prisma {
     adapter?: runtime.SqlDriverAdapterFactory | null
     /**
      * Global configuration for omitting model fields by default.
-     * 
+     *
      * @example
      * ```
      * const prisma = new PrismaClient({
@@ -2653,6 +2743,7 @@ export namespace Prisma {
     triageRecord?: TriageRecordOmit
     clinicalNote?: ClinicalNoteOmit
     activity?: ActivityOmit
+    clinicalNoteActivity?: ClinicalNoteActivityOmit
     activityAssignment?: ActivityAssignmentOmit
     availabilitySlot?: AvailabilitySlotOmit
     treatmentPlan?: TreatmentPlanOmit
@@ -2744,6 +2835,7 @@ export namespace Prisma {
     consents: number
     notes: number
     activities: number
+    customActivities: number
     availability: number
     treatmentPlans: number
     invoices: number
@@ -2754,6 +2846,7 @@ export namespace Prisma {
     consents?: boolean | SpecialistCountOutputTypeCountConsentsArgs
     notes?: boolean | SpecialistCountOutputTypeCountNotesArgs
     activities?: boolean | SpecialistCountOutputTypeCountActivitiesArgs
+    customActivities?: boolean | SpecialistCountOutputTypeCountCustomActivitiesArgs
     availability?: boolean | SpecialistCountOutputTypeCountAvailabilityArgs
     treatmentPlans?: boolean | SpecialistCountOutputTypeCountTreatmentPlansArgs
     invoices?: boolean | SpecialistCountOutputTypeCountInvoicesArgs
@@ -2796,6 +2889,13 @@ export namespace Prisma {
    */
   export type SpecialistCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ActivityAssignmentWhereInput
+  }
+
+  /**
+   * SpecialistCountOutputType without action
+   */
+  export type SpecialistCountOutputTypeCountCustomActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ActivityWhereInput
   }
 
   /**
@@ -3080,15 +3180,48 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ClinicalNoteCountOutputType
+   */
+
+  export type ClinicalNoteCountOutputType = {
+    activities: number
+  }
+
+  export type ClinicalNoteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    activities?: boolean | ClinicalNoteCountOutputTypeCountActivitiesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ClinicalNoteCountOutputType without action
+   */
+  export type ClinicalNoteCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteCountOutputType
+     */
+    select?: ClinicalNoteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ClinicalNoteCountOutputType without action
+   */
+  export type ClinicalNoteCountOutputTypeCountActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClinicalNoteActivityWhereInput
+  }
+
+
+  /**
    * Count Type ActivityCountOutputType
    */
 
   export type ActivityCountOutputType = {
     assignments: number
+    clinicalNoteActivities: number
   }
 
   export type ActivityCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignments?: boolean | ActivityCountOutputTypeCountAssignmentsArgs
+    clinicalNoteActivities?: boolean | ActivityCountOutputTypeCountClinicalNoteActivitiesArgs
   }
 
   // Custom InputTypes
@@ -3107,6 +3240,13 @@ export namespace Prisma {
    */
   export type ActivityCountOutputTypeCountAssignmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ActivityAssignmentWhereInput
+  }
+
+  /**
+   * ActivityCountOutputType without action
+   */
+  export type ActivityCountOutputTypeCountClinicalNoteActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClinicalNoteActivityWhereInput
   }
 
 
@@ -3396,55 +3536,55 @@ export namespace Prisma {
     where?: SpecialistWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Specialists to fetch.
      */
     orderBy?: SpecialistOrderByWithRelationInput | SpecialistOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: SpecialistWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Specialists from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Specialists.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Specialists
     **/
     _count?: true | SpecialistCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: SpecialistAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: SpecialistSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: SpecialistMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: SpecialistMaxAggregateInputType
@@ -3536,6 +3676,7 @@ export namespace Prisma {
     consents?: boolean | Specialist$consentsArgs<ExtArgs>
     notes?: boolean | Specialist$notesArgs<ExtArgs>
     activities?: boolean | Specialist$activitiesArgs<ExtArgs>
+    customActivities?: boolean | Specialist$customActivitiesArgs<ExtArgs>
     availability?: boolean | Specialist$availabilityArgs<ExtArgs>
     treatmentPlans?: boolean | Specialist$treatmentPlansArgs<ExtArgs>
     invoices?: boolean | Specialist$invoicesArgs<ExtArgs>
@@ -3608,6 +3749,7 @@ export namespace Prisma {
     consents?: boolean | Specialist$consentsArgs<ExtArgs>
     notes?: boolean | Specialist$notesArgs<ExtArgs>
     activities?: boolean | Specialist$activitiesArgs<ExtArgs>
+    customActivities?: boolean | Specialist$customActivitiesArgs<ExtArgs>
     availability?: boolean | Specialist$availabilityArgs<ExtArgs>
     treatmentPlans?: boolean | Specialist$treatmentPlansArgs<ExtArgs>
     invoices?: boolean | Specialist$invoicesArgs<ExtArgs>
@@ -3623,6 +3765,7 @@ export namespace Prisma {
       consents: Prisma.$ConsentPayload<ExtArgs>[]
       notes: Prisma.$ClinicalNotePayload<ExtArgs>[]
       activities: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
+      customActivities: Prisma.$ActivityPayload<ExtArgs>[]
       availability: Prisma.$AvailabilitySlotPayload<ExtArgs>[]
       treatmentPlans: Prisma.$TreatmentPlanPayload<ExtArgs>[]
       invoices: Prisma.$InvoicePayload<ExtArgs>[]
@@ -3724,13 +3867,13 @@ export namespace Prisma {
      * @example
      * // Get all Specialists
      * const specialists = await prisma.specialist.findMany()
-     * 
+     *
      * // Get first 10 Specialists
      * const specialists = await prisma.specialist.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const specialistWithIdOnly = await prisma.specialist.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends SpecialistFindManyArgs>(args?: SelectSubset<T, SpecialistFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -3744,7 +3887,7 @@ export namespace Prisma {
      *     // ... data to create a Specialist
      *   }
      * })
-     * 
+     *
      */
     create<T extends SpecialistCreateArgs>(args: SelectSubset<T, SpecialistCreateArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3758,7 +3901,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends SpecialistCreateManyArgs>(args?: SelectSubset<T, SpecialistCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3772,7 +3915,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Specialists and only return the `id`
      * const specialistWithIdOnly = await prisma.specialist.createManyAndReturn({
      *   select: { id: true },
@@ -3782,7 +3925,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends SpecialistCreateManyAndReturnArgs>(args?: SelectSubset<T, SpecialistCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -3796,7 +3939,7 @@ export namespace Prisma {
      *     // ... filter to delete one Specialist
      *   }
      * })
-     * 
+     *
      */
     delete<T extends SpecialistDeleteArgs>(args: SelectSubset<T, SpecialistDeleteArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3813,7 +3956,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends SpecialistUpdateArgs>(args: SelectSubset<T, SpecialistUpdateArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -3827,7 +3970,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends SpecialistDeleteManyArgs>(args?: SelectSubset<T, SpecialistDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3846,7 +3989,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends SpecialistUpdateManyArgs>(args: SelectSubset<T, SpecialistUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -3863,7 +4006,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Specialists and only return the `id`
      * const specialistWithIdOnly = await prisma.specialist.updateManyAndReturn({
      *   select: { id: true },
@@ -3876,7 +4019,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends SpecialistUpdateManyAndReturnArgs>(args: SelectSubset<T, SpecialistUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -3965,7 +4108,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends SpecialistGroupByArgs,
@@ -4043,6 +4186,7 @@ export namespace Prisma {
     consents<T extends Specialist$consentsArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$consentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notes<T extends Specialist$notesArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     activities<T extends Specialist$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customActivities<T extends Specialist$customActivitiesArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$customActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     availability<T extends Specialist$availabilityArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     treatmentPlans<T extends Specialist$treatmentPlansArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$treatmentPlansArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoices<T extends Specialist$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Specialist$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4093,7 +4237,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Specialist", 'DateTime'>
     readonly updatedAt: FieldRef<"Specialist", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -4162,31 +4306,31 @@ export namespace Prisma {
     where?: SpecialistWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Specialists to fetch.
      */
     orderBy?: SpecialistOrderByWithRelationInput | SpecialistOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Specialists.
      */
     cursor?: SpecialistWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Specialists from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Specialists.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Specialists.
      */
     distinct?: SpecialistScalarFieldEnum | SpecialistScalarFieldEnum[]
@@ -4214,31 +4358,31 @@ export namespace Prisma {
     where?: SpecialistWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Specialists to fetch.
      */
     orderBy?: SpecialistOrderByWithRelationInput | SpecialistOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Specialists.
      */
     cursor?: SpecialistWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Specialists from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Specialists.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Specialists.
      */
     distinct?: SpecialistScalarFieldEnum | SpecialistScalarFieldEnum[]
@@ -4266,25 +4410,25 @@ export namespace Prisma {
     where?: SpecialistWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Specialists to fetch.
      */
     orderBy?: SpecialistOrderByWithRelationInput | SpecialistOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Specialists.
      */
     cursor?: SpecialistWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Specialists from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Specialists.
      */
     skip?: number
@@ -4576,6 +4720,30 @@ export namespace Prisma {
   }
 
   /**
+   * Specialist.customActivities
+   */
+  export type Specialist$customActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Activity
+     */
+    select?: ActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Activity
+     */
+    omit?: ActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityInclude<ExtArgs> | null
+    where?: ActivityWhereInput
+    orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
+    cursor?: ActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
+  }
+
+  /**
    * Specialist.availability
    */
   export type Specialist$availabilityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4746,43 +4914,43 @@ export namespace Prisma {
     where?: ParentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Parents to fetch.
      */
     orderBy?: ParentOrderByWithRelationInput | ParentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ParentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Parents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Parents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Parents
     **/
     _count?: true | ParentCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ParentMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ParentMaxAggregateInputType
@@ -4989,13 +5157,13 @@ export namespace Prisma {
      * @example
      * // Get all Parents
      * const parents = await prisma.parent.findMany()
-     * 
+     *
      * // Get first 10 Parents
      * const parents = await prisma.parent.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const parentWithIdOnly = await prisma.parent.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ParentFindManyArgs>(args?: SelectSubset<T, ParentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -5009,7 +5177,7 @@ export namespace Prisma {
      *     // ... data to create a Parent
      *   }
      * })
-     * 
+     *
      */
     create<T extends ParentCreateArgs>(args: SelectSubset<T, ParentCreateArgs<ExtArgs>>): Prisma__ParentClient<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5023,7 +5191,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ParentCreateManyArgs>(args?: SelectSubset<T, ParentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5037,7 +5205,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Parents and only return the `id`
      * const parentWithIdOnly = await prisma.parent.createManyAndReturn({
      *   select: { id: true },
@@ -5047,7 +5215,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ParentCreateManyAndReturnArgs>(args?: SelectSubset<T, ParentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -5061,7 +5229,7 @@ export namespace Prisma {
      *     // ... filter to delete one Parent
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ParentDeleteArgs>(args: SelectSubset<T, ParentDeleteArgs<ExtArgs>>): Prisma__ParentClient<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5078,7 +5246,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ParentUpdateArgs>(args: SelectSubset<T, ParentUpdateArgs<ExtArgs>>): Prisma__ParentClient<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -5092,7 +5260,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ParentDeleteManyArgs>(args?: SelectSubset<T, ParentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5111,7 +5279,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ParentUpdateManyArgs>(args: SelectSubset<T, ParentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -5128,7 +5296,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Parents and only return the `id`
      * const parentWithIdOnly = await prisma.parent.updateManyAndReturn({
      *   select: { id: true },
@@ -5141,7 +5309,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ParentUpdateManyAndReturnArgs>(args: SelectSubset<T, ParentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ParentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -5230,7 +5398,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ParentGroupByArgs,
@@ -5345,7 +5513,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Parent", 'DateTime'>
     readonly updatedAt: FieldRef<"Parent", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -5414,31 +5582,31 @@ export namespace Prisma {
     where?: ParentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Parents to fetch.
      */
     orderBy?: ParentOrderByWithRelationInput | ParentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Parents.
      */
     cursor?: ParentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Parents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Parents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Parents.
      */
     distinct?: ParentScalarFieldEnum | ParentScalarFieldEnum[]
@@ -5466,31 +5634,31 @@ export namespace Prisma {
     where?: ParentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Parents to fetch.
      */
     orderBy?: ParentOrderByWithRelationInput | ParentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Parents.
      */
     cursor?: ParentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Parents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Parents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Parents.
      */
     distinct?: ParentScalarFieldEnum | ParentScalarFieldEnum[]
@@ -5518,25 +5686,25 @@ export namespace Prisma {
     where?: ParentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Parents to fetch.
      */
     orderBy?: ParentOrderByWithRelationInput | ParentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Parents.
      */
     cursor?: ParentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Parents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Parents.
      */
     skip?: number
@@ -5938,43 +6106,43 @@ export namespace Prisma {
     where?: ChildWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Children to fetch.
      */
     orderBy?: ChildOrderByWithRelationInput | ChildOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ChildWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Children from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Children.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Children
     **/
     _count?: true | ChildCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ChildMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ChildMaxAggregateInputType
@@ -6223,13 +6391,13 @@ export namespace Prisma {
      * @example
      * // Get all Children
      * const children = await prisma.child.findMany()
-     * 
+     *
      * // Get first 10 Children
      * const children = await prisma.child.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const childWithIdOnly = await prisma.child.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ChildFindManyArgs>(args?: SelectSubset<T, ChildFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -6243,7 +6411,7 @@ export namespace Prisma {
      *     // ... data to create a Child
      *   }
      * })
-     * 
+     *
      */
     create<T extends ChildCreateArgs>(args: SelectSubset<T, ChildCreateArgs<ExtArgs>>): Prisma__ChildClient<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6257,7 +6425,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ChildCreateManyArgs>(args?: SelectSubset<T, ChildCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6271,7 +6439,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Children and only return the `id`
      * const childWithIdOnly = await prisma.child.createManyAndReturn({
      *   select: { id: true },
@@ -6281,7 +6449,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ChildCreateManyAndReturnArgs>(args?: SelectSubset<T, ChildCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -6295,7 +6463,7 @@ export namespace Prisma {
      *     // ... filter to delete one Child
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ChildDeleteArgs>(args: SelectSubset<T, ChildDeleteArgs<ExtArgs>>): Prisma__ChildClient<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6312,7 +6480,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ChildUpdateArgs>(args: SelectSubset<T, ChildUpdateArgs<ExtArgs>>): Prisma__ChildClient<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -6326,7 +6494,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ChildDeleteManyArgs>(args?: SelectSubset<T, ChildDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6345,7 +6513,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ChildUpdateManyArgs>(args: SelectSubset<T, ChildUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -6362,7 +6530,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Children and only return the `id`
      * const childWithIdOnly = await prisma.child.updateManyAndReturn({
      *   select: { id: true },
@@ -6375,7 +6543,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ChildUpdateManyAndReturnArgs>(args: SelectSubset<T, ChildUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -6464,7 +6632,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ChildGroupByArgs,
@@ -6589,7 +6757,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Child", 'DateTime'>
     readonly updatedAt: FieldRef<"Child", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -6658,31 +6826,31 @@ export namespace Prisma {
     where?: ChildWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Children to fetch.
      */
     orderBy?: ChildOrderByWithRelationInput | ChildOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Children.
      */
     cursor?: ChildWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Children from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Children.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Children.
      */
     distinct?: ChildScalarFieldEnum | ChildScalarFieldEnum[]
@@ -6710,31 +6878,31 @@ export namespace Prisma {
     where?: ChildWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Children to fetch.
      */
     orderBy?: ChildOrderByWithRelationInput | ChildOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Children.
      */
     cursor?: ChildWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Children from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Children.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Children.
      */
     distinct?: ChildScalarFieldEnum | ChildScalarFieldEnum[]
@@ -6762,25 +6930,25 @@ export namespace Prisma {
     where?: ChildWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Children to fetch.
      */
     orderBy?: ChildOrderByWithRelationInput | ChildOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Children.
      */
     cursor?: ChildWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Children from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Children.
      */
     skip?: number
@@ -7464,55 +7632,55 @@ export namespace Prisma {
     where?: BookingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Bookings to fetch.
      */
     orderBy?: BookingOrderByWithRelationInput | BookingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: BookingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Bookings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Bookings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Bookings
     **/
     _count?: true | BookingCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: BookingAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: BookingSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: BookingMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: BookingMaxAggregateInputType
@@ -7853,13 +8021,13 @@ export namespace Prisma {
      * @example
      * // Get all Bookings
      * const bookings = await prisma.booking.findMany()
-     * 
+     *
      * // Get first 10 Bookings
      * const bookings = await prisma.booking.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const bookingWithIdOnly = await prisma.booking.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends BookingFindManyArgs>(args?: SelectSubset<T, BookingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -7873,7 +8041,7 @@ export namespace Prisma {
      *     // ... data to create a Booking
      *   }
      * })
-     * 
+     *
      */
     create<T extends BookingCreateArgs>(args: SelectSubset<T, BookingCreateArgs<ExtArgs>>): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7887,7 +8055,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends BookingCreateManyArgs>(args?: SelectSubset<T, BookingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7901,7 +8069,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Bookings and only return the `id`
      * const bookingWithIdOnly = await prisma.booking.createManyAndReturn({
      *   select: { id: true },
@@ -7911,7 +8079,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends BookingCreateManyAndReturnArgs>(args?: SelectSubset<T, BookingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -7925,7 +8093,7 @@ export namespace Prisma {
      *     // ... filter to delete one Booking
      *   }
      * })
-     * 
+     *
      */
     delete<T extends BookingDeleteArgs>(args: SelectSubset<T, BookingDeleteArgs<ExtArgs>>): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7942,7 +8110,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends BookingUpdateArgs>(args: SelectSubset<T, BookingUpdateArgs<ExtArgs>>): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -7956,7 +8124,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends BookingDeleteManyArgs>(args?: SelectSubset<T, BookingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7975,7 +8143,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends BookingUpdateManyArgs>(args: SelectSubset<T, BookingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -7992,7 +8160,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Bookings and only return the `id`
      * const bookingWithIdOnly = await prisma.booking.updateManyAndReturn({
      *   select: { id: true },
@@ -8005,7 +8173,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends BookingUpdateManyAndReturnArgs>(args: SelectSubset<T, BookingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -8094,7 +8262,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends BookingGroupByArgs,
@@ -8229,7 +8397,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Booking", 'DateTime'>
     readonly updatedAt: FieldRef<"Booking", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -8298,31 +8466,31 @@ export namespace Prisma {
     where?: BookingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Bookings to fetch.
      */
     orderBy?: BookingOrderByWithRelationInput | BookingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Bookings.
      */
     cursor?: BookingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Bookings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Bookings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Bookings.
      */
     distinct?: BookingScalarFieldEnum | BookingScalarFieldEnum[]
@@ -8350,31 +8518,31 @@ export namespace Prisma {
     where?: BookingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Bookings to fetch.
      */
     orderBy?: BookingOrderByWithRelationInput | BookingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Bookings.
      */
     cursor?: BookingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Bookings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Bookings.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Bookings.
      */
     distinct?: BookingScalarFieldEnum | BookingScalarFieldEnum[]
@@ -8402,25 +8570,25 @@ export namespace Prisma {
     where?: BookingWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Bookings to fetch.
      */
     orderBy?: BookingOrderByWithRelationInput | BookingOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Bookings.
      */
     cursor?: BookingWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Bookings from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Bookings.
      */
     skip?: number
@@ -8826,43 +8994,43 @@ export namespace Prisma {
     where?: BookingProposalWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BookingProposals to fetch.
      */
     orderBy?: BookingProposalOrderByWithRelationInput | BookingProposalOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: BookingProposalWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BookingProposals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BookingProposals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned BookingProposals
     **/
     _count?: true | BookingProposalCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: BookingProposalMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: BookingProposalMaxAggregateInputType
@@ -9058,13 +9226,13 @@ export namespace Prisma {
      * @example
      * // Get all BookingProposals
      * const bookingProposals = await prisma.bookingProposal.findMany()
-     * 
+     *
      * // Get first 10 BookingProposals
      * const bookingProposals = await prisma.bookingProposal.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const bookingProposalWithIdOnly = await prisma.bookingProposal.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends BookingProposalFindManyArgs>(args?: SelectSubset<T, BookingProposalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -9078,7 +9246,7 @@ export namespace Prisma {
      *     // ... data to create a BookingProposal
      *   }
      * })
-     * 
+     *
      */
     create<T extends BookingProposalCreateArgs>(args: SelectSubset<T, BookingProposalCreateArgs<ExtArgs>>): Prisma__BookingProposalClient<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9092,7 +9260,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends BookingProposalCreateManyArgs>(args?: SelectSubset<T, BookingProposalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9106,7 +9274,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many BookingProposals and only return the `id`
      * const bookingProposalWithIdOnly = await prisma.bookingProposal.createManyAndReturn({
      *   select: { id: true },
@@ -9116,7 +9284,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends BookingProposalCreateManyAndReturnArgs>(args?: SelectSubset<T, BookingProposalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -9130,7 +9298,7 @@ export namespace Prisma {
      *     // ... filter to delete one BookingProposal
      *   }
      * })
-     * 
+     *
      */
     delete<T extends BookingProposalDeleteArgs>(args: SelectSubset<T, BookingProposalDeleteArgs<ExtArgs>>): Prisma__BookingProposalClient<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9147,7 +9315,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends BookingProposalUpdateArgs>(args: SelectSubset<T, BookingProposalUpdateArgs<ExtArgs>>): Prisma__BookingProposalClient<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -9161,7 +9329,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends BookingProposalDeleteManyArgs>(args?: SelectSubset<T, BookingProposalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9180,7 +9348,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends BookingProposalUpdateManyArgs>(args: SelectSubset<T, BookingProposalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -9197,7 +9365,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more BookingProposals and only return the `id`
      * const bookingProposalWithIdOnly = await prisma.bookingProposal.updateManyAndReturn({
      *   select: { id: true },
@@ -9210,7 +9378,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends BookingProposalUpdateManyAndReturnArgs>(args: SelectSubset<T, BookingProposalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingProposalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -9299,7 +9467,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends BookingProposalGroupByArgs,
@@ -9410,7 +9578,7 @@ export namespace Prisma {
     readonly status: FieldRef<"BookingProposal", 'ProposalStatus'>
     readonly createdAt: FieldRef<"BookingProposal", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -9479,31 +9647,31 @@ export namespace Prisma {
     where?: BookingProposalWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BookingProposals to fetch.
      */
     orderBy?: BookingProposalOrderByWithRelationInput | BookingProposalOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for BookingProposals.
      */
     cursor?: BookingProposalWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BookingProposals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BookingProposals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of BookingProposals.
      */
     distinct?: BookingProposalScalarFieldEnum | BookingProposalScalarFieldEnum[]
@@ -9531,31 +9699,31 @@ export namespace Prisma {
     where?: BookingProposalWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BookingProposals to fetch.
      */
     orderBy?: BookingProposalOrderByWithRelationInput | BookingProposalOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for BookingProposals.
      */
     cursor?: BookingProposalWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BookingProposals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BookingProposals.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of BookingProposals.
      */
     distinct?: BookingProposalScalarFieldEnum | BookingProposalScalarFieldEnum[]
@@ -9583,25 +9751,25 @@ export namespace Prisma {
     where?: BookingProposalWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BookingProposals to fetch.
      */
     orderBy?: BookingProposalOrderByWithRelationInput | BookingProposalOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing BookingProposals.
      */
     cursor?: BookingProposalWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BookingProposals from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BookingProposals.
      */
     skip?: number
@@ -9897,43 +10065,43 @@ export namespace Prisma {
     where?: ConsentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Consents to fetch.
      */
     orderBy?: ConsentOrderByWithRelationInput | ConsentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ConsentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Consents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Consents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Consents
     **/
     _count?: true | ConsentCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ConsentMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ConsentMaxAggregateInputType
@@ -10136,13 +10304,13 @@ export namespace Prisma {
      * @example
      * // Get all Consents
      * const consents = await prisma.consent.findMany()
-     * 
+     *
      * // Get first 10 Consents
      * const consents = await prisma.consent.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const consentWithIdOnly = await prisma.consent.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ConsentFindManyArgs>(args?: SelectSubset<T, ConsentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -10156,7 +10324,7 @@ export namespace Prisma {
      *     // ... data to create a Consent
      *   }
      * })
-     * 
+     *
      */
     create<T extends ConsentCreateArgs>(args: SelectSubset<T, ConsentCreateArgs<ExtArgs>>): Prisma__ConsentClient<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10170,7 +10338,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ConsentCreateManyArgs>(args?: SelectSubset<T, ConsentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10184,7 +10352,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Consents and only return the `id`
      * const consentWithIdOnly = await prisma.consent.createManyAndReturn({
      *   select: { id: true },
@@ -10194,7 +10362,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ConsentCreateManyAndReturnArgs>(args?: SelectSubset<T, ConsentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -10208,7 +10376,7 @@ export namespace Prisma {
      *     // ... filter to delete one Consent
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ConsentDeleteArgs>(args: SelectSubset<T, ConsentDeleteArgs<ExtArgs>>): Prisma__ConsentClient<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10225,7 +10393,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ConsentUpdateArgs>(args: SelectSubset<T, ConsentUpdateArgs<ExtArgs>>): Prisma__ConsentClient<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -10239,7 +10407,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ConsentDeleteManyArgs>(args?: SelectSubset<T, ConsentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10258,7 +10426,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ConsentUpdateManyArgs>(args: SelectSubset<T, ConsentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -10275,7 +10443,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Consents and only return the `id`
      * const consentWithIdOnly = await prisma.consent.updateManyAndReturn({
      *   select: { id: true },
@@ -10288,7 +10456,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ConsentUpdateManyAndReturnArgs>(args: SelectSubset<T, ConsentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConsentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -10377,7 +10545,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ConsentGroupByArgs,
@@ -10489,7 +10657,7 @@ export namespace Prisma {
     readonly revokedAt: FieldRef<"Consent", 'DateTime'>
     readonly createdAt: FieldRef<"Consent", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -10558,31 +10726,31 @@ export namespace Prisma {
     where?: ConsentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Consents to fetch.
      */
     orderBy?: ConsentOrderByWithRelationInput | ConsentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Consents.
      */
     cursor?: ConsentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Consents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Consents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Consents.
      */
     distinct?: ConsentScalarFieldEnum | ConsentScalarFieldEnum[]
@@ -10610,31 +10778,31 @@ export namespace Prisma {
     where?: ConsentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Consents to fetch.
      */
     orderBy?: ConsentOrderByWithRelationInput | ConsentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Consents.
      */
     cursor?: ConsentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Consents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Consents.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Consents.
      */
     distinct?: ConsentScalarFieldEnum | ConsentScalarFieldEnum[]
@@ -10662,25 +10830,25 @@ export namespace Prisma {
     where?: ConsentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Consents to fetch.
      */
     orderBy?: ConsentOrderByWithRelationInput | ConsentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Consents.
      */
     cursor?: ConsentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Consents from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Consents.
      */
     skip?: number
@@ -11010,55 +11178,55 @@ export namespace Prisma {
     where?: MilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Milestones to fetch.
      */
     orderBy?: MilestoneOrderByWithRelationInput | MilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: MilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Milestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Milestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Milestones
     **/
     _count?: true | MilestoneCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: MilestoneAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: MilestoneSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: MilestoneMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: MilestoneMaxAggregateInputType
@@ -11266,13 +11434,13 @@ export namespace Prisma {
      * @example
      * // Get all Milestones
      * const milestones = await prisma.milestone.findMany()
-     * 
+     *
      * // Get first 10 Milestones
      * const milestones = await prisma.milestone.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const milestoneWithIdOnly = await prisma.milestone.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends MilestoneFindManyArgs>(args?: SelectSubset<T, MilestoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -11286,7 +11454,7 @@ export namespace Prisma {
      *     // ... data to create a Milestone
      *   }
      * })
-     * 
+     *
      */
     create<T extends MilestoneCreateArgs>(args: SelectSubset<T, MilestoneCreateArgs<ExtArgs>>): Prisma__MilestoneClient<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11300,7 +11468,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends MilestoneCreateManyArgs>(args?: SelectSubset<T, MilestoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11314,7 +11482,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Milestones and only return the `id`
      * const milestoneWithIdOnly = await prisma.milestone.createManyAndReturn({
      *   select: { id: true },
@@ -11324,7 +11492,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends MilestoneCreateManyAndReturnArgs>(args?: SelectSubset<T, MilestoneCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -11338,7 +11506,7 @@ export namespace Prisma {
      *     // ... filter to delete one Milestone
      *   }
      * })
-     * 
+     *
      */
     delete<T extends MilestoneDeleteArgs>(args: SelectSubset<T, MilestoneDeleteArgs<ExtArgs>>): Prisma__MilestoneClient<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11355,7 +11523,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends MilestoneUpdateArgs>(args: SelectSubset<T, MilestoneUpdateArgs<ExtArgs>>): Prisma__MilestoneClient<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11369,7 +11537,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends MilestoneDeleteManyArgs>(args?: SelectSubset<T, MilestoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11388,7 +11556,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends MilestoneUpdateManyArgs>(args: SelectSubset<T, MilestoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11405,7 +11573,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Milestones and only return the `id`
      * const milestoneWithIdOnly = await prisma.milestone.updateManyAndReturn({
      *   select: { id: true },
@@ -11418,7 +11586,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends MilestoneUpdateManyAndReturnArgs>(args: SelectSubset<T, MilestoneUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -11507,7 +11675,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends MilestoneGroupByArgs,
@@ -11620,7 +11788,7 @@ export namespace Prisma {
     readonly isActive: FieldRef<"Milestone", 'Boolean'>
     readonly createdAt: FieldRef<"Milestone", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -11689,31 +11857,31 @@ export namespace Prisma {
     where?: MilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Milestones to fetch.
      */
     orderBy?: MilestoneOrderByWithRelationInput | MilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Milestones.
      */
     cursor?: MilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Milestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Milestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Milestones.
      */
     distinct?: MilestoneScalarFieldEnum | MilestoneScalarFieldEnum[]
@@ -11741,31 +11909,31 @@ export namespace Prisma {
     where?: MilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Milestones to fetch.
      */
     orderBy?: MilestoneOrderByWithRelationInput | MilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Milestones.
      */
     cursor?: MilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Milestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Milestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Milestones.
      */
     distinct?: MilestoneScalarFieldEnum | MilestoneScalarFieldEnum[]
@@ -11793,25 +11961,25 @@ export namespace Prisma {
     where?: MilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Milestones to fetch.
      */
     orderBy?: MilestoneOrderByWithRelationInput | MilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Milestones.
      */
     cursor?: MilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Milestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Milestones.
      */
     skip?: number
@@ -12135,43 +12303,43 @@ export namespace Prisma {
     where?: ChildMilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ChildMilestones to fetch.
      */
     orderBy?: ChildMilestoneOrderByWithRelationInput | ChildMilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ChildMilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ChildMilestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ChildMilestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ChildMilestones
     **/
     _count?: true | ChildMilestoneCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ChildMilestoneMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ChildMilestoneMaxAggregateInputType
@@ -12386,13 +12554,13 @@ export namespace Prisma {
      * @example
      * // Get all ChildMilestones
      * const childMilestones = await prisma.childMilestone.findMany()
-     * 
+     *
      * // Get first 10 ChildMilestones
      * const childMilestones = await prisma.childMilestone.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const childMilestoneWithIdOnly = await prisma.childMilestone.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ChildMilestoneFindManyArgs>(args?: SelectSubset<T, ChildMilestoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -12406,7 +12574,7 @@ export namespace Prisma {
      *     // ... data to create a ChildMilestone
      *   }
      * })
-     * 
+     *
      */
     create<T extends ChildMilestoneCreateArgs>(args: SelectSubset<T, ChildMilestoneCreateArgs<ExtArgs>>): Prisma__ChildMilestoneClient<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12420,7 +12588,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ChildMilestoneCreateManyArgs>(args?: SelectSubset<T, ChildMilestoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12434,7 +12602,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ChildMilestones and only return the `id`
      * const childMilestoneWithIdOnly = await prisma.childMilestone.createManyAndReturn({
      *   select: { id: true },
@@ -12444,7 +12612,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ChildMilestoneCreateManyAndReturnArgs>(args?: SelectSubset<T, ChildMilestoneCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -12458,7 +12626,7 @@ export namespace Prisma {
      *     // ... filter to delete one ChildMilestone
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ChildMilestoneDeleteArgs>(args: SelectSubset<T, ChildMilestoneDeleteArgs<ExtArgs>>): Prisma__ChildMilestoneClient<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12475,7 +12643,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ChildMilestoneUpdateArgs>(args: SelectSubset<T, ChildMilestoneUpdateArgs<ExtArgs>>): Prisma__ChildMilestoneClient<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -12489,7 +12657,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ChildMilestoneDeleteManyArgs>(args?: SelectSubset<T, ChildMilestoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12508,7 +12676,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ChildMilestoneUpdateManyArgs>(args: SelectSubset<T, ChildMilestoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -12525,7 +12693,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ChildMilestones and only return the `id`
      * const childMilestoneWithIdOnly = await prisma.childMilestone.updateManyAndReturn({
      *   select: { id: true },
@@ -12538,7 +12706,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ChildMilestoneUpdateManyAndReturnArgs>(args: SelectSubset<T, ChildMilestoneUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChildMilestonePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -12627,7 +12795,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ChildMilestoneGroupByArgs,
@@ -12741,7 +12909,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"ChildMilestone", 'DateTime'>
     readonly updatedAt: FieldRef<"ChildMilestone", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -12810,31 +12978,31 @@ export namespace Prisma {
     where?: ChildMilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ChildMilestones to fetch.
      */
     orderBy?: ChildMilestoneOrderByWithRelationInput | ChildMilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ChildMilestones.
      */
     cursor?: ChildMilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ChildMilestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ChildMilestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ChildMilestones.
      */
     distinct?: ChildMilestoneScalarFieldEnum | ChildMilestoneScalarFieldEnum[]
@@ -12862,31 +13030,31 @@ export namespace Prisma {
     where?: ChildMilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ChildMilestones to fetch.
      */
     orderBy?: ChildMilestoneOrderByWithRelationInput | ChildMilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ChildMilestones.
      */
     cursor?: ChildMilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ChildMilestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ChildMilestones.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ChildMilestones.
      */
     distinct?: ChildMilestoneScalarFieldEnum | ChildMilestoneScalarFieldEnum[]
@@ -12914,25 +13082,25 @@ export namespace Prisma {
     where?: ChildMilestoneWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ChildMilestones to fetch.
      */
     orderBy?: ChildMilestoneOrderByWithRelationInput | ChildMilestoneOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ChildMilestones.
      */
     cursor?: ChildMilestoneWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ChildMilestones from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ChildMilestones.
      */
     skip?: number
@@ -13228,43 +13396,43 @@ export namespace Prisma {
     where?: BehaviorObservationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BehaviorObservations to fetch.
      */
     orderBy?: BehaviorObservationOrderByWithRelationInput | BehaviorObservationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: BehaviorObservationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BehaviorObservations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BehaviorObservations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned BehaviorObservations
     **/
     _count?: true | BehaviorObservationCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: BehaviorObservationMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: BehaviorObservationMaxAggregateInputType
@@ -13460,13 +13628,13 @@ export namespace Prisma {
      * @example
      * // Get all BehaviorObservations
      * const behaviorObservations = await prisma.behaviorObservation.findMany()
-     * 
+     *
      * // Get first 10 BehaviorObservations
      * const behaviorObservations = await prisma.behaviorObservation.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const behaviorObservationWithIdOnly = await prisma.behaviorObservation.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends BehaviorObservationFindManyArgs>(args?: SelectSubset<T, BehaviorObservationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -13480,7 +13648,7 @@ export namespace Prisma {
      *     // ... data to create a BehaviorObservation
      *   }
      * })
-     * 
+     *
      */
     create<T extends BehaviorObservationCreateArgs>(args: SelectSubset<T, BehaviorObservationCreateArgs<ExtArgs>>): Prisma__BehaviorObservationClient<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13494,7 +13662,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends BehaviorObservationCreateManyArgs>(args?: SelectSubset<T, BehaviorObservationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13508,7 +13676,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many BehaviorObservations and only return the `id`
      * const behaviorObservationWithIdOnly = await prisma.behaviorObservation.createManyAndReturn({
      *   select: { id: true },
@@ -13518,7 +13686,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends BehaviorObservationCreateManyAndReturnArgs>(args?: SelectSubset<T, BehaviorObservationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -13532,7 +13700,7 @@ export namespace Prisma {
      *     // ... filter to delete one BehaviorObservation
      *   }
      * })
-     * 
+     *
      */
     delete<T extends BehaviorObservationDeleteArgs>(args: SelectSubset<T, BehaviorObservationDeleteArgs<ExtArgs>>): Prisma__BehaviorObservationClient<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13549,7 +13717,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends BehaviorObservationUpdateArgs>(args: SelectSubset<T, BehaviorObservationUpdateArgs<ExtArgs>>): Prisma__BehaviorObservationClient<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -13563,7 +13731,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends BehaviorObservationDeleteManyArgs>(args?: SelectSubset<T, BehaviorObservationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13582,7 +13750,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends BehaviorObservationUpdateManyArgs>(args: SelectSubset<T, BehaviorObservationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -13599,7 +13767,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more BehaviorObservations and only return the `id`
      * const behaviorObservationWithIdOnly = await prisma.behaviorObservation.updateManyAndReturn({
      *   select: { id: true },
@@ -13612,7 +13780,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends BehaviorObservationUpdateManyAndReturnArgs>(args: SelectSubset<T, BehaviorObservationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BehaviorObservationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -13701,7 +13869,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends BehaviorObservationGroupByArgs,
@@ -13812,7 +13980,7 @@ export namespace Prisma {
     readonly observedAt: FieldRef<"BehaviorObservation", 'DateTime'>
     readonly createdAt: FieldRef<"BehaviorObservation", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -13881,31 +14049,31 @@ export namespace Prisma {
     where?: BehaviorObservationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BehaviorObservations to fetch.
      */
     orderBy?: BehaviorObservationOrderByWithRelationInput | BehaviorObservationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for BehaviorObservations.
      */
     cursor?: BehaviorObservationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BehaviorObservations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BehaviorObservations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of BehaviorObservations.
      */
     distinct?: BehaviorObservationScalarFieldEnum | BehaviorObservationScalarFieldEnum[]
@@ -13933,31 +14101,31 @@ export namespace Prisma {
     where?: BehaviorObservationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BehaviorObservations to fetch.
      */
     orderBy?: BehaviorObservationOrderByWithRelationInput | BehaviorObservationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for BehaviorObservations.
      */
     cursor?: BehaviorObservationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BehaviorObservations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BehaviorObservations.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of BehaviorObservations.
      */
     distinct?: BehaviorObservationScalarFieldEnum | BehaviorObservationScalarFieldEnum[]
@@ -13985,25 +14153,25 @@ export namespace Prisma {
     where?: BehaviorObservationWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of BehaviorObservations to fetch.
      */
     orderBy?: BehaviorObservationOrderByWithRelationInput | BehaviorObservationOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing BehaviorObservations.
      */
     cursor?: BehaviorObservationWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` BehaviorObservations from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` BehaviorObservations.
      */
     skip?: number
@@ -14321,55 +14489,55 @@ export namespace Prisma {
     where?: AssessmentScoreWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AssessmentScores to fetch.
      */
     orderBy?: AssessmentScoreOrderByWithRelationInput | AssessmentScoreOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AssessmentScoreWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AssessmentScores from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AssessmentScores.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AssessmentScores
     **/
     _count?: true | AssessmentScoreCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: AssessmentScoreAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: AssessmentScoreSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AssessmentScoreMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AssessmentScoreMaxAggregateInputType
@@ -14569,13 +14737,13 @@ export namespace Prisma {
      * @example
      * // Get all AssessmentScores
      * const assessmentScores = await prisma.assessmentScore.findMany()
-     * 
+     *
      * // Get first 10 AssessmentScores
      * const assessmentScores = await prisma.assessmentScore.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const assessmentScoreWithIdOnly = await prisma.assessmentScore.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AssessmentScoreFindManyArgs>(args?: SelectSubset<T, AssessmentScoreFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -14589,7 +14757,7 @@ export namespace Prisma {
      *     // ... data to create a AssessmentScore
      *   }
      * })
-     * 
+     *
      */
     create<T extends AssessmentScoreCreateArgs>(args: SelectSubset<T, AssessmentScoreCreateArgs<ExtArgs>>): Prisma__AssessmentScoreClient<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14603,7 +14771,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AssessmentScoreCreateManyArgs>(args?: SelectSubset<T, AssessmentScoreCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14617,7 +14785,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AssessmentScores and only return the `id`
      * const assessmentScoreWithIdOnly = await prisma.assessmentScore.createManyAndReturn({
      *   select: { id: true },
@@ -14627,7 +14795,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AssessmentScoreCreateManyAndReturnArgs>(args?: SelectSubset<T, AssessmentScoreCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -14641,7 +14809,7 @@ export namespace Prisma {
      *     // ... filter to delete one AssessmentScore
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AssessmentScoreDeleteArgs>(args: SelectSubset<T, AssessmentScoreDeleteArgs<ExtArgs>>): Prisma__AssessmentScoreClient<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14658,7 +14826,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AssessmentScoreUpdateArgs>(args: SelectSubset<T, AssessmentScoreUpdateArgs<ExtArgs>>): Prisma__AssessmentScoreClient<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -14672,7 +14840,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AssessmentScoreDeleteManyArgs>(args?: SelectSubset<T, AssessmentScoreDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14691,7 +14859,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AssessmentScoreUpdateManyArgs>(args: SelectSubset<T, AssessmentScoreUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -14708,7 +14876,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AssessmentScores and only return the `id`
      * const assessmentScoreWithIdOnly = await prisma.assessmentScore.updateManyAndReturn({
      *   select: { id: true },
@@ -14721,7 +14889,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AssessmentScoreUpdateManyAndReturnArgs>(args: SelectSubset<T, AssessmentScoreUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssessmentScorePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -14810,7 +14978,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AssessmentScoreGroupByArgs,
@@ -14921,7 +15089,7 @@ export namespace Prisma {
     readonly maxScore: FieldRef<"AssessmentScore", 'Int'>
     readonly playedAt: FieldRef<"AssessmentScore", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -14990,31 +15158,31 @@ export namespace Prisma {
     where?: AssessmentScoreWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AssessmentScores to fetch.
      */
     orderBy?: AssessmentScoreOrderByWithRelationInput | AssessmentScoreOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AssessmentScores.
      */
     cursor?: AssessmentScoreWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AssessmentScores from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AssessmentScores.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AssessmentScores.
      */
     distinct?: AssessmentScoreScalarFieldEnum | AssessmentScoreScalarFieldEnum[]
@@ -15042,31 +15210,31 @@ export namespace Prisma {
     where?: AssessmentScoreWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AssessmentScores to fetch.
      */
     orderBy?: AssessmentScoreOrderByWithRelationInput | AssessmentScoreOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AssessmentScores.
      */
     cursor?: AssessmentScoreWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AssessmentScores from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AssessmentScores.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AssessmentScores.
      */
     distinct?: AssessmentScoreScalarFieldEnum | AssessmentScoreScalarFieldEnum[]
@@ -15094,25 +15262,25 @@ export namespace Prisma {
     where?: AssessmentScoreWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AssessmentScores to fetch.
      */
     orderBy?: AssessmentScoreOrderByWithRelationInput | AssessmentScoreOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AssessmentScores.
      */
     cursor?: AssessmentScoreWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AssessmentScores from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AssessmentScores.
      */
     skip?: number
@@ -15402,43 +15570,43 @@ export namespace Prisma {
     where?: TriageRecordWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TriageRecords to fetch.
      */
     orderBy?: TriageRecordOrderByWithRelationInput | TriageRecordOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: TriageRecordWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TriageRecords from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TriageRecords.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned TriageRecords
     **/
     _count?: true | TriageRecordCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: TriageRecordMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: TriageRecordMaxAggregateInputType
@@ -15628,13 +15796,13 @@ export namespace Prisma {
      * @example
      * // Get all TriageRecords
      * const triageRecords = await prisma.triageRecord.findMany()
-     * 
+     *
      * // Get first 10 TriageRecords
      * const triageRecords = await prisma.triageRecord.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const triageRecordWithIdOnly = await prisma.triageRecord.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends TriageRecordFindManyArgs>(args?: SelectSubset<T, TriageRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -15648,7 +15816,7 @@ export namespace Prisma {
      *     // ... data to create a TriageRecord
      *   }
      * })
-     * 
+     *
      */
     create<T extends TriageRecordCreateArgs>(args: SelectSubset<T, TriageRecordCreateArgs<ExtArgs>>): Prisma__TriageRecordClient<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15662,7 +15830,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends TriageRecordCreateManyArgs>(args?: SelectSubset<T, TriageRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15676,7 +15844,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many TriageRecords and only return the `id`
      * const triageRecordWithIdOnly = await prisma.triageRecord.createManyAndReturn({
      *   select: { id: true },
@@ -15686,7 +15854,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends TriageRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, TriageRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -15700,7 +15868,7 @@ export namespace Prisma {
      *     // ... filter to delete one TriageRecord
      *   }
      * })
-     * 
+     *
      */
     delete<T extends TriageRecordDeleteArgs>(args: SelectSubset<T, TriageRecordDeleteArgs<ExtArgs>>): Prisma__TriageRecordClient<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15717,7 +15885,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends TriageRecordUpdateArgs>(args: SelectSubset<T, TriageRecordUpdateArgs<ExtArgs>>): Prisma__TriageRecordClient<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -15731,7 +15899,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends TriageRecordDeleteManyArgs>(args?: SelectSubset<T, TriageRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15750,7 +15918,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends TriageRecordUpdateManyArgs>(args: SelectSubset<T, TriageRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -15767,7 +15935,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more TriageRecords and only return the `id`
      * const triageRecordWithIdOnly = await prisma.triageRecord.updateManyAndReturn({
      *   select: { id: true },
@@ -15780,7 +15948,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends TriageRecordUpdateManyAndReturnArgs>(args: SelectSubset<T, TriageRecordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TriageRecordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -15869,7 +16037,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends TriageRecordGroupByArgs,
@@ -15979,7 +16147,7 @@ export namespace Prisma {
     readonly summary: FieldRef<"TriageRecord", 'String'>
     readonly createdAt: FieldRef<"TriageRecord", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -16048,31 +16216,31 @@ export namespace Prisma {
     where?: TriageRecordWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TriageRecords to fetch.
      */
     orderBy?: TriageRecordOrderByWithRelationInput | TriageRecordOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TriageRecords.
      */
     cursor?: TriageRecordWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TriageRecords from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TriageRecords.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TriageRecords.
      */
     distinct?: TriageRecordScalarFieldEnum | TriageRecordScalarFieldEnum[]
@@ -16100,31 +16268,31 @@ export namespace Prisma {
     where?: TriageRecordWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TriageRecords to fetch.
      */
     orderBy?: TriageRecordOrderByWithRelationInput | TriageRecordOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TriageRecords.
      */
     cursor?: TriageRecordWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TriageRecords from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TriageRecords.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TriageRecords.
      */
     distinct?: TriageRecordScalarFieldEnum | TriageRecordScalarFieldEnum[]
@@ -16152,25 +16320,25 @@ export namespace Prisma {
     where?: TriageRecordWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TriageRecords to fetch.
      */
     orderBy?: TriageRecordOrderByWithRelationInput | TriageRecordOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing TriageRecords.
      */
     cursor?: TriageRecordWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TriageRecords from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TriageRecords.
      */
     skip?: number
@@ -16484,43 +16652,43 @@ export namespace Prisma {
     where?: ClinicalNoteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ClinicalNotes to fetch.
      */
     orderBy?: ClinicalNoteOrderByWithRelationInput | ClinicalNoteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ClinicalNoteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ClinicalNotes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ClinicalNotes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ClinicalNotes
     **/
     _count?: true | ClinicalNoteCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ClinicalNoteMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ClinicalNoteMaxAggregateInputType
@@ -16592,6 +16760,8 @@ export namespace Prisma {
     specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
     booking?: boolean | ClinicalNote$bookingArgs<ExtArgs>
     treatmentPlanSession?: boolean | ClinicalNote$treatmentPlanSessionArgs<ExtArgs>
+    activities?: boolean | ClinicalNote$activitiesArgs<ExtArgs>
+    _count?: boolean | ClinicalNoteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clinicalNote"]>
 
   export type ClinicalNoteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16644,6 +16814,8 @@ export namespace Prisma {
     specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
     booking?: boolean | ClinicalNote$bookingArgs<ExtArgs>
     treatmentPlanSession?: boolean | ClinicalNote$treatmentPlanSessionArgs<ExtArgs>
+    activities?: boolean | ClinicalNote$activitiesArgs<ExtArgs>
+    _count?: boolean | ClinicalNoteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClinicalNoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     child?: boolean | ChildDefaultArgs<ExtArgs>
@@ -16665,6 +16837,7 @@ export namespace Prisma {
       specialist: Prisma.$SpecialistPayload<ExtArgs>
       booking: Prisma.$BookingPayload<ExtArgs> | null
       treatmentPlanSession: Prisma.$TreatmentPlanSessionPayload<ExtArgs> | null
+      activities: Prisma.$ClinicalNoteActivityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -16755,13 +16928,13 @@ export namespace Prisma {
      * @example
      * // Get all ClinicalNotes
      * const clinicalNotes = await prisma.clinicalNote.findMany()
-     * 
+     *
      * // Get first 10 ClinicalNotes
      * const clinicalNotes = await prisma.clinicalNote.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const clinicalNoteWithIdOnly = await prisma.clinicalNote.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ClinicalNoteFindManyArgs>(args?: SelectSubset<T, ClinicalNoteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -16775,7 +16948,7 @@ export namespace Prisma {
      *     // ... data to create a ClinicalNote
      *   }
      * })
-     * 
+     *
      */
     create<T extends ClinicalNoteCreateArgs>(args: SelectSubset<T, ClinicalNoteCreateArgs<ExtArgs>>): Prisma__ClinicalNoteClient<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16789,7 +16962,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ClinicalNoteCreateManyArgs>(args?: SelectSubset<T, ClinicalNoteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16803,7 +16976,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ClinicalNotes and only return the `id`
      * const clinicalNoteWithIdOnly = await prisma.clinicalNote.createManyAndReturn({
      *   select: { id: true },
@@ -16813,7 +16986,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ClinicalNoteCreateManyAndReturnArgs>(args?: SelectSubset<T, ClinicalNoteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -16827,7 +17000,7 @@ export namespace Prisma {
      *     // ... filter to delete one ClinicalNote
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ClinicalNoteDeleteArgs>(args: SelectSubset<T, ClinicalNoteDeleteArgs<ExtArgs>>): Prisma__ClinicalNoteClient<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16844,7 +17017,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ClinicalNoteUpdateArgs>(args: SelectSubset<T, ClinicalNoteUpdateArgs<ExtArgs>>): Prisma__ClinicalNoteClient<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -16858,7 +17031,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ClinicalNoteDeleteManyArgs>(args?: SelectSubset<T, ClinicalNoteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16877,7 +17050,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ClinicalNoteUpdateManyArgs>(args: SelectSubset<T, ClinicalNoteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -16894,7 +17067,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ClinicalNotes and only return the `id`
      * const clinicalNoteWithIdOnly = await prisma.clinicalNote.updateManyAndReturn({
      *   select: { id: true },
@@ -16907,7 +17080,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ClinicalNoteUpdateManyAndReturnArgs>(args: SelectSubset<T, ClinicalNoteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -16996,7 +17169,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ClinicalNoteGroupByArgs,
@@ -17074,6 +17247,7 @@ export namespace Prisma {
     specialist<T extends SpecialistDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SpecialistDefaultArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     booking<T extends ClinicalNote$bookingArgs<ExtArgs> = {}>(args?: Subset<T, ClinicalNote$bookingArgs<ExtArgs>>): Prisma__BookingClient<$Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     treatmentPlanSession<T extends ClinicalNote$treatmentPlanSessionArgs<ExtArgs> = {}>(args?: Subset<T, ClinicalNote$treatmentPlanSessionArgs<ExtArgs>>): Prisma__TreatmentPlanSessionClient<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    activities<T extends ClinicalNote$activitiesArgs<ExtArgs> = {}>(args?: Subset<T, ClinicalNote$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17113,7 +17287,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"ClinicalNote", 'DateTime'>
     readonly updatedAt: FieldRef<"ClinicalNote", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -17182,31 +17356,31 @@ export namespace Prisma {
     where?: ClinicalNoteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ClinicalNotes to fetch.
      */
     orderBy?: ClinicalNoteOrderByWithRelationInput | ClinicalNoteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ClinicalNotes.
      */
     cursor?: ClinicalNoteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ClinicalNotes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ClinicalNotes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ClinicalNotes.
      */
     distinct?: ClinicalNoteScalarFieldEnum | ClinicalNoteScalarFieldEnum[]
@@ -17234,31 +17408,31 @@ export namespace Prisma {
     where?: ClinicalNoteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ClinicalNotes to fetch.
      */
     orderBy?: ClinicalNoteOrderByWithRelationInput | ClinicalNoteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ClinicalNotes.
      */
     cursor?: ClinicalNoteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ClinicalNotes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ClinicalNotes.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ClinicalNotes.
      */
     distinct?: ClinicalNoteScalarFieldEnum | ClinicalNoteScalarFieldEnum[]
@@ -17286,25 +17460,25 @@ export namespace Prisma {
     where?: ClinicalNoteWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ClinicalNotes to fetch.
      */
     orderBy?: ClinicalNoteOrderByWithRelationInput | ClinicalNoteOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ClinicalNotes.
      */
     cursor?: ClinicalNoteWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ClinicalNotes from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ClinicalNotes.
      */
     skip?: number
@@ -17546,6 +17720,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClinicalNote.activities
+   */
+  export type ClinicalNote$activitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    where?: ClinicalNoteActivityWhereInput
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClinicalNoteActivityScalarFieldEnum | ClinicalNoteActivityScalarFieldEnum[]
+  }
+
+  /**
    * ClinicalNote without action
    */
   export type ClinicalNoteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17577,20 +17775,32 @@ export namespace Prisma {
   }
 
   export type ActivityAvgAggregateOutputType = {
+    minAge: number | null
+    maxAge: number | null
     durationMinutes: number | null
   }
 
   export type ActivitySumAggregateOutputType = {
+    minAge: number | null
+    maxAge: number | null
     durationMinutes: number | null
   }
 
   export type ActivityMinAggregateOutputType = {
     id: string | null
     title: string | null
+    description: string | null
     instructions: string | null
     category: string | null
-    mediaReference: string | null
+    developmentalArea: string | null
+    minAge: number | null
+    maxAge: number | null
     durationMinutes: number | null
+    difficultyLevel: string | null
+    materials: string | null
+    mediaReference: string | null
+    createdBySpecialistId: string | null
+    isGlobal: boolean | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -17599,10 +17809,18 @@ export namespace Prisma {
   export type ActivityMaxAggregateOutputType = {
     id: string | null
     title: string | null
+    description: string | null
     instructions: string | null
     category: string | null
-    mediaReference: string | null
+    developmentalArea: string | null
+    minAge: number | null
+    maxAge: number | null
     durationMinutes: number | null
+    difficultyLevel: string | null
+    materials: string | null
+    mediaReference: string | null
+    createdBySpecialistId: string | null
+    isGlobal: boolean | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -17611,10 +17829,18 @@ export namespace Prisma {
   export type ActivityCountAggregateOutputType = {
     id: number
     title: number
+    description: number
     instructions: number
     category: number
-    mediaReference: number
+    developmentalArea: number
+    minAge: number
+    maxAge: number
     durationMinutes: number
+    difficultyLevel: number
+    materials: number
+    mediaReference: number
+    createdBySpecialistId: number
+    isGlobal: number
     isActive: number
     createdAt: number
     updatedAt: number
@@ -17623,20 +17849,32 @@ export namespace Prisma {
 
 
   export type ActivityAvgAggregateInputType = {
+    minAge?: true
+    maxAge?: true
     durationMinutes?: true
   }
 
   export type ActivitySumAggregateInputType = {
+    minAge?: true
+    maxAge?: true
     durationMinutes?: true
   }
 
   export type ActivityMinAggregateInputType = {
     id?: true
     title?: true
+    description?: true
     instructions?: true
     category?: true
-    mediaReference?: true
+    developmentalArea?: true
+    minAge?: true
+    maxAge?: true
     durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    createdBySpecialistId?: true
+    isGlobal?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -17645,10 +17883,18 @@ export namespace Prisma {
   export type ActivityMaxAggregateInputType = {
     id?: true
     title?: true
+    description?: true
     instructions?: true
     category?: true
-    mediaReference?: true
+    developmentalArea?: true
+    minAge?: true
+    maxAge?: true
     durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    createdBySpecialistId?: true
+    isGlobal?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -17657,10 +17903,18 @@ export namespace Prisma {
   export type ActivityCountAggregateInputType = {
     id?: true
     title?: true
+    description?: true
     instructions?: true
     category?: true
-    mediaReference?: true
+    developmentalArea?: true
+    minAge?: true
+    maxAge?: true
     durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    createdBySpecialistId?: true
+    isGlobal?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -17674,55 +17928,55 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Activities
     **/
     _count?: true | ActivityCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: ActivityAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: ActivitySumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ActivityMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ActivityMaxAggregateInputType
@@ -17756,10 +18010,18 @@ export namespace Prisma {
   export type ActivityGroupByOutputType = {
     id: string
     title: string
+    description: string | null
     instructions: string
     category: string
-    mediaReference: string | null
+    developmentalArea: string
+    minAge: number | null
+    maxAge: number | null
     durationMinutes: number
+    difficultyLevel: string
+    materials: string | null
+    mediaReference: string | null
+    createdBySpecialistId: string | null
+    isGlobal: boolean
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -17787,73 +18049,125 @@ export namespace Prisma {
   export type ActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    description?: boolean
     instructions?: boolean
     category?: boolean
-    mediaReference?: boolean
+    developmentalArea?: boolean
+    minAge?: boolean
+    maxAge?: boolean
     durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    createdBySpecialistId?: boolean
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
     assignments?: boolean | Activity$assignmentsArgs<ExtArgs>
+    clinicalNoteActivities?: boolean | Activity$clinicalNoteActivitiesArgs<ExtArgs>
     _count?: boolean | ActivityCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    description?: boolean
     instructions?: boolean
     category?: boolean
-    mediaReference?: boolean
+    developmentalArea?: boolean
+    minAge?: boolean
+    maxAge?: boolean
     durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    createdBySpecialistId?: boolean
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
+    description?: boolean
     instructions?: boolean
     category?: boolean
-    mediaReference?: boolean
+    developmentalArea?: boolean
+    minAge?: boolean
+    maxAge?: boolean
     durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    createdBySpecialistId?: boolean
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
   }, ExtArgs["result"]["activity"]>
 
   export type ActivitySelectScalar = {
     id?: boolean
     title?: boolean
+    description?: boolean
     instructions?: boolean
     category?: boolean
-    mediaReference?: boolean
+    developmentalArea?: boolean
+    minAge?: boolean
+    maxAge?: boolean
     durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    createdBySpecialistId?: boolean
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "instructions" | "category" | "mediaReference" | "durationMinutes" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
+  export type ActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "instructions" | "category" | "developmentalArea" | "minAge" | "maxAge" | "durationMinutes" | "difficultyLevel" | "materials" | "mediaReference" | "createdBySpecialistId" | "isGlobal" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["activity"]>
   export type ActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
     assignments?: boolean | Activity$assignmentsArgs<ExtArgs>
+    clinicalNoteActivities?: boolean | Activity$clinicalNoteActivitiesArgs<ExtArgs>
     _count?: boolean | ActivityCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
+  }
+  export type ActivityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    createdBySpecialist?: boolean | Activity$createdBySpecialistArgs<ExtArgs>
+  }
 
   export type $ActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Activity"
     objects: {
+      createdBySpecialist: Prisma.$SpecialistPayload<ExtArgs> | null
       assignments: Prisma.$ActivityAssignmentPayload<ExtArgs>[]
+      clinicalNoteActivities: Prisma.$ClinicalNoteActivityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
+      description: string | null
       instructions: string
       category: string
-      mediaReference: string | null
+      developmentalArea: string
+      minAge: number | null
+      maxAge: number | null
       durationMinutes: number
+      difficultyLevel: string
+      materials: string | null
+      mediaReference: string | null
+      createdBySpecialistId: string | null
+      isGlobal: boolean
       isActive: boolean
       createdAt: Date
       updatedAt: Date
@@ -17936,13 +18250,13 @@ export namespace Prisma {
      * @example
      * // Get all Activities
      * const activities = await prisma.activity.findMany()
-     * 
+     *
      * // Get first 10 Activities
      * const activities = await prisma.activity.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const activityWithIdOnly = await prisma.activity.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ActivityFindManyArgs>(args?: SelectSubset<T, ActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -17956,7 +18270,7 @@ export namespace Prisma {
      *     // ... data to create a Activity
      *   }
      * })
-     * 
+     *
      */
     create<T extends ActivityCreateArgs>(args: SelectSubset<T, ActivityCreateArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -17970,7 +18284,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ActivityCreateManyArgs>(args?: SelectSubset<T, ActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -17984,7 +18298,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Activities and only return the `id`
      * const activityWithIdOnly = await prisma.activity.createManyAndReturn({
      *   select: { id: true },
@@ -17994,7 +18308,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, ActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -18008,7 +18322,7 @@ export namespace Prisma {
      *     // ... filter to delete one Activity
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ActivityDeleteArgs>(args: SelectSubset<T, ActivityDeleteArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -18025,7 +18339,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ActivityUpdateArgs>(args: SelectSubset<T, ActivityUpdateArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -18039,7 +18353,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ActivityDeleteManyArgs>(args?: SelectSubset<T, ActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -18058,7 +18372,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ActivityUpdateManyArgs>(args: SelectSubset<T, ActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -18075,7 +18389,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Activities and only return the `id`
      * const activityWithIdOnly = await prisma.activity.updateManyAndReturn({
      *   select: { id: true },
@@ -18088,7 +18402,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ActivityUpdateManyAndReturnArgs>(args: SelectSubset<T, ActivityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -18177,7 +18491,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ActivityGroupByArgs,
@@ -18251,7 +18565,9 @@ export namespace Prisma {
    */
   export interface Prisma__ActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    createdBySpecialist<T extends Activity$createdBySpecialistArgs<ExtArgs> = {}>(args?: Subset<T, Activity$createdBySpecialistArgs<ExtArgs>>): Prisma__SpecialistClient<$Result.GetResult<Prisma.$SpecialistPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     assignments<T extends Activity$assignmentsArgs<ExtArgs> = {}>(args?: Subset<T, Activity$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    clinicalNoteActivities<T extends Activity$clinicalNoteActivitiesArgs<ExtArgs> = {}>(args?: Subset<T, Activity$clinicalNoteActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18283,15 +18599,23 @@ export namespace Prisma {
   interface ActivityFieldRefs {
     readonly id: FieldRef<"Activity", 'String'>
     readonly title: FieldRef<"Activity", 'String'>
+    readonly description: FieldRef<"Activity", 'String'>
     readonly instructions: FieldRef<"Activity", 'String'>
     readonly category: FieldRef<"Activity", 'String'>
-    readonly mediaReference: FieldRef<"Activity", 'String'>
+    readonly developmentalArea: FieldRef<"Activity", 'String'>
+    readonly minAge: FieldRef<"Activity", 'Int'>
+    readonly maxAge: FieldRef<"Activity", 'Int'>
     readonly durationMinutes: FieldRef<"Activity", 'Int'>
+    readonly difficultyLevel: FieldRef<"Activity", 'String'>
+    readonly materials: FieldRef<"Activity", 'String'>
+    readonly mediaReference: FieldRef<"Activity", 'String'>
+    readonly createdBySpecialistId: FieldRef<"Activity", 'String'>
+    readonly isGlobal: FieldRef<"Activity", 'Boolean'>
     readonly isActive: FieldRef<"Activity", 'Boolean'>
     readonly createdAt: FieldRef<"Activity", 'DateTime'>
     readonly updatedAt: FieldRef<"Activity", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -18360,31 +18684,31 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Activities.
      */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
@@ -18412,31 +18736,31 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Activities.
      */
     distinct?: ActivityScalarFieldEnum | ActivityScalarFieldEnum[]
@@ -18464,25 +18788,25 @@ export namespace Prisma {
     where?: ActivityWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Activities to fetch.
      */
     orderBy?: ActivityOrderByWithRelationInput | ActivityOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Activities.
      */
     cursor?: ActivityWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Activities from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Activities.
      */
     skip?: number
@@ -18539,6 +18863,10 @@ export namespace Prisma {
      */
     data: ActivityCreateManyInput | ActivityCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -18609,6 +18937,10 @@ export namespace Prisma {
      * Limit how many Activities to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ActivityIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -18678,6 +19010,25 @@ export namespace Prisma {
   }
 
   /**
+   * Activity.createdBySpecialist
+   */
+  export type Activity$createdBySpecialistArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Specialist
+     */
+    select?: SpecialistSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Specialist
+     */
+    omit?: SpecialistOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SpecialistInclude<ExtArgs> | null
+    where?: SpecialistWhereInput
+  }
+
+  /**
    * Activity.assignments
    */
   export type Activity$assignmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18702,6 +19053,30 @@ export namespace Prisma {
   }
 
   /**
+   * Activity.clinicalNoteActivities
+   */
+  export type Activity$clinicalNoteActivitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    where?: ClinicalNoteActivityWhereInput
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClinicalNoteActivityScalarFieldEnum | ClinicalNoteActivityScalarFieldEnum[]
+  }
+
+  /**
    * Activity without action
    */
   export type ActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18717,6 +19092,1223 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ActivityInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ClinicalNoteActivity
+   */
+
+  export type AggregateClinicalNoteActivity = {
+    _count: ClinicalNoteActivityCountAggregateOutputType | null
+    _avg: ClinicalNoteActivityAvgAggregateOutputType | null
+    _sum: ClinicalNoteActivitySumAggregateOutputType | null
+    _min: ClinicalNoteActivityMinAggregateOutputType | null
+    _max: ClinicalNoteActivityMaxAggregateOutputType | null
+  }
+
+  export type ClinicalNoteActivityAvgAggregateOutputType = {
+    durationMinutes: number | null
+  }
+
+  export type ClinicalNoteActivitySumAggregateOutputType = {
+    durationMinutes: number | null
+  }
+
+  export type ClinicalNoteActivityMinAggregateOutputType = {
+    id: string | null
+    clinicalNoteId: string | null
+    activityId: string | null
+    title: string | null
+    description: string | null
+    instructions: string | null
+    category: string | null
+    developmentalArea: string | null
+    durationMinutes: number | null
+    difficultyLevel: string | null
+    materials: string | null
+    mediaReference: string | null
+    specialistNotes: string | null
+    createdAt: Date | null
+  }
+
+  export type ClinicalNoteActivityMaxAggregateOutputType = {
+    id: string | null
+    clinicalNoteId: string | null
+    activityId: string | null
+    title: string | null
+    description: string | null
+    instructions: string | null
+    category: string | null
+    developmentalArea: string | null
+    durationMinutes: number | null
+    difficultyLevel: string | null
+    materials: string | null
+    mediaReference: string | null
+    specialistNotes: string | null
+    createdAt: Date | null
+  }
+
+  export type ClinicalNoteActivityCountAggregateOutputType = {
+    id: number
+    clinicalNoteId: number
+    activityId: number
+    title: number
+    description: number
+    instructions: number
+    category: number
+    developmentalArea: number
+    durationMinutes: number
+    difficultyLevel: number
+    materials: number
+    mediaReference: number
+    specialistNotes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ClinicalNoteActivityAvgAggregateInputType = {
+    durationMinutes?: true
+  }
+
+  export type ClinicalNoteActivitySumAggregateInputType = {
+    durationMinutes?: true
+  }
+
+  export type ClinicalNoteActivityMinAggregateInputType = {
+    id?: true
+    clinicalNoteId?: true
+    activityId?: true
+    title?: true
+    description?: true
+    instructions?: true
+    category?: true
+    developmentalArea?: true
+    durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    specialistNotes?: true
+    createdAt?: true
+  }
+
+  export type ClinicalNoteActivityMaxAggregateInputType = {
+    id?: true
+    clinicalNoteId?: true
+    activityId?: true
+    title?: true
+    description?: true
+    instructions?: true
+    category?: true
+    developmentalArea?: true
+    durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    specialistNotes?: true
+    createdAt?: true
+  }
+
+  export type ClinicalNoteActivityCountAggregateInputType = {
+    id?: true
+    clinicalNoteId?: true
+    activityId?: true
+    title?: true
+    description?: true
+    instructions?: true
+    category?: true
+    developmentalArea?: true
+    durationMinutes?: true
+    difficultyLevel?: true
+    materials?: true
+    mediaReference?: true
+    specialistNotes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ClinicalNoteActivityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClinicalNoteActivity to aggregate.
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ClinicalNoteActivities to fetch.
+     */
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ClinicalNoteActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ClinicalNoteActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned ClinicalNoteActivities
+    **/
+    _count?: true | ClinicalNoteActivityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: ClinicalNoteActivityAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: ClinicalNoteActivitySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: ClinicalNoteActivityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: ClinicalNoteActivityMaxAggregateInputType
+  }
+
+  export type GetClinicalNoteActivityAggregateType<T extends ClinicalNoteActivityAggregateArgs> = {
+        [P in keyof T & keyof AggregateClinicalNoteActivity]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateClinicalNoteActivity[P]>
+      : GetScalarType<T[P], AggregateClinicalNoteActivity[P]>
+  }
+
+
+
+
+  export type ClinicalNoteActivityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClinicalNoteActivityWhereInput
+    orderBy?: ClinicalNoteActivityOrderByWithAggregationInput | ClinicalNoteActivityOrderByWithAggregationInput[]
+    by: ClinicalNoteActivityScalarFieldEnum[] | ClinicalNoteActivityScalarFieldEnum
+    having?: ClinicalNoteActivityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ClinicalNoteActivityCountAggregateInputType | true
+    _avg?: ClinicalNoteActivityAvgAggregateInputType
+    _sum?: ClinicalNoteActivitySumAggregateInputType
+    _min?: ClinicalNoteActivityMinAggregateInputType
+    _max?: ClinicalNoteActivityMaxAggregateInputType
+  }
+
+  export type ClinicalNoteActivityGroupByOutputType = {
+    id: string
+    clinicalNoteId: string
+    activityId: string
+    title: string
+    description: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials: string | null
+    mediaReference: string | null
+    specialistNotes: string | null
+    createdAt: Date
+    _count: ClinicalNoteActivityCountAggregateOutputType | null
+    _avg: ClinicalNoteActivityAvgAggregateOutputType | null
+    _sum: ClinicalNoteActivitySumAggregateOutputType | null
+    _min: ClinicalNoteActivityMinAggregateOutputType | null
+    _max: ClinicalNoteActivityMaxAggregateOutputType | null
+  }
+
+  type GetClinicalNoteActivityGroupByPayload<T extends ClinicalNoteActivityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ClinicalNoteActivityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ClinicalNoteActivityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ClinicalNoteActivityGroupByOutputType[P]>
+            : GetScalarType<T[P], ClinicalNoteActivityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ClinicalNoteActivitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clinicalNoteId?: boolean
+    activityId?: boolean
+    title?: boolean
+    description?: boolean
+    instructions?: boolean
+    category?: boolean
+    developmentalArea?: boolean
+    durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    specialistNotes?: boolean
+    createdAt?: boolean
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clinicalNoteActivity"]>
+
+  export type ClinicalNoteActivitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clinicalNoteId?: boolean
+    activityId?: boolean
+    title?: boolean
+    description?: boolean
+    instructions?: boolean
+    category?: boolean
+    developmentalArea?: boolean
+    durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    specialistNotes?: boolean
+    createdAt?: boolean
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clinicalNoteActivity"]>
+
+  export type ClinicalNoteActivitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clinicalNoteId?: boolean
+    activityId?: boolean
+    title?: boolean
+    description?: boolean
+    instructions?: boolean
+    category?: boolean
+    developmentalArea?: boolean
+    durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    specialistNotes?: boolean
+    createdAt?: boolean
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["clinicalNoteActivity"]>
+
+  export type ClinicalNoteActivitySelectScalar = {
+    id?: boolean
+    clinicalNoteId?: boolean
+    activityId?: boolean
+    title?: boolean
+    description?: boolean
+    instructions?: boolean
+    category?: boolean
+    developmentalArea?: boolean
+    durationMinutes?: boolean
+    difficultyLevel?: boolean
+    materials?: boolean
+    mediaReference?: boolean
+    specialistNotes?: boolean
+    createdAt?: boolean
+  }
+
+  export type ClinicalNoteActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clinicalNoteId" | "activityId" | "title" | "description" | "instructions" | "category" | "developmentalArea" | "durationMinutes" | "difficultyLevel" | "materials" | "mediaReference" | "specialistNotes" | "createdAt", ExtArgs["result"]["clinicalNoteActivity"]>
+  export type ClinicalNoteActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }
+  export type ClinicalNoteActivityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }
+  export type ClinicalNoteActivityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
+    activity?: boolean | ActivityDefaultArgs<ExtArgs>
+  }
+
+  export type $ClinicalNoteActivityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ClinicalNoteActivity"
+    objects: {
+      clinicalNote: Prisma.$ClinicalNotePayload<ExtArgs>
+      activity: Prisma.$ActivityPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clinicalNoteId: string
+      activityId: string
+      title: string
+      description: string | null
+      instructions: string
+      category: string
+      developmentalArea: string
+      durationMinutes: number
+      difficultyLevel: string
+      materials: string | null
+      mediaReference: string | null
+      specialistNotes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["clinicalNoteActivity"]>
+    composites: {}
+  }
+
+  type ClinicalNoteActivityGetPayload<S extends boolean | null | undefined | ClinicalNoteActivityDefaultArgs> = $Result.GetResult<Prisma.$ClinicalNoteActivityPayload, S>
+
+  type ClinicalNoteActivityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ClinicalNoteActivityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ClinicalNoteActivityCountAggregateInputType | true
+    }
+
+  export interface ClinicalNoteActivityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClinicalNoteActivity'], meta: { name: 'ClinicalNoteActivity' } }
+    /**
+     * Find zero or one ClinicalNoteActivity that matches the filter.
+     * @param {ClinicalNoteActivityFindUniqueArgs} args - Arguments to find a ClinicalNoteActivity
+     * @example
+     * // Get one ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ClinicalNoteActivityFindUniqueArgs>(args: SelectSubset<T, ClinicalNoteActivityFindUniqueArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ClinicalNoteActivity that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ClinicalNoteActivityFindUniqueOrThrowArgs} args - Arguments to find a ClinicalNoteActivity
+     * @example
+     * // Get one ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ClinicalNoteActivityFindUniqueOrThrowArgs>(args: SelectSubset<T, ClinicalNoteActivityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClinicalNoteActivity that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityFindFirstArgs} args - Arguments to find a ClinicalNoteActivity
+     * @example
+     * // Get one ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ClinicalNoteActivityFindFirstArgs>(args?: SelectSubset<T, ClinicalNoteActivityFindFirstArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClinicalNoteActivity that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityFindFirstOrThrowArgs} args - Arguments to find a ClinicalNoteActivity
+     * @example
+     * // Get one ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ClinicalNoteActivityFindFirstOrThrowArgs>(args?: SelectSubset<T, ClinicalNoteActivityFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ClinicalNoteActivities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ClinicalNoteActivities
+     * const clinicalNoteActivities = await prisma.clinicalNoteActivity.findMany()
+     *
+     * // Get first 10 ClinicalNoteActivities
+     * const clinicalNoteActivities = await prisma.clinicalNoteActivity.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const clinicalNoteActivityWithIdOnly = await prisma.clinicalNoteActivity.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends ClinicalNoteActivityFindManyArgs>(args?: SelectSubset<T, ClinicalNoteActivityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ClinicalNoteActivity.
+     * @param {ClinicalNoteActivityCreateArgs} args - Arguments to create a ClinicalNoteActivity.
+     * @example
+     * // Create one ClinicalNoteActivity
+     * const ClinicalNoteActivity = await prisma.clinicalNoteActivity.create({
+     *   data: {
+     *     // ... data to create a ClinicalNoteActivity
+     *   }
+     * })
+     *
+     */
+    create<T extends ClinicalNoteActivityCreateArgs>(args: SelectSubset<T, ClinicalNoteActivityCreateArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ClinicalNoteActivities.
+     * @param {ClinicalNoteActivityCreateManyArgs} args - Arguments to create many ClinicalNoteActivities.
+     * @example
+     * // Create many ClinicalNoteActivities
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends ClinicalNoteActivityCreateManyArgs>(args?: SelectSubset<T, ClinicalNoteActivityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ClinicalNoteActivities and returns the data saved in the database.
+     * @param {ClinicalNoteActivityCreateManyAndReturnArgs} args - Arguments to create many ClinicalNoteActivities.
+     * @example
+     * // Create many ClinicalNoteActivities
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many ClinicalNoteActivities and only return the `id`
+     * const clinicalNoteActivityWithIdOnly = await prisma.clinicalNoteActivity.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends ClinicalNoteActivityCreateManyAndReturnArgs>(args?: SelectSubset<T, ClinicalNoteActivityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ClinicalNoteActivity.
+     * @param {ClinicalNoteActivityDeleteArgs} args - Arguments to delete one ClinicalNoteActivity.
+     * @example
+     * // Delete one ClinicalNoteActivity
+     * const ClinicalNoteActivity = await prisma.clinicalNoteActivity.delete({
+     *   where: {
+     *     // ... filter to delete one ClinicalNoteActivity
+     *   }
+     * })
+     *
+     */
+    delete<T extends ClinicalNoteActivityDeleteArgs>(args: SelectSubset<T, ClinicalNoteActivityDeleteArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ClinicalNoteActivity.
+     * @param {ClinicalNoteActivityUpdateArgs} args - Arguments to update one ClinicalNoteActivity.
+     * @example
+     * // Update one ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends ClinicalNoteActivityUpdateArgs>(args: SelectSubset<T, ClinicalNoteActivityUpdateArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ClinicalNoteActivities.
+     * @param {ClinicalNoteActivityDeleteManyArgs} args - Arguments to filter ClinicalNoteActivities to delete.
+     * @example
+     * // Delete a few ClinicalNoteActivities
+     * const { count } = await prisma.clinicalNoteActivity.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends ClinicalNoteActivityDeleteManyArgs>(args?: SelectSubset<T, ClinicalNoteActivityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClinicalNoteActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ClinicalNoteActivities
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends ClinicalNoteActivityUpdateManyArgs>(args: SelectSubset<T, ClinicalNoteActivityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClinicalNoteActivities and returns the data updated in the database.
+     * @param {ClinicalNoteActivityUpdateManyAndReturnArgs} args - Arguments to update many ClinicalNoteActivities.
+     * @example
+     * // Update many ClinicalNoteActivities
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more ClinicalNoteActivities and only return the `id`
+     * const clinicalNoteActivityWithIdOnly = await prisma.clinicalNoteActivity.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends ClinicalNoteActivityUpdateManyAndReturnArgs>(args: SelectSubset<T, ClinicalNoteActivityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ClinicalNoteActivity.
+     * @param {ClinicalNoteActivityUpsertArgs} args - Arguments to update or create a ClinicalNoteActivity.
+     * @example
+     * // Update or create a ClinicalNoteActivity
+     * const clinicalNoteActivity = await prisma.clinicalNoteActivity.upsert({
+     *   create: {
+     *     // ... data to create a ClinicalNoteActivity
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ClinicalNoteActivity we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ClinicalNoteActivityUpsertArgs>(args: SelectSubset<T, ClinicalNoteActivityUpsertArgs<ExtArgs>>): Prisma__ClinicalNoteActivityClient<$Result.GetResult<Prisma.$ClinicalNoteActivityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ClinicalNoteActivities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityCountArgs} args - Arguments to filter ClinicalNoteActivities to count.
+     * @example
+     * // Count the number of ClinicalNoteActivities
+     * const count = await prisma.clinicalNoteActivity.count({
+     *   where: {
+     *     // ... the filter for the ClinicalNoteActivities we want to count
+     *   }
+     * })
+    **/
+    count<T extends ClinicalNoteActivityCountArgs>(
+      args?: Subset<T, ClinicalNoteActivityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ClinicalNoteActivityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ClinicalNoteActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ClinicalNoteActivityAggregateArgs>(args: Subset<T, ClinicalNoteActivityAggregateArgs>): Prisma.PrismaPromise<GetClinicalNoteActivityAggregateType<T>>
+
+    /**
+     * Group by ClinicalNoteActivity.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalNoteActivityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends ClinicalNoteActivityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ClinicalNoteActivityGroupByArgs['orderBy'] }
+        : { orderBy?: ClinicalNoteActivityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ClinicalNoteActivityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetClinicalNoteActivityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ClinicalNoteActivity model
+   */
+  readonly fields: ClinicalNoteActivityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ClinicalNoteActivity.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ClinicalNoteActivityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    clinicalNote<T extends ClinicalNoteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClinicalNoteDefaultArgs<ExtArgs>>): Prisma__ClinicalNoteClient<$Result.GetResult<Prisma.$ClinicalNotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    activity<T extends ActivityDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ActivityDefaultArgs<ExtArgs>>): Prisma__ActivityClient<$Result.GetResult<Prisma.$ActivityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ClinicalNoteActivity model
+   */
+  interface ClinicalNoteActivityFieldRefs {
+    readonly id: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly clinicalNoteId: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly activityId: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly title: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly description: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly instructions: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly category: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly developmentalArea: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly durationMinutes: FieldRef<"ClinicalNoteActivity", 'Int'>
+    readonly difficultyLevel: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly materials: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly mediaReference: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly specialistNotes: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly createdAt: FieldRef<"ClinicalNoteActivity", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * ClinicalNoteActivity findUnique
+   */
+  export type ClinicalNoteActivityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which ClinicalNoteActivity to fetch.
+     */
+    where: ClinicalNoteActivityWhereUniqueInput
+  }
+
+  /**
+   * ClinicalNoteActivity findUniqueOrThrow
+   */
+  export type ClinicalNoteActivityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which ClinicalNoteActivity to fetch.
+     */
+    where: ClinicalNoteActivityWhereUniqueInput
+  }
+
+  /**
+   * ClinicalNoteActivity findFirst
+   */
+  export type ClinicalNoteActivityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which ClinicalNoteActivity to fetch.
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ClinicalNoteActivities to fetch.
+     */
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for ClinicalNoteActivities.
+     */
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ClinicalNoteActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ClinicalNoteActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of ClinicalNoteActivities.
+     */
+    distinct?: ClinicalNoteActivityScalarFieldEnum | ClinicalNoteActivityScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalNoteActivity findFirstOrThrow
+   */
+  export type ClinicalNoteActivityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which ClinicalNoteActivity to fetch.
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ClinicalNoteActivities to fetch.
+     */
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for ClinicalNoteActivities.
+     */
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ClinicalNoteActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ClinicalNoteActivities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of ClinicalNoteActivities.
+     */
+    distinct?: ClinicalNoteActivityScalarFieldEnum | ClinicalNoteActivityScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalNoteActivity findMany
+   */
+  export type ClinicalNoteActivityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter, which ClinicalNoteActivities to fetch.
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of ClinicalNoteActivities to fetch.
+     */
+    orderBy?: ClinicalNoteActivityOrderByWithRelationInput | ClinicalNoteActivityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing ClinicalNoteActivities.
+     */
+    cursor?: ClinicalNoteActivityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` ClinicalNoteActivities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` ClinicalNoteActivities.
+     */
+    skip?: number
+    distinct?: ClinicalNoteActivityScalarFieldEnum | ClinicalNoteActivityScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalNoteActivity create
+   */
+  export type ClinicalNoteActivityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ClinicalNoteActivity.
+     */
+    data: XOR<ClinicalNoteActivityCreateInput, ClinicalNoteActivityUncheckedCreateInput>
+  }
+
+  /**
+   * ClinicalNoteActivity createMany
+   */
+  export type ClinicalNoteActivityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ClinicalNoteActivities.
+     */
+    data: ClinicalNoteActivityCreateManyInput | ClinicalNoteActivityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClinicalNoteActivity createManyAndReturn
+   */
+  export type ClinicalNoteActivityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * The data used to create many ClinicalNoteActivities.
+     */
+    data: ClinicalNoteActivityCreateManyInput | ClinicalNoteActivityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClinicalNoteActivity update
+   */
+  export type ClinicalNoteActivityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ClinicalNoteActivity.
+     */
+    data: XOR<ClinicalNoteActivityUpdateInput, ClinicalNoteActivityUncheckedUpdateInput>
+    /**
+     * Choose, which ClinicalNoteActivity to update.
+     */
+    where: ClinicalNoteActivityWhereUniqueInput
+  }
+
+  /**
+   * ClinicalNoteActivity updateMany
+   */
+  export type ClinicalNoteActivityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ClinicalNoteActivities.
+     */
+    data: XOR<ClinicalNoteActivityUpdateManyMutationInput, ClinicalNoteActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which ClinicalNoteActivities to update
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * Limit how many ClinicalNoteActivities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClinicalNoteActivity updateManyAndReturn
+   */
+  export type ClinicalNoteActivityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * The data used to update ClinicalNoteActivities.
+     */
+    data: XOR<ClinicalNoteActivityUpdateManyMutationInput, ClinicalNoteActivityUncheckedUpdateManyInput>
+    /**
+     * Filter which ClinicalNoteActivities to update
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * Limit how many ClinicalNoteActivities to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClinicalNoteActivity upsert
+   */
+  export type ClinicalNoteActivityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ClinicalNoteActivity to update in case it exists.
+     */
+    where: ClinicalNoteActivityWhereUniqueInput
+    /**
+     * In case the ClinicalNoteActivity found by the `where` argument doesn't exist, create a new ClinicalNoteActivity with this data.
+     */
+    create: XOR<ClinicalNoteActivityCreateInput, ClinicalNoteActivityUncheckedCreateInput>
+    /**
+     * In case the ClinicalNoteActivity was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ClinicalNoteActivityUpdateInput, ClinicalNoteActivityUncheckedUpdateInput>
+  }
+
+  /**
+   * ClinicalNoteActivity delete
+   */
+  export type ClinicalNoteActivityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
+    /**
+     * Filter which ClinicalNoteActivity to delete.
+     */
+    where: ClinicalNoteActivityWhereUniqueInput
+  }
+
+  /**
+   * ClinicalNoteActivity deleteMany
+   */
+  export type ClinicalNoteActivityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClinicalNoteActivities to delete
+     */
+    where?: ClinicalNoteActivityWhereInput
+    /**
+     * Limit how many ClinicalNoteActivities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClinicalNoteActivity without action
+   */
+  export type ClinicalNoteActivityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalNoteActivity
+     */
+    select?: ClinicalNoteActivitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClinicalNoteActivity
+     */
+    omit?: ClinicalNoteActivityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClinicalNoteActivityInclude<ExtArgs> | null
   }
 
 
@@ -18842,43 +20434,43 @@ export namespace Prisma {
     where?: ActivityAssignmentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ActivityAssignments to fetch.
      */
     orderBy?: ActivityAssignmentOrderByWithRelationInput | ActivityAssignmentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: ActivityAssignmentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ActivityAssignments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ActivityAssignments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned ActivityAssignments
     **/
     _count?: true | ActivityAssignmentCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: ActivityAssignmentMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: ActivityAssignmentMaxAggregateInputType
@@ -19136,13 +20728,13 @@ export namespace Prisma {
      * @example
      * // Get all ActivityAssignments
      * const activityAssignments = await prisma.activityAssignment.findMany()
-     * 
+     *
      * // Get first 10 ActivityAssignments
      * const activityAssignments = await prisma.activityAssignment.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const activityAssignmentWithIdOnly = await prisma.activityAssignment.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends ActivityAssignmentFindManyArgs>(args?: SelectSubset<T, ActivityAssignmentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -19156,7 +20748,7 @@ export namespace Prisma {
      *     // ... data to create a ActivityAssignment
      *   }
      * })
-     * 
+     *
      */
     create<T extends ActivityAssignmentCreateArgs>(args: SelectSubset<T, ActivityAssignmentCreateArgs<ExtArgs>>): Prisma__ActivityAssignmentClient<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19170,7 +20762,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends ActivityAssignmentCreateManyArgs>(args?: SelectSubset<T, ActivityAssignmentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19184,7 +20776,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many ActivityAssignments and only return the `id`
      * const activityAssignmentWithIdOnly = await prisma.activityAssignment.createManyAndReturn({
      *   select: { id: true },
@@ -19194,7 +20786,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends ActivityAssignmentCreateManyAndReturnArgs>(args?: SelectSubset<T, ActivityAssignmentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -19208,7 +20800,7 @@ export namespace Prisma {
      *     // ... filter to delete one ActivityAssignment
      *   }
      * })
-     * 
+     *
      */
     delete<T extends ActivityAssignmentDeleteArgs>(args: SelectSubset<T, ActivityAssignmentDeleteArgs<ExtArgs>>): Prisma__ActivityAssignmentClient<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19225,7 +20817,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends ActivityAssignmentUpdateArgs>(args: SelectSubset<T, ActivityAssignmentUpdateArgs<ExtArgs>>): Prisma__ActivityAssignmentClient<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -19239,7 +20831,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends ActivityAssignmentDeleteManyArgs>(args?: SelectSubset<T, ActivityAssignmentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19258,7 +20850,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends ActivityAssignmentUpdateManyArgs>(args: SelectSubset<T, ActivityAssignmentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -19275,7 +20867,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more ActivityAssignments and only return the `id`
      * const activityAssignmentWithIdOnly = await prisma.activityAssignment.updateManyAndReturn({
      *   select: { id: true },
@@ -19288,7 +20880,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends ActivityAssignmentUpdateManyAndReturnArgs>(args: SelectSubset<T, ActivityAssignmentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ActivityAssignmentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -19377,7 +20969,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends ActivityAssignmentGroupByArgs,
@@ -19498,7 +21090,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"ActivityAssignment", 'DateTime'>
     readonly updatedAt: FieldRef<"ActivityAssignment", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -19567,31 +21159,31 @@ export namespace Prisma {
     where?: ActivityAssignmentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ActivityAssignments to fetch.
      */
     orderBy?: ActivityAssignmentOrderByWithRelationInput | ActivityAssignmentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ActivityAssignments.
      */
     cursor?: ActivityAssignmentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ActivityAssignments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ActivityAssignments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ActivityAssignments.
      */
     distinct?: ActivityAssignmentScalarFieldEnum | ActivityAssignmentScalarFieldEnum[]
@@ -19619,31 +21211,31 @@ export namespace Prisma {
     where?: ActivityAssignmentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ActivityAssignments to fetch.
      */
     orderBy?: ActivityAssignmentOrderByWithRelationInput | ActivityAssignmentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for ActivityAssignments.
      */
     cursor?: ActivityAssignmentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ActivityAssignments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ActivityAssignments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of ActivityAssignments.
      */
     distinct?: ActivityAssignmentScalarFieldEnum | ActivityAssignmentScalarFieldEnum[]
@@ -19671,25 +21263,25 @@ export namespace Prisma {
     where?: ActivityAssignmentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of ActivityAssignments to fetch.
      */
     orderBy?: ActivityAssignmentOrderByWithRelationInput | ActivityAssignmentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing ActivityAssignments.
      */
     cursor?: ActivityAssignmentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` ActivityAssignments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` ActivityAssignments.
      */
     skip?: number
@@ -20009,55 +21601,55 @@ export namespace Prisma {
     where?: AvailabilitySlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AvailabilitySlots to fetch.
      */
     orderBy?: AvailabilitySlotOrderByWithRelationInput | AvailabilitySlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: AvailabilitySlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AvailabilitySlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AvailabilitySlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned AvailabilitySlots
     **/
     _count?: true | AvailabilitySlotCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: AvailabilitySlotAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: AvailabilitySlotSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: AvailabilitySlotMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: AvailabilitySlotMaxAggregateInputType
@@ -20263,13 +21855,13 @@ export namespace Prisma {
      * @example
      * // Get all AvailabilitySlots
      * const availabilitySlots = await prisma.availabilitySlot.findMany()
-     * 
+     *
      * // Get first 10 AvailabilitySlots
      * const availabilitySlots = await prisma.availabilitySlot.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const availabilitySlotWithIdOnly = await prisma.availabilitySlot.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends AvailabilitySlotFindManyArgs>(args?: SelectSubset<T, AvailabilitySlotFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -20283,7 +21875,7 @@ export namespace Prisma {
      *     // ... data to create a AvailabilitySlot
      *   }
      * })
-     * 
+     *
      */
     create<T extends AvailabilitySlotCreateArgs>(args: SelectSubset<T, AvailabilitySlotCreateArgs<ExtArgs>>): Prisma__AvailabilitySlotClient<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20297,7 +21889,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends AvailabilitySlotCreateManyArgs>(args?: SelectSubset<T, AvailabilitySlotCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20311,7 +21903,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many AvailabilitySlots and only return the `id`
      * const availabilitySlotWithIdOnly = await prisma.availabilitySlot.createManyAndReturn({
      *   select: { id: true },
@@ -20321,7 +21913,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends AvailabilitySlotCreateManyAndReturnArgs>(args?: SelectSubset<T, AvailabilitySlotCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -20335,7 +21927,7 @@ export namespace Prisma {
      *     // ... filter to delete one AvailabilitySlot
      *   }
      * })
-     * 
+     *
      */
     delete<T extends AvailabilitySlotDeleteArgs>(args: SelectSubset<T, AvailabilitySlotDeleteArgs<ExtArgs>>): Prisma__AvailabilitySlotClient<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20352,7 +21944,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends AvailabilitySlotUpdateArgs>(args: SelectSubset<T, AvailabilitySlotUpdateArgs<ExtArgs>>): Prisma__AvailabilitySlotClient<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -20366,7 +21958,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends AvailabilitySlotDeleteManyArgs>(args?: SelectSubset<T, AvailabilitySlotDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20385,7 +21977,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends AvailabilitySlotUpdateManyArgs>(args: SelectSubset<T, AvailabilitySlotUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -20402,7 +21994,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more AvailabilitySlots and only return the `id`
      * const availabilitySlotWithIdOnly = await prisma.availabilitySlot.updateManyAndReturn({
      *   select: { id: true },
@@ -20415,7 +22007,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends AvailabilitySlotUpdateManyAndReturnArgs>(args: SelectSubset<T, AvailabilitySlotUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilitySlotPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -20504,7 +22096,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends AvailabilitySlotGroupByArgs,
@@ -20616,7 +22208,7 @@ export namespace Prisma {
     readonly status: FieldRef<"AvailabilitySlot", 'String'>
     readonly lockedUntil: FieldRef<"AvailabilitySlot", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -20685,31 +22277,31 @@ export namespace Prisma {
     where?: AvailabilitySlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AvailabilitySlots to fetch.
      */
     orderBy?: AvailabilitySlotOrderByWithRelationInput | AvailabilitySlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AvailabilitySlots.
      */
     cursor?: AvailabilitySlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AvailabilitySlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AvailabilitySlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AvailabilitySlots.
      */
     distinct?: AvailabilitySlotScalarFieldEnum | AvailabilitySlotScalarFieldEnum[]
@@ -20737,31 +22329,31 @@ export namespace Prisma {
     where?: AvailabilitySlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AvailabilitySlots to fetch.
      */
     orderBy?: AvailabilitySlotOrderByWithRelationInput | AvailabilitySlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AvailabilitySlots.
      */
     cursor?: AvailabilitySlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AvailabilitySlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AvailabilitySlots.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AvailabilitySlots.
      */
     distinct?: AvailabilitySlotScalarFieldEnum | AvailabilitySlotScalarFieldEnum[]
@@ -20789,25 +22381,25 @@ export namespace Prisma {
     where?: AvailabilitySlotWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AvailabilitySlots to fetch.
      */
     orderBy?: AvailabilitySlotOrderByWithRelationInput | AvailabilitySlotOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AvailabilitySlots.
      */
     cursor?: AvailabilitySlotWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AvailabilitySlots from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AvailabilitySlots.
      */
     skip?: number
@@ -21267,55 +22859,55 @@ export namespace Prisma {
     where?: TreatmentPlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlans to fetch.
      */
     orderBy?: TreatmentPlanOrderByWithRelationInput | TreatmentPlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: TreatmentPlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned TreatmentPlans
     **/
     _count?: true | TreatmentPlanCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: TreatmentPlanAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: TreatmentPlanSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: TreatmentPlanMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: TreatmentPlanMaxAggregateInputType
@@ -21676,13 +23268,13 @@ export namespace Prisma {
      * @example
      * // Get all TreatmentPlans
      * const treatmentPlans = await prisma.treatmentPlan.findMany()
-     * 
+     *
      * // Get first 10 TreatmentPlans
      * const treatmentPlans = await prisma.treatmentPlan.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const treatmentPlanWithIdOnly = await prisma.treatmentPlan.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends TreatmentPlanFindManyArgs>(args?: SelectSubset<T, TreatmentPlanFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -21696,7 +23288,7 @@ export namespace Prisma {
      *     // ... data to create a TreatmentPlan
      *   }
      * })
-     * 
+     *
      */
     create<T extends TreatmentPlanCreateArgs>(args: SelectSubset<T, TreatmentPlanCreateArgs<ExtArgs>>): Prisma__TreatmentPlanClient<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21710,7 +23302,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends TreatmentPlanCreateManyArgs>(args?: SelectSubset<T, TreatmentPlanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21724,7 +23316,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many TreatmentPlans and only return the `id`
      * const treatmentPlanWithIdOnly = await prisma.treatmentPlan.createManyAndReturn({
      *   select: { id: true },
@@ -21734,7 +23326,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends TreatmentPlanCreateManyAndReturnArgs>(args?: SelectSubset<T, TreatmentPlanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -21748,7 +23340,7 @@ export namespace Prisma {
      *     // ... filter to delete one TreatmentPlan
      *   }
      * })
-     * 
+     *
      */
     delete<T extends TreatmentPlanDeleteArgs>(args: SelectSubset<T, TreatmentPlanDeleteArgs<ExtArgs>>): Prisma__TreatmentPlanClient<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21765,7 +23357,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends TreatmentPlanUpdateArgs>(args: SelectSubset<T, TreatmentPlanUpdateArgs<ExtArgs>>): Prisma__TreatmentPlanClient<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -21779,7 +23371,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends TreatmentPlanDeleteManyArgs>(args?: SelectSubset<T, TreatmentPlanDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21798,7 +23390,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends TreatmentPlanUpdateManyArgs>(args: SelectSubset<T, TreatmentPlanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -21815,7 +23407,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more TreatmentPlans and only return the `id`
      * const treatmentPlanWithIdOnly = await prisma.treatmentPlan.updateManyAndReturn({
      *   select: { id: true },
@@ -21828,7 +23420,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends TreatmentPlanUpdateManyAndReturnArgs>(args: SelectSubset<T, TreatmentPlanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -21917,7 +23509,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends TreatmentPlanGroupByArgs,
@@ -22056,7 +23648,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"TreatmentPlan", 'DateTime'>
     readonly updatedAt: FieldRef<"TreatmentPlan", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -22125,31 +23717,31 @@ export namespace Prisma {
     where?: TreatmentPlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlans to fetch.
      */
     orderBy?: TreatmentPlanOrderByWithRelationInput | TreatmentPlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlans.
      */
     cursor?: TreatmentPlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlans.
      */
     distinct?: TreatmentPlanScalarFieldEnum | TreatmentPlanScalarFieldEnum[]
@@ -22177,31 +23769,31 @@ export namespace Prisma {
     where?: TreatmentPlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlans to fetch.
      */
     orderBy?: TreatmentPlanOrderByWithRelationInput | TreatmentPlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlans.
      */
     cursor?: TreatmentPlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlans.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlans.
      */
     distinct?: TreatmentPlanScalarFieldEnum | TreatmentPlanScalarFieldEnum[]
@@ -22229,25 +23821,25 @@ export namespace Prisma {
     where?: TreatmentPlanWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlans to fetch.
      */
     orderBy?: TreatmentPlanOrderByWithRelationInput | TreatmentPlanOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing TreatmentPlans.
      */
     cursor?: TreatmentPlanWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlans from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlans.
      */
     skip?: number
@@ -22738,55 +24330,55 @@ export namespace Prisma {
     where?: TreatmentPlanSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanSessions to fetch.
      */
     orderBy?: TreatmentPlanSessionOrderByWithRelationInput | TreatmentPlanSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: TreatmentPlanSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned TreatmentPlanSessions
     **/
     _count?: true | TreatmentPlanSessionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: TreatmentPlanSessionAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: TreatmentPlanSessionSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: TreatmentPlanSessionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: TreatmentPlanSessionMaxAggregateInputType
@@ -23055,13 +24647,13 @@ export namespace Prisma {
      * @example
      * // Get all TreatmentPlanSessions
      * const treatmentPlanSessions = await prisma.treatmentPlanSession.findMany()
-     * 
+     *
      * // Get first 10 TreatmentPlanSessions
      * const treatmentPlanSessions = await prisma.treatmentPlanSession.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const treatmentPlanSessionWithIdOnly = await prisma.treatmentPlanSession.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends TreatmentPlanSessionFindManyArgs>(args?: SelectSubset<T, TreatmentPlanSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -23075,7 +24667,7 @@ export namespace Prisma {
      *     // ... data to create a TreatmentPlanSession
      *   }
      * })
-     * 
+     *
      */
     create<T extends TreatmentPlanSessionCreateArgs>(args: SelectSubset<T, TreatmentPlanSessionCreateArgs<ExtArgs>>): Prisma__TreatmentPlanSessionClient<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23089,7 +24681,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends TreatmentPlanSessionCreateManyArgs>(args?: SelectSubset<T, TreatmentPlanSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23103,7 +24695,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many TreatmentPlanSessions and only return the `id`
      * const treatmentPlanSessionWithIdOnly = await prisma.treatmentPlanSession.createManyAndReturn({
      *   select: { id: true },
@@ -23113,7 +24705,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends TreatmentPlanSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, TreatmentPlanSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -23127,7 +24719,7 @@ export namespace Prisma {
      *     // ... filter to delete one TreatmentPlanSession
      *   }
      * })
-     * 
+     *
      */
     delete<T extends TreatmentPlanSessionDeleteArgs>(args: SelectSubset<T, TreatmentPlanSessionDeleteArgs<ExtArgs>>): Prisma__TreatmentPlanSessionClient<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23144,7 +24736,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends TreatmentPlanSessionUpdateArgs>(args: SelectSubset<T, TreatmentPlanSessionUpdateArgs<ExtArgs>>): Prisma__TreatmentPlanSessionClient<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -23158,7 +24750,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends TreatmentPlanSessionDeleteManyArgs>(args?: SelectSubset<T, TreatmentPlanSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23177,7 +24769,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends TreatmentPlanSessionUpdateManyArgs>(args: SelectSubset<T, TreatmentPlanSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -23194,7 +24786,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more TreatmentPlanSessions and only return the `id`
      * const treatmentPlanSessionWithIdOnly = await prisma.treatmentPlanSession.updateManyAndReturn({
      *   select: { id: true },
@@ -23207,7 +24799,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends TreatmentPlanSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, TreatmentPlanSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -23296,7 +24888,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends TreatmentPlanSessionGroupByArgs,
@@ -23419,7 +25011,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"TreatmentPlanSession", 'DateTime'>
     readonly updatedAt: FieldRef<"TreatmentPlanSession", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -23488,31 +25080,31 @@ export namespace Prisma {
     where?: TreatmentPlanSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanSessions to fetch.
      */
     orderBy?: TreatmentPlanSessionOrderByWithRelationInput | TreatmentPlanSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlanSessions.
      */
     cursor?: TreatmentPlanSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlanSessions.
      */
     distinct?: TreatmentPlanSessionScalarFieldEnum | TreatmentPlanSessionScalarFieldEnum[]
@@ -23540,31 +25132,31 @@ export namespace Prisma {
     where?: TreatmentPlanSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanSessions to fetch.
      */
     orderBy?: TreatmentPlanSessionOrderByWithRelationInput | TreatmentPlanSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlanSessions.
      */
     cursor?: TreatmentPlanSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanSessions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlanSessions.
      */
     distinct?: TreatmentPlanSessionScalarFieldEnum | TreatmentPlanSessionScalarFieldEnum[]
@@ -23592,25 +25184,25 @@ export namespace Prisma {
     where?: TreatmentPlanSessionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanSessions to fetch.
      */
     orderBy?: TreatmentPlanSessionOrderByWithRelationInput | TreatmentPlanSessionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing TreatmentPlanSessions.
      */
     cursor?: TreatmentPlanSessionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanSessions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanSessions.
      */
     skip?: number
@@ -23969,43 +25561,43 @@ export namespace Prisma {
     where?: TreatmentPlanHistoryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanHistories to fetch.
      */
     orderBy?: TreatmentPlanHistoryOrderByWithRelationInput | TreatmentPlanHistoryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: TreatmentPlanHistoryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanHistories from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanHistories.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned TreatmentPlanHistories
     **/
     _count?: true | TreatmentPlanHistoryCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: TreatmentPlanHistoryMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: TreatmentPlanHistoryMaxAggregateInputType
@@ -24225,13 +25817,13 @@ export namespace Prisma {
      * @example
      * // Get all TreatmentPlanHistories
      * const treatmentPlanHistories = await prisma.treatmentPlanHistory.findMany()
-     * 
+     *
      * // Get first 10 TreatmentPlanHistories
      * const treatmentPlanHistories = await prisma.treatmentPlanHistory.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const treatmentPlanHistoryWithIdOnly = await prisma.treatmentPlanHistory.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends TreatmentPlanHistoryFindManyArgs>(args?: SelectSubset<T, TreatmentPlanHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -24245,7 +25837,7 @@ export namespace Prisma {
      *     // ... data to create a TreatmentPlanHistory
      *   }
      * })
-     * 
+     *
      */
     create<T extends TreatmentPlanHistoryCreateArgs>(args: SelectSubset<T, TreatmentPlanHistoryCreateArgs<ExtArgs>>): Prisma__TreatmentPlanHistoryClient<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24259,7 +25851,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends TreatmentPlanHistoryCreateManyArgs>(args?: SelectSubset<T, TreatmentPlanHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24273,7 +25865,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many TreatmentPlanHistories and only return the `id`
      * const treatmentPlanHistoryWithIdOnly = await prisma.treatmentPlanHistory.createManyAndReturn({
      *   select: { id: true },
@@ -24283,7 +25875,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends TreatmentPlanHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, TreatmentPlanHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -24297,7 +25889,7 @@ export namespace Prisma {
      *     // ... filter to delete one TreatmentPlanHistory
      *   }
      * })
-     * 
+     *
      */
     delete<T extends TreatmentPlanHistoryDeleteArgs>(args: SelectSubset<T, TreatmentPlanHistoryDeleteArgs<ExtArgs>>): Prisma__TreatmentPlanHistoryClient<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24314,7 +25906,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends TreatmentPlanHistoryUpdateArgs>(args: SelectSubset<T, TreatmentPlanHistoryUpdateArgs<ExtArgs>>): Prisma__TreatmentPlanHistoryClient<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -24328,7 +25920,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends TreatmentPlanHistoryDeleteManyArgs>(args?: SelectSubset<T, TreatmentPlanHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24347,7 +25939,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends TreatmentPlanHistoryUpdateManyArgs>(args: SelectSubset<T, TreatmentPlanHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -24364,7 +25956,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more TreatmentPlanHistories and only return the `id`
      * const treatmentPlanHistoryWithIdOnly = await prisma.treatmentPlanHistory.updateManyAndReturn({
      *   select: { id: true },
@@ -24377,7 +25969,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends TreatmentPlanHistoryUpdateManyAndReturnArgs>(args: SelectSubset<T, TreatmentPlanHistoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreatmentPlanHistoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -24466,7 +26058,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends TreatmentPlanHistoryGroupByArgs,
@@ -24581,7 +26173,7 @@ export namespace Prisma {
     readonly snapshot: FieldRef<"TreatmentPlanHistory", 'Json'>
     readonly createdAt: FieldRef<"TreatmentPlanHistory", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -24650,31 +26242,31 @@ export namespace Prisma {
     where?: TreatmentPlanHistoryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanHistories to fetch.
      */
     orderBy?: TreatmentPlanHistoryOrderByWithRelationInput | TreatmentPlanHistoryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlanHistories.
      */
     cursor?: TreatmentPlanHistoryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanHistories from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanHistories.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlanHistories.
      */
     distinct?: TreatmentPlanHistoryScalarFieldEnum | TreatmentPlanHistoryScalarFieldEnum[]
@@ -24702,31 +26294,31 @@ export namespace Prisma {
     where?: TreatmentPlanHistoryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanHistories to fetch.
      */
     orderBy?: TreatmentPlanHistoryOrderByWithRelationInput | TreatmentPlanHistoryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for TreatmentPlanHistories.
      */
     cursor?: TreatmentPlanHistoryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanHistories from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanHistories.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of TreatmentPlanHistories.
      */
     distinct?: TreatmentPlanHistoryScalarFieldEnum | TreatmentPlanHistoryScalarFieldEnum[]
@@ -24754,25 +26346,25 @@ export namespace Prisma {
     where?: TreatmentPlanHistoryWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of TreatmentPlanHistories to fetch.
      */
     orderBy?: TreatmentPlanHistoryOrderByWithRelationInput | TreatmentPlanHistoryOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing TreatmentPlanHistories.
      */
     cursor?: TreatmentPlanHistoryWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` TreatmentPlanHistories from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` TreatmentPlanHistories.
      */
     skip?: number
@@ -25174,55 +26766,55 @@ export namespace Prisma {
     where?: InvoiceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Invoices to fetch.
      */
     orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: InvoiceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Invoices from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Invoices.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Invoices
     **/
     _count?: true | InvoiceCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: InvoiceAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: InvoiceSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: InvoiceMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: InvoiceMaxAggregateInputType
@@ -25520,13 +27112,13 @@ export namespace Prisma {
      * @example
      * // Get all Invoices
      * const invoices = await prisma.invoice.findMany()
-     * 
+     *
      * // Get first 10 Invoices
      * const invoices = await prisma.invoice.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const invoiceWithIdOnly = await prisma.invoice.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends InvoiceFindManyArgs>(args?: SelectSubset<T, InvoiceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -25540,7 +27132,7 @@ export namespace Prisma {
      *     // ... data to create a Invoice
      *   }
      * })
-     * 
+     *
      */
     create<T extends InvoiceCreateArgs>(args: SelectSubset<T, InvoiceCreateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25554,7 +27146,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends InvoiceCreateManyArgs>(args?: SelectSubset<T, InvoiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25568,7 +27160,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Invoices and only return the `id`
      * const invoiceWithIdOnly = await prisma.invoice.createManyAndReturn({
      *   select: { id: true },
@@ -25578,7 +27170,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends InvoiceCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -25592,7 +27184,7 @@ export namespace Prisma {
      *     // ... filter to delete one Invoice
      *   }
      * })
-     * 
+     *
      */
     delete<T extends InvoiceDeleteArgs>(args: SelectSubset<T, InvoiceDeleteArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25609,7 +27201,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends InvoiceUpdateArgs>(args: SelectSubset<T, InvoiceUpdateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -25623,7 +27215,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends InvoiceDeleteManyArgs>(args?: SelectSubset<T, InvoiceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25642,7 +27234,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends InvoiceUpdateManyArgs>(args: SelectSubset<T, InvoiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -25659,7 +27251,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Invoices and only return the `id`
      * const invoiceWithIdOnly = await prisma.invoice.updateManyAndReturn({
      *   select: { id: true },
@@ -25672,7 +27264,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends InvoiceUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -25761,7 +27353,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends InvoiceGroupByArgs,
@@ -25888,7 +27480,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Invoice", 'DateTime'>
     readonly updatedAt: FieldRef<"Invoice", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -25957,31 +27549,31 @@ export namespace Prisma {
     where?: InvoiceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Invoices to fetch.
      */
     orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Invoices.
      */
     cursor?: InvoiceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Invoices from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Invoices.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Invoices.
      */
     distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
@@ -26009,31 +27601,31 @@ export namespace Prisma {
     where?: InvoiceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Invoices to fetch.
      */
     orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Invoices.
      */
     cursor?: InvoiceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Invoices from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Invoices.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Invoices.
      */
     distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
@@ -26061,25 +27653,25 @@ export namespace Prisma {
     where?: InvoiceWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Invoices to fetch.
      */
     orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Invoices.
      */
     cursor?: InvoiceWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Invoices from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Invoices.
      */
     skip?: number
@@ -26453,55 +28045,55 @@ export namespace Prisma {
     where?: PaymentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Payments to fetch.
      */
     orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: PaymentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Payments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Payments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned Payments
     **/
     _count?: true | PaymentCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to average
     **/
     _avg?: PaymentAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to sum
     **/
     _sum?: PaymentSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: PaymentMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: PaymentMaxAggregateInputType
@@ -26737,13 +28329,13 @@ export namespace Prisma {
      * @example
      * // Get all Payments
      * const payments = await prisma.payment.findMany()
-     * 
+     *
      * // Get first 10 Payments
      * const payments = await prisma.payment.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends PaymentFindManyArgs>(args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -26757,7 +28349,7 @@ export namespace Prisma {
      *     // ... data to create a Payment
      *   }
      * })
-     * 
+     *
      */
     create<T extends PaymentCreateArgs>(args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26771,7 +28363,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends PaymentCreateManyArgs>(args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26785,7 +28377,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many Payments and only return the `id`
      * const paymentWithIdOnly = await prisma.payment.createManyAndReturn({
      *   select: { id: true },
@@ -26795,7 +28387,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends PaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -26809,7 +28401,7 @@ export namespace Prisma {
      *     // ... filter to delete one Payment
      *   }
      * })
-     * 
+     *
      */
     delete<T extends PaymentDeleteArgs>(args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26826,7 +28418,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends PaymentUpdateArgs>(args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -26840,7 +28432,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends PaymentDeleteManyArgs>(args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26859,7 +28451,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends PaymentUpdateManyArgs>(args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -26876,7 +28468,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more Payments and only return the `id`
      * const paymentWithIdOnly = await prisma.payment.updateManyAndReturn({
      *   select: { id: true },
@@ -26889,7 +28481,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends PaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -26978,7 +28570,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends PaymentGroupByArgs,
@@ -27095,7 +28687,7 @@ export namespace Prisma {
     readonly createdAt: FieldRef<"Payment", 'DateTime'>
     readonly updatedAt: FieldRef<"Payment", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -27164,31 +28756,31 @@ export namespace Prisma {
     where?: PaymentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Payments to fetch.
      */
     orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Payments.
      */
     cursor?: PaymentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Payments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Payments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Payments.
      */
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
@@ -27216,31 +28808,31 @@ export namespace Prisma {
     where?: PaymentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Payments to fetch.
      */
     orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for Payments.
      */
     cursor?: PaymentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Payments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Payments.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of Payments.
      */
     distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
@@ -27268,25 +28860,25 @@ export namespace Prisma {
     where?: PaymentWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of Payments to fetch.
      */
     orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing Payments.
      */
     cursor?: PaymentWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` Payments from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` Payments.
      */
     skip?: number
@@ -27707,16 +29299,44 @@ export namespace Prisma {
   export const ActivityScalarFieldEnum: {
     id: 'id',
     title: 'title',
+    description: 'description',
     instructions: 'instructions',
     category: 'category',
-    mediaReference: 'mediaReference',
+    developmentalArea: 'developmentalArea',
+    minAge: 'minAge',
+    maxAge: 'maxAge',
     durationMinutes: 'durationMinutes',
+    difficultyLevel: 'difficultyLevel',
+    materials: 'materials',
+    mediaReference: 'mediaReference',
+    createdBySpecialistId: 'createdBySpecialistId',
+    isGlobal: 'isGlobal',
     isActive: 'isActive',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type ActivityScalarFieldEnum = (typeof ActivityScalarFieldEnum)[keyof typeof ActivityScalarFieldEnum]
+
+
+  export const ClinicalNoteActivityScalarFieldEnum: {
+    id: 'id',
+    clinicalNoteId: 'clinicalNoteId',
+    activityId: 'activityId',
+    title: 'title',
+    description: 'description',
+    instructions: 'instructions',
+    category: 'category',
+    developmentalArea: 'developmentalArea',
+    durationMinutes: 'durationMinutes',
+    difficultyLevel: 'difficultyLevel',
+    materials: 'materials',
+    mediaReference: 'mediaReference',
+    specialistNotes: 'specialistNotes',
+    createdAt: 'createdAt'
+  };
+
+  export type ClinicalNoteActivityScalarFieldEnum = (typeof ClinicalNoteActivityScalarFieldEnum)[keyof typeof ClinicalNoteActivityScalarFieldEnum]
 
 
   export const ActivityAssignmentScalarFieldEnum: {
@@ -27914,217 +29534,217 @@ export namespace Prisma {
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
-    
+
 
 
   /**
    * Reference to a field of type 'String[]'
    */
   export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
+
 
 
   /**
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'VerificationStatus'
    */
   export type EnumVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VerificationStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'VerificationStatus[]'
    */
   export type ListEnumVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VerificationStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
+
 
 
   /**
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Gender'
    */
   export type EnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender'>
-    
+
 
 
   /**
    * Reference to a field of type 'Gender[]'
    */
   export type ListEnumGenderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Gender[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'BookingStatus'
    */
   export type EnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'BookingStatus[]'
    */
   export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BookingStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'ConsultationType'
    */
   export type EnumConsultationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsultationType'>
-    
+
 
 
   /**
    * Reference to a field of type 'ConsultationType[]'
    */
   export type ListEnumConsultationTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ConsultationType[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'ProposalStatus'
    */
   export type EnumProposalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProposalStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'ProposalStatus[]'
    */
   export type ListEnumProposalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProposalStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Boolean'
    */
   export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
+
 
 
   /**
    * Reference to a field of type 'ActivityStatus'
    */
   export type EnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'ActivityStatus[]'
    */
   export type ListEnumActivityStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActivityStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'TreatmentPlanStatus'
    */
   export type EnumTreatmentPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'TreatmentPlanStatus[]'
    */
   export type ListEnumTreatmentPlanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentPlanStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'TreatmentSessionStatus'
    */
   export type EnumTreatmentSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentSessionStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'TreatmentSessionStatus[]'
    */
   export type ListEnumTreatmentSessionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TreatmentSessionStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
+
 
 
   /**
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
+
 
 
   /**
    * Reference to a field of type 'InvoiceStatus'
    */
   export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'InvoiceStatus[]'
    */
   export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'PaymentStatus'
    */
   export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
-    
+
 
 
   /**
    * Reference to a field of type 'PaymentStatus[]'
    */
   export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
-    
+
 
 
   /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
+
 
 
   /**
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
+
   /**
    * Deep Input Types
    */
@@ -28155,6 +29775,7 @@ export namespace Prisma {
     consents?: ConsentListRelationFilter
     notes?: ClinicalNoteListRelationFilter
     activities?: ActivityAssignmentListRelationFilter
+    customActivities?: ActivityListRelationFilter
     availability?: AvailabilitySlotListRelationFilter
     treatmentPlans?: TreatmentPlanListRelationFilter
     invoices?: InvoiceListRelationFilter
@@ -28182,6 +29803,7 @@ export namespace Prisma {
     consents?: ConsentOrderByRelationAggregateInput
     notes?: ClinicalNoteOrderByRelationAggregateInput
     activities?: ActivityAssignmentOrderByRelationAggregateInput
+    customActivities?: ActivityOrderByRelationAggregateInput
     availability?: AvailabilitySlotOrderByRelationAggregateInput
     treatmentPlans?: TreatmentPlanOrderByRelationAggregateInput
     invoices?: InvoiceOrderByRelationAggregateInput
@@ -28212,6 +29834,7 @@ export namespace Prisma {
     consents?: ConsentListRelationFilter
     notes?: ClinicalNoteListRelationFilter
     activities?: ActivityAssignmentListRelationFilter
+    customActivities?: ActivityListRelationFilter
     availability?: AvailabilitySlotListRelationFilter
     treatmentPlans?: TreatmentPlanListRelationFilter
     invoices?: InvoiceListRelationFilter
@@ -29079,6 +30702,7 @@ export namespace Prisma {
     specialist?: XOR<SpecialistScalarRelationFilter, SpecialistWhereInput>
     booking?: XOR<BookingNullableScalarRelationFilter, BookingWhereInput> | null
     treatmentPlanSession?: XOR<TreatmentPlanSessionNullableScalarRelationFilter, TreatmentPlanSessionWhereInput> | null
+    activities?: ClinicalNoteActivityListRelationFilter
   }
 
   export type ClinicalNoteOrderByWithRelationInput = {
@@ -29095,6 +30719,7 @@ export namespace Prisma {
     specialist?: SpecialistOrderByWithRelationInput
     booking?: BookingOrderByWithRelationInput
     treatmentPlanSession?: TreatmentPlanSessionOrderByWithRelationInput
+    activities?: ClinicalNoteActivityOrderByRelationAggregateInput
   }
 
   export type ClinicalNoteWhereUniqueInput = Prisma.AtLeast<{
@@ -29114,6 +30739,7 @@ export namespace Prisma {
     specialist?: XOR<SpecialistScalarRelationFilter, SpecialistWhereInput>
     booking?: XOR<BookingNullableScalarRelationFilter, BookingWhereInput> | null
     treatmentPlanSession?: XOR<TreatmentPlanSessionNullableScalarRelationFilter, TreatmentPlanSessionWhereInput> | null
+    activities?: ClinicalNoteActivityListRelationFilter
   }, "id">
 
   export type ClinicalNoteOrderByWithAggregationInput = {
@@ -29152,27 +30778,47 @@ export namespace Prisma {
     NOT?: ActivityWhereInput | ActivityWhereInput[]
     id?: StringFilter<"Activity"> | string
     title?: StringFilter<"Activity"> | string
+    description?: StringNullableFilter<"Activity"> | string | null
     instructions?: StringFilter<"Activity"> | string
     category?: StringFilter<"Activity"> | string
-    mediaReference?: StringNullableFilter<"Activity"> | string | null
+    developmentalArea?: StringFilter<"Activity"> | string
+    minAge?: IntNullableFilter<"Activity"> | number | null
+    maxAge?: IntNullableFilter<"Activity"> | number | null
     durationMinutes?: IntFilter<"Activity"> | number
+    difficultyLevel?: StringFilter<"Activity"> | string
+    materials?: StringNullableFilter<"Activity"> | string | null
+    mediaReference?: StringNullableFilter<"Activity"> | string | null
+    createdBySpecialistId?: StringNullableFilter<"Activity"> | string | null
+    isGlobal?: BoolFilter<"Activity"> | boolean
     isActive?: BoolFilter<"Activity"> | boolean
     createdAt?: DateTimeFilter<"Activity"> | Date | string
     updatedAt?: DateTimeFilter<"Activity"> | Date | string
+    createdBySpecialist?: XOR<SpecialistNullableScalarRelationFilter, SpecialistWhereInput> | null
     assignments?: ActivityAssignmentListRelationFilter
+    clinicalNoteActivities?: ClinicalNoteActivityListRelationFilter
   }
 
   export type ActivityOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
+    description?: SortOrderInput | SortOrder
     instructions?: SortOrder
     category?: SortOrder
-    mediaReference?: SortOrderInput | SortOrder
+    developmentalArea?: SortOrder
+    minAge?: SortOrderInput | SortOrder
+    maxAge?: SortOrderInput | SortOrder
     durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrderInput | SortOrder
+    mediaReference?: SortOrderInput | SortOrder
+    createdBySpecialistId?: SortOrderInput | SortOrder
+    isGlobal?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    createdBySpecialist?: SpecialistOrderByWithRelationInput
     assignments?: ActivityAssignmentOrderByRelationAggregateInput
+    clinicalNoteActivities?: ClinicalNoteActivityOrderByRelationAggregateInput
   }
 
   export type ActivityWhereUniqueInput = Prisma.AtLeast<{
@@ -29181,23 +30827,41 @@ export namespace Prisma {
     OR?: ActivityWhereInput[]
     NOT?: ActivityWhereInput | ActivityWhereInput[]
     title?: StringFilter<"Activity"> | string
+    description?: StringNullableFilter<"Activity"> | string | null
     instructions?: StringFilter<"Activity"> | string
     category?: StringFilter<"Activity"> | string
-    mediaReference?: StringNullableFilter<"Activity"> | string | null
+    developmentalArea?: StringFilter<"Activity"> | string
+    minAge?: IntNullableFilter<"Activity"> | number | null
+    maxAge?: IntNullableFilter<"Activity"> | number | null
     durationMinutes?: IntFilter<"Activity"> | number
+    difficultyLevel?: StringFilter<"Activity"> | string
+    materials?: StringNullableFilter<"Activity"> | string | null
+    mediaReference?: StringNullableFilter<"Activity"> | string | null
+    createdBySpecialistId?: StringNullableFilter<"Activity"> | string | null
+    isGlobal?: BoolFilter<"Activity"> | boolean
     isActive?: BoolFilter<"Activity"> | boolean
     createdAt?: DateTimeFilter<"Activity"> | Date | string
     updatedAt?: DateTimeFilter<"Activity"> | Date | string
+    createdBySpecialist?: XOR<SpecialistNullableScalarRelationFilter, SpecialistWhereInput> | null
     assignments?: ActivityAssignmentListRelationFilter
+    clinicalNoteActivities?: ClinicalNoteActivityListRelationFilter
   }, "id">
 
   export type ActivityOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
+    description?: SortOrderInput | SortOrder
     instructions?: SortOrder
     category?: SortOrder
-    mediaReference?: SortOrderInput | SortOrder
+    developmentalArea?: SortOrder
+    minAge?: SortOrderInput | SortOrder
+    maxAge?: SortOrderInput | SortOrder
     durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrderInput | SortOrder
+    mediaReference?: SortOrderInput | SortOrder
+    createdBySpecialistId?: SortOrderInput | SortOrder
+    isGlobal?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -29214,13 +30878,127 @@ export namespace Prisma {
     NOT?: ActivityScalarWhereWithAggregatesInput | ActivityScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Activity"> | string
     title?: StringWithAggregatesFilter<"Activity"> | string
+    description?: StringNullableWithAggregatesFilter<"Activity"> | string | null
     instructions?: StringWithAggregatesFilter<"Activity"> | string
     category?: StringWithAggregatesFilter<"Activity"> | string
-    mediaReference?: StringNullableWithAggregatesFilter<"Activity"> | string | null
+    developmentalArea?: StringWithAggregatesFilter<"Activity"> | string
+    minAge?: IntNullableWithAggregatesFilter<"Activity"> | number | null
+    maxAge?: IntNullableWithAggregatesFilter<"Activity"> | number | null
     durationMinutes?: IntWithAggregatesFilter<"Activity"> | number
+    difficultyLevel?: StringWithAggregatesFilter<"Activity"> | string
+    materials?: StringNullableWithAggregatesFilter<"Activity"> | string | null
+    mediaReference?: StringNullableWithAggregatesFilter<"Activity"> | string | null
+    createdBySpecialistId?: StringNullableWithAggregatesFilter<"Activity"> | string | null
+    isGlobal?: BoolWithAggregatesFilter<"Activity"> | boolean
     isActive?: BoolWithAggregatesFilter<"Activity"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"Activity"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Activity"> | Date | string
+  }
+
+  export type ClinicalNoteActivityWhereInput = {
+    AND?: ClinicalNoteActivityWhereInput | ClinicalNoteActivityWhereInput[]
+    OR?: ClinicalNoteActivityWhereInput[]
+    NOT?: ClinicalNoteActivityWhereInput | ClinicalNoteActivityWhereInput[]
+    id?: StringFilter<"ClinicalNoteActivity"> | string
+    clinicalNoteId?: StringFilter<"ClinicalNoteActivity"> | string
+    activityId?: StringFilter<"ClinicalNoteActivity"> | string
+    title?: StringFilter<"ClinicalNoteActivity"> | string
+    description?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    instructions?: StringFilter<"ClinicalNoteActivity"> | string
+    category?: StringFilter<"ClinicalNoteActivity"> | string
+    developmentalArea?: StringFilter<"ClinicalNoteActivity"> | string
+    durationMinutes?: IntFilter<"ClinicalNoteActivity"> | number
+    difficultyLevel?: StringFilter<"ClinicalNoteActivity"> | string
+    materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
+    clinicalNote?: XOR<ClinicalNoteScalarRelationFilter, ClinicalNoteWhereInput>
+    activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
+  }
+
+  export type ClinicalNoteActivityOrderByWithRelationInput = {
+    id?: SortOrder
+    clinicalNoteId?: SortOrder
+    activityId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    instructions?: SortOrder
+    category?: SortOrder
+    developmentalArea?: SortOrder
+    durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrderInput | SortOrder
+    mediaReference?: SortOrderInput | SortOrder
+    specialistNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    clinicalNote?: ClinicalNoteOrderByWithRelationInput
+    activity?: ActivityOrderByWithRelationInput
+  }
+
+  export type ClinicalNoteActivityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    clinicalNoteId_activityId?: ClinicalNoteActivityClinicalNoteIdActivityIdCompoundUniqueInput
+    AND?: ClinicalNoteActivityWhereInput | ClinicalNoteActivityWhereInput[]
+    OR?: ClinicalNoteActivityWhereInput[]
+    NOT?: ClinicalNoteActivityWhereInput | ClinicalNoteActivityWhereInput[]
+    clinicalNoteId?: StringFilter<"ClinicalNoteActivity"> | string
+    activityId?: StringFilter<"ClinicalNoteActivity"> | string
+    title?: StringFilter<"ClinicalNoteActivity"> | string
+    description?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    instructions?: StringFilter<"ClinicalNoteActivity"> | string
+    category?: StringFilter<"ClinicalNoteActivity"> | string
+    developmentalArea?: StringFilter<"ClinicalNoteActivity"> | string
+    durationMinutes?: IntFilter<"ClinicalNoteActivity"> | number
+    difficultyLevel?: StringFilter<"ClinicalNoteActivity"> | string
+    materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
+    clinicalNote?: XOR<ClinicalNoteScalarRelationFilter, ClinicalNoteWhereInput>
+    activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
+  }, "id" | "clinicalNoteId_activityId">
+
+  export type ClinicalNoteActivityOrderByWithAggregationInput = {
+    id?: SortOrder
+    clinicalNoteId?: SortOrder
+    activityId?: SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    instructions?: SortOrder
+    category?: SortOrder
+    developmentalArea?: SortOrder
+    durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrderInput | SortOrder
+    mediaReference?: SortOrderInput | SortOrder
+    specialistNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ClinicalNoteActivityCountOrderByAggregateInput
+    _avg?: ClinicalNoteActivityAvgOrderByAggregateInput
+    _max?: ClinicalNoteActivityMaxOrderByAggregateInput
+    _min?: ClinicalNoteActivityMinOrderByAggregateInput
+    _sum?: ClinicalNoteActivitySumOrderByAggregateInput
+  }
+
+  export type ClinicalNoteActivityScalarWhereWithAggregatesInput = {
+    AND?: ClinicalNoteActivityScalarWhereWithAggregatesInput | ClinicalNoteActivityScalarWhereWithAggregatesInput[]
+    OR?: ClinicalNoteActivityScalarWhereWithAggregatesInput[]
+    NOT?: ClinicalNoteActivityScalarWhereWithAggregatesInput | ClinicalNoteActivityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    clinicalNoteId?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    activityId?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    title?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    description?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
+    instructions?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    category?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    developmentalArea?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    durationMinutes?: IntWithAggregatesFilter<"ClinicalNoteActivity"> | number
+    difficultyLevel?: StringWithAggregatesFilter<"ClinicalNoteActivity"> | string
+    materials?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
+    mediaReference?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
+    specialistNotes?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ClinicalNoteActivity"> | Date | string
   }
 
   export type ActivityAssignmentWhereInput = {
@@ -30029,6 +31807,7 @@ export namespace Prisma {
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
@@ -30056,6 +31835,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
@@ -30083,6 +31863,7 @@ export namespace Prisma {
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
@@ -30110,6 +31891,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -31045,6 +32827,7 @@ export namespace Prisma {
     specialist: SpecialistCreateNestedOneWithoutNotesInput
     booking?: BookingCreateNestedOneWithoutNotesInput
     treatmentPlanSession?: TreatmentPlanSessionCreateNestedOneWithoutClinicalNotesInput
+    activities?: ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUncheckedCreateInput = {
@@ -31057,6 +32840,7 @@ export namespace Prisma {
     recommendation?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUpdateInput = {
@@ -31069,6 +32853,7 @@ export namespace Prisma {
     specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
     booking?: BookingUpdateOneWithoutNotesNestedInput
     treatmentPlanSession?: TreatmentPlanSessionUpdateOneWithoutClinicalNotesNestedInput
+    activities?: ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateInput = {
@@ -31081,6 +32866,7 @@ export namespace Prisma {
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteCreateManyInput = {
@@ -31118,62 +32904,106 @@ export namespace Prisma {
   export type ActivityCreateInput = {
     id?: string
     title: string
+    description?: string | null
     instructions: string
     category?: string
-    mediaReference?: string | null
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
     durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBySpecialist?: SpecialistCreateNestedOneWithoutCustomActivitiesInput
     assignments?: ActivityAssignmentCreateNestedManyWithoutActivityInput
+    clinicalNoteActivities?: ClinicalNoteActivityCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUncheckedCreateInput = {
     id?: string
     title: string
+    description?: string | null
     instructions: string
     category?: string
-    mediaReference?: string | null
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
     durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    createdBySpecialistId?: string | null
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     assignments?: ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBySpecialist?: SpecialistUpdateOneWithoutCustomActivitiesNestedInput
     assignments?: ActivityAssignmentUpdateManyWithoutActivityNestedInput
+    clinicalNoteActivities?: ClinicalNoteActivityUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBySpecialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     assignments?: ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityCreateManyInput = {
     id?: string
     title: string
+    description?: string | null
     instructions: string
     category?: string
-    mediaReference?: string | null
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
     durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    createdBySpecialistId?: string | null
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -31182,10 +33012,17 @@ export namespace Prisma {
   export type ActivityUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -31194,13 +33031,138 @@ export namespace Prisma {
   export type ActivityUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBySpecialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+    clinicalNote: ClinicalNoteCreateNestedOneWithoutActivitiesInput
+    activity: ActivityCreateNestedOneWithoutClinicalNoteActivitiesInput
+  }
+
+  export type ClinicalNoteActivityUncheckedCreateInput = {
+    id?: string
+    clinicalNoteId: string
+    activityId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clinicalNote?: ClinicalNoteUpdateOneRequiredWithoutActivitiesNestedInput
+    activity?: ActivityUpdateOneRequiredWithoutClinicalNoteActivitiesNestedInput
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clinicalNoteId?: StringFieldUpdateOperationsInput | string
+    activityId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityCreateManyInput = {
+    id?: string
+    clinicalNoteId: string
+    activityId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clinicalNoteId?: StringFieldUpdateOperationsInput | string
+    activityId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ActivityAssignmentCreateInput = {
@@ -32174,6 +34136,12 @@ export namespace Prisma {
     none?: ActivityAssignmentWhereInput
   }
 
+  export type ActivityListRelationFilter = {
+    every?: ActivityWhereInput
+    some?: ActivityWhereInput
+    none?: ActivityWhereInput
+  }
+
   export type AvailabilitySlotListRelationFilter = {
     every?: AvailabilitySlotWhereInput
     some?: AvailabilitySlotWhereInput
@@ -32210,6 +34178,10 @@ export namespace Prisma {
   }
 
   export type ActivityAssignmentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ActivityOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -32996,6 +34968,16 @@ export namespace Prisma {
     isNot?: BookingWhereInput | null
   }
 
+  export type ClinicalNoteActivityListRelationFilter = {
+    every?: ClinicalNoteActivityWhereInput
+    some?: ClinicalNoteActivityWhereInput
+    none?: ClinicalNoteActivityWhereInput
+  }
+
+  export type ClinicalNoteActivityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ClinicalNoteCountOrderByAggregateInput = {
     id?: SortOrder
     childId?: SortOrder
@@ -33032,29 +35014,52 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type SpecialistNullableScalarRelationFilter = {
+    is?: SpecialistWhereInput | null
+    isNot?: SpecialistWhereInput | null
+  }
+
   export type ActivityCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    description?: SortOrder
     instructions?: SortOrder
     category?: SortOrder
-    mediaReference?: SortOrder
+    developmentalArea?: SortOrder
+    minAge?: SortOrder
+    maxAge?: SortOrder
     durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    createdBySpecialistId?: SortOrder
+    isGlobal?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ActivityAvgOrderByAggregateInput = {
+    minAge?: SortOrder
+    maxAge?: SortOrder
     durationMinutes?: SortOrder
   }
 
   export type ActivityMaxOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    description?: SortOrder
     instructions?: SortOrder
     category?: SortOrder
-    mediaReference?: SortOrder
+    developmentalArea?: SortOrder
+    minAge?: SortOrder
+    maxAge?: SortOrder
     durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    createdBySpecialistId?: SortOrder
+    isGlobal?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -33063,16 +35068,100 @@ export namespace Prisma {
   export type ActivityMinOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
+    description?: SortOrder
     instructions?: SortOrder
     category?: SortOrder
-    mediaReference?: SortOrder
+    developmentalArea?: SortOrder
+    minAge?: SortOrder
+    maxAge?: SortOrder
     durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    createdBySpecialistId?: SortOrder
+    isGlobal?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ActivitySumOrderByAggregateInput = {
+    minAge?: SortOrder
+    maxAge?: SortOrder
+    durationMinutes?: SortOrder
+  }
+
+  export type ClinicalNoteScalarRelationFilter = {
+    is?: ClinicalNoteWhereInput
+    isNot?: ClinicalNoteWhereInput
+  }
+
+  export type ActivityScalarRelationFilter = {
+    is?: ActivityWhereInput
+    isNot?: ActivityWhereInput
+  }
+
+  export type ClinicalNoteActivityClinicalNoteIdActivityIdCompoundUniqueInput = {
+    clinicalNoteId: string
+    activityId: string
+  }
+
+  export type ClinicalNoteActivityCountOrderByAggregateInput = {
+    id?: SortOrder
+    clinicalNoteId?: SortOrder
+    activityId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    instructions?: SortOrder
+    category?: SortOrder
+    developmentalArea?: SortOrder
+    durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    specialistNotes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClinicalNoteActivityAvgOrderByAggregateInput = {
+    durationMinutes?: SortOrder
+  }
+
+  export type ClinicalNoteActivityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clinicalNoteId?: SortOrder
+    activityId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    instructions?: SortOrder
+    category?: SortOrder
+    developmentalArea?: SortOrder
+    durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    specialistNotes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClinicalNoteActivityMinOrderByAggregateInput = {
+    id?: SortOrder
+    clinicalNoteId?: SortOrder
+    activityId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    instructions?: SortOrder
+    category?: SortOrder
+    developmentalArea?: SortOrder
+    durationMinutes?: SortOrder
+    difficultyLevel?: SortOrder
+    materials?: SortOrder
+    mediaReference?: SortOrder
+    specialistNotes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClinicalNoteActivitySumOrderByAggregateInput = {
     durationMinutes?: SortOrder
   }
 
@@ -33081,11 +35170,6 @@ export namespace Prisma {
     in?: $Enums.ActivityStatus[] | ListEnumActivityStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.ActivityStatus[] | ListEnumActivityStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumActivityStatusFilter<$PrismaModel> | $Enums.ActivityStatus
-  }
-
-  export type ActivityScalarRelationFilter = {
-    is?: ActivityWhereInput
-    isNot?: ActivityWhereInput
   }
 
   export type ActivityAssignmentCountOrderByAggregateInput = {
@@ -33731,6 +35815,13 @@ export namespace Prisma {
     connect?: ActivityAssignmentWhereUniqueInput | ActivityAssignmentWhereUniqueInput[]
   }
 
+  export type ActivityCreateNestedManyWithoutCreatedBySpecialistInput = {
+    create?: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput> | ActivityCreateWithoutCreatedBySpecialistInput[] | ActivityUncheckedCreateWithoutCreatedBySpecialistInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutCreatedBySpecialistInput | ActivityCreateOrConnectWithoutCreatedBySpecialistInput[]
+    createMany?: ActivityCreateManyCreatedBySpecialistInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+  }
+
   export type AvailabilitySlotCreateNestedManyWithoutSpecialistInput = {
     create?: XOR<AvailabilitySlotCreateWithoutSpecialistInput, AvailabilitySlotUncheckedCreateWithoutSpecialistInput> | AvailabilitySlotCreateWithoutSpecialistInput[] | AvailabilitySlotUncheckedCreateWithoutSpecialistInput[]
     connectOrCreate?: AvailabilitySlotCreateOrConnectWithoutSpecialistInput | AvailabilitySlotCreateOrConnectWithoutSpecialistInput[]
@@ -33778,6 +35869,13 @@ export namespace Prisma {
     connectOrCreate?: ActivityAssignmentCreateOrConnectWithoutSpecialistInput | ActivityAssignmentCreateOrConnectWithoutSpecialistInput[]
     createMany?: ActivityAssignmentCreateManySpecialistInputEnvelope
     connect?: ActivityAssignmentWhereUniqueInput | ActivityAssignmentWhereUniqueInput[]
+  }
+
+  export type ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput = {
+    create?: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput> | ActivityCreateWithoutCreatedBySpecialistInput[] | ActivityUncheckedCreateWithoutCreatedBySpecialistInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutCreatedBySpecialistInput | ActivityCreateOrConnectWithoutCreatedBySpecialistInput[]
+    createMany?: ActivityCreateManyCreatedBySpecialistInputEnvelope
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
   }
 
   export type AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput = {
@@ -33886,6 +35984,20 @@ export namespace Prisma {
     deleteMany?: ActivityAssignmentScalarWhereInput | ActivityAssignmentScalarWhereInput[]
   }
 
+  export type ActivityUpdateManyWithoutCreatedBySpecialistNestedInput = {
+    create?: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput> | ActivityCreateWithoutCreatedBySpecialistInput[] | ActivityUncheckedCreateWithoutCreatedBySpecialistInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutCreatedBySpecialistInput | ActivityCreateOrConnectWithoutCreatedBySpecialistInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutCreatedBySpecialistInput | ActivityUpsertWithWhereUniqueWithoutCreatedBySpecialistInput[]
+    createMany?: ActivityCreateManyCreatedBySpecialistInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutCreatedBySpecialistInput | ActivityUpdateWithWhereUniqueWithoutCreatedBySpecialistInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutCreatedBySpecialistInput | ActivityUpdateManyWithWhereWithoutCreatedBySpecialistInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+  }
+
   export type AvailabilitySlotUpdateManyWithoutSpecialistNestedInput = {
     create?: XOR<AvailabilitySlotCreateWithoutSpecialistInput, AvailabilitySlotUncheckedCreateWithoutSpecialistInput> | AvailabilitySlotCreateWithoutSpecialistInput[] | AvailabilitySlotUncheckedCreateWithoutSpecialistInput[]
     connectOrCreate?: AvailabilitySlotCreateOrConnectWithoutSpecialistInput | AvailabilitySlotCreateOrConnectWithoutSpecialistInput[]
@@ -33982,6 +36094,20 @@ export namespace Prisma {
     update?: ActivityAssignmentUpdateWithWhereUniqueWithoutSpecialistInput | ActivityAssignmentUpdateWithWhereUniqueWithoutSpecialistInput[]
     updateMany?: ActivityAssignmentUpdateManyWithWhereWithoutSpecialistInput | ActivityAssignmentUpdateManyWithWhereWithoutSpecialistInput[]
     deleteMany?: ActivityAssignmentScalarWhereInput | ActivityAssignmentScalarWhereInput[]
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput = {
+    create?: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput> | ActivityCreateWithoutCreatedBySpecialistInput[] | ActivityUncheckedCreateWithoutCreatedBySpecialistInput[]
+    connectOrCreate?: ActivityCreateOrConnectWithoutCreatedBySpecialistInput | ActivityCreateOrConnectWithoutCreatedBySpecialistInput[]
+    upsert?: ActivityUpsertWithWhereUniqueWithoutCreatedBySpecialistInput | ActivityUpsertWithWhereUniqueWithoutCreatedBySpecialistInput[]
+    createMany?: ActivityCreateManyCreatedBySpecialistInputEnvelope
+    set?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    disconnect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    delete?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    connect?: ActivityWhereUniqueInput | ActivityWhereUniqueInput[]
+    update?: ActivityUpdateWithWhereUniqueWithoutCreatedBySpecialistInput | ActivityUpdateWithWhereUniqueWithoutCreatedBySpecialistInput[]
+    updateMany?: ActivityUpdateManyWithWhereWithoutCreatedBySpecialistInput | ActivityUpdateManyWithWhereWithoutCreatedBySpecialistInput[]
+    deleteMany?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
   }
 
   export type AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput = {
@@ -35080,6 +37206,20 @@ export namespace Prisma {
     connect?: TreatmentPlanSessionWhereUniqueInput
   }
 
+  export type ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput> | ClinicalNoteActivityCreateWithoutClinicalNoteInput[] | ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput | ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput[]
+    createMany?: ClinicalNoteActivityCreateManyClinicalNoteInputEnvelope
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+  }
+
+  export type ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput> | ClinicalNoteActivityCreateWithoutClinicalNoteInput[] | ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput | ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput[]
+    createMany?: ClinicalNoteActivityCreateManyClinicalNoteInputEnvelope
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+  }
+
   export type ChildUpdateOneRequiredWithoutNotesNestedInput = {
     create?: XOR<ChildCreateWithoutNotesInput, ChildUncheckedCreateWithoutNotesInput>
     connectOrCreate?: ChildCreateOrConnectWithoutNotesInput
@@ -35116,6 +37256,40 @@ export namespace Prisma {
     update?: XOR<XOR<TreatmentPlanSessionUpdateToOneWithWhereWithoutClinicalNotesInput, TreatmentPlanSessionUpdateWithoutClinicalNotesInput>, TreatmentPlanSessionUncheckedUpdateWithoutClinicalNotesInput>
   }
 
+  export type ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput> | ClinicalNoteActivityCreateWithoutClinicalNoteInput[] | ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput | ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput[]
+    upsert?: ClinicalNoteActivityUpsertWithWhereUniqueWithoutClinicalNoteInput | ClinicalNoteActivityUpsertWithWhereUniqueWithoutClinicalNoteInput[]
+    createMany?: ClinicalNoteActivityCreateManyClinicalNoteInputEnvelope
+    set?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    disconnect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    delete?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    update?: ClinicalNoteActivityUpdateWithWhereUniqueWithoutClinicalNoteInput | ClinicalNoteActivityUpdateWithWhereUniqueWithoutClinicalNoteInput[]
+    updateMany?: ClinicalNoteActivityUpdateManyWithWhereWithoutClinicalNoteInput | ClinicalNoteActivityUpdateManyWithWhereWithoutClinicalNoteInput[]
+    deleteMany?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput> | ClinicalNoteActivityCreateWithoutClinicalNoteInput[] | ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput | ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput[]
+    upsert?: ClinicalNoteActivityUpsertWithWhereUniqueWithoutClinicalNoteInput | ClinicalNoteActivityUpsertWithWhereUniqueWithoutClinicalNoteInput[]
+    createMany?: ClinicalNoteActivityCreateManyClinicalNoteInputEnvelope
+    set?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    disconnect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    delete?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    update?: ClinicalNoteActivityUpdateWithWhereUniqueWithoutClinicalNoteInput | ClinicalNoteActivityUpdateWithWhereUniqueWithoutClinicalNoteInput[]
+    updateMany?: ClinicalNoteActivityUpdateManyWithWhereWithoutClinicalNoteInput | ClinicalNoteActivityUpdateManyWithWhereWithoutClinicalNoteInput[]
+    deleteMany?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+  }
+
+  export type SpecialistCreateNestedOneWithoutCustomActivitiesInput = {
+    create?: XOR<SpecialistCreateWithoutCustomActivitiesInput, SpecialistUncheckedCreateWithoutCustomActivitiesInput>
+    connectOrCreate?: SpecialistCreateOrConnectWithoutCustomActivitiesInput
+    connect?: SpecialistWhereUniqueInput
+  }
+
   export type ActivityAssignmentCreateNestedManyWithoutActivityInput = {
     create?: XOR<ActivityAssignmentCreateWithoutActivityInput, ActivityAssignmentUncheckedCreateWithoutActivityInput> | ActivityAssignmentCreateWithoutActivityInput[] | ActivityAssignmentUncheckedCreateWithoutActivityInput[]
     connectOrCreate?: ActivityAssignmentCreateOrConnectWithoutActivityInput | ActivityAssignmentCreateOrConnectWithoutActivityInput[]
@@ -35123,11 +37297,35 @@ export namespace Prisma {
     connect?: ActivityAssignmentWhereUniqueInput | ActivityAssignmentWhereUniqueInput[]
   }
 
+  export type ClinicalNoteActivityCreateNestedManyWithoutActivityInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput> | ClinicalNoteActivityCreateWithoutActivityInput[] | ClinicalNoteActivityUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutActivityInput | ClinicalNoteActivityCreateOrConnectWithoutActivityInput[]
+    createMany?: ClinicalNoteActivityCreateManyActivityInputEnvelope
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+  }
+
   export type ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput = {
     create?: XOR<ActivityAssignmentCreateWithoutActivityInput, ActivityAssignmentUncheckedCreateWithoutActivityInput> | ActivityAssignmentCreateWithoutActivityInput[] | ActivityAssignmentUncheckedCreateWithoutActivityInput[]
     connectOrCreate?: ActivityAssignmentCreateOrConnectWithoutActivityInput | ActivityAssignmentCreateOrConnectWithoutActivityInput[]
     createMany?: ActivityAssignmentCreateManyActivityInputEnvelope
     connect?: ActivityAssignmentWhereUniqueInput | ActivityAssignmentWhereUniqueInput[]
+  }
+
+  export type ClinicalNoteActivityUncheckedCreateNestedManyWithoutActivityInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput> | ClinicalNoteActivityCreateWithoutActivityInput[] | ClinicalNoteActivityUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutActivityInput | ClinicalNoteActivityCreateOrConnectWithoutActivityInput[]
+    createMany?: ClinicalNoteActivityCreateManyActivityInputEnvelope
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+  }
+
+  export type SpecialistUpdateOneWithoutCustomActivitiesNestedInput = {
+    create?: XOR<SpecialistCreateWithoutCustomActivitiesInput, SpecialistUncheckedCreateWithoutCustomActivitiesInput>
+    connectOrCreate?: SpecialistCreateOrConnectWithoutCustomActivitiesInput
+    upsert?: SpecialistUpsertWithoutCustomActivitiesInput
+    disconnect?: SpecialistWhereInput | boolean
+    delete?: SpecialistWhereInput | boolean
+    connect?: SpecialistWhereUniqueInput
+    update?: XOR<XOR<SpecialistUpdateToOneWithWhereWithoutCustomActivitiesInput, SpecialistUpdateWithoutCustomActivitiesInput>, SpecialistUncheckedUpdateWithoutCustomActivitiesInput>
   }
 
   export type ActivityAssignmentUpdateManyWithoutActivityNestedInput = {
@@ -35144,6 +37342,20 @@ export namespace Prisma {
     deleteMany?: ActivityAssignmentScalarWhereInput | ActivityAssignmentScalarWhereInput[]
   }
 
+  export type ClinicalNoteActivityUpdateManyWithoutActivityNestedInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput> | ClinicalNoteActivityCreateWithoutActivityInput[] | ClinicalNoteActivityUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutActivityInput | ClinicalNoteActivityCreateOrConnectWithoutActivityInput[]
+    upsert?: ClinicalNoteActivityUpsertWithWhereUniqueWithoutActivityInput | ClinicalNoteActivityUpsertWithWhereUniqueWithoutActivityInput[]
+    createMany?: ClinicalNoteActivityCreateManyActivityInputEnvelope
+    set?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    disconnect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    delete?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    update?: ClinicalNoteActivityUpdateWithWhereUniqueWithoutActivityInput | ClinicalNoteActivityUpdateWithWhereUniqueWithoutActivityInput[]
+    updateMany?: ClinicalNoteActivityUpdateManyWithWhereWithoutActivityInput | ClinicalNoteActivityUpdateManyWithWhereWithoutActivityInput[]
+    deleteMany?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+  }
+
   export type ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput = {
     create?: XOR<ActivityAssignmentCreateWithoutActivityInput, ActivityAssignmentUncheckedCreateWithoutActivityInput> | ActivityAssignmentCreateWithoutActivityInput[] | ActivityAssignmentUncheckedCreateWithoutActivityInput[]
     connectOrCreate?: ActivityAssignmentCreateOrConnectWithoutActivityInput | ActivityAssignmentCreateOrConnectWithoutActivityInput[]
@@ -35156,6 +37368,48 @@ export namespace Prisma {
     update?: ActivityAssignmentUpdateWithWhereUniqueWithoutActivityInput | ActivityAssignmentUpdateWithWhereUniqueWithoutActivityInput[]
     updateMany?: ActivityAssignmentUpdateManyWithWhereWithoutActivityInput | ActivityAssignmentUpdateManyWithWhereWithoutActivityInput[]
     deleteMany?: ActivityAssignmentScalarWhereInput | ActivityAssignmentScalarWhereInput[]
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateManyWithoutActivityNestedInput = {
+    create?: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput> | ClinicalNoteActivityCreateWithoutActivityInput[] | ClinicalNoteActivityUncheckedCreateWithoutActivityInput[]
+    connectOrCreate?: ClinicalNoteActivityCreateOrConnectWithoutActivityInput | ClinicalNoteActivityCreateOrConnectWithoutActivityInput[]
+    upsert?: ClinicalNoteActivityUpsertWithWhereUniqueWithoutActivityInput | ClinicalNoteActivityUpsertWithWhereUniqueWithoutActivityInput[]
+    createMany?: ClinicalNoteActivityCreateManyActivityInputEnvelope
+    set?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    disconnect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    delete?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    connect?: ClinicalNoteActivityWhereUniqueInput | ClinicalNoteActivityWhereUniqueInput[]
+    update?: ClinicalNoteActivityUpdateWithWhereUniqueWithoutActivityInput | ClinicalNoteActivityUpdateWithWhereUniqueWithoutActivityInput[]
+    updateMany?: ClinicalNoteActivityUpdateManyWithWhereWithoutActivityInput | ClinicalNoteActivityUpdateManyWithWhereWithoutActivityInput[]
+    deleteMany?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+  }
+
+  export type ClinicalNoteCreateNestedOneWithoutActivitiesInput = {
+    create?: XOR<ClinicalNoteCreateWithoutActivitiesInput, ClinicalNoteUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: ClinicalNoteCreateOrConnectWithoutActivitiesInput
+    connect?: ClinicalNoteWhereUniqueInput
+  }
+
+  export type ActivityCreateNestedOneWithoutClinicalNoteActivitiesInput = {
+    create?: XOR<ActivityCreateWithoutClinicalNoteActivitiesInput, ActivityUncheckedCreateWithoutClinicalNoteActivitiesInput>
+    connectOrCreate?: ActivityCreateOrConnectWithoutClinicalNoteActivitiesInput
+    connect?: ActivityWhereUniqueInput
+  }
+
+  export type ClinicalNoteUpdateOneRequiredWithoutActivitiesNestedInput = {
+    create?: XOR<ClinicalNoteCreateWithoutActivitiesInput, ClinicalNoteUncheckedCreateWithoutActivitiesInput>
+    connectOrCreate?: ClinicalNoteCreateOrConnectWithoutActivitiesInput
+    upsert?: ClinicalNoteUpsertWithoutActivitiesInput
+    connect?: ClinicalNoteWhereUniqueInput
+    update?: XOR<XOR<ClinicalNoteUpdateToOneWithWhereWithoutActivitiesInput, ClinicalNoteUpdateWithoutActivitiesInput>, ClinicalNoteUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type ActivityUpdateOneRequiredWithoutClinicalNoteActivitiesNestedInput = {
+    create?: XOR<ActivityCreateWithoutClinicalNoteActivitiesInput, ActivityUncheckedCreateWithoutClinicalNoteActivitiesInput>
+    connectOrCreate?: ActivityCreateOrConnectWithoutClinicalNoteActivitiesInput
+    upsert?: ActivityUpsertWithoutClinicalNoteActivitiesInput
+    connect?: ActivityWhereUniqueInput
+    update?: XOR<XOR<ActivityUpdateToOneWithWhereWithoutClinicalNoteActivitiesInput, ActivityUpdateWithoutClinicalNoteActivitiesInput>, ActivityUncheckedUpdateWithoutClinicalNoteActivitiesInput>
   }
 
   export type ActivityCreateNestedOneWithoutAssignmentsInput = {
@@ -36204,6 +38458,7 @@ export namespace Prisma {
     child: ChildCreateNestedOneWithoutNotesInput
     booking?: BookingCreateNestedOneWithoutNotesInput
     treatmentPlanSession?: TreatmentPlanSessionCreateNestedOneWithoutClinicalNotesInput
+    activities?: ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUncheckedCreateWithoutSpecialistInput = {
@@ -36215,6 +38470,7 @@ export namespace Prisma {
     recommendation?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteCreateOrConnectWithoutSpecialistInput = {
@@ -36266,6 +38522,58 @@ export namespace Prisma {
 
   export type ActivityAssignmentCreateManySpecialistInputEnvelope = {
     data: ActivityAssignmentCreateManySpecialistInput | ActivityAssignmentCreateManySpecialistInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ActivityCreateWithoutCreatedBySpecialistInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category?: string
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
+    durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    assignments?: ActivityAssignmentCreateNestedManyWithoutActivityInput
+    clinicalNoteActivities?: ClinicalNoteActivityCreateNestedManyWithoutActivityInput
+  }
+
+  export type ActivityUncheckedCreateWithoutCreatedBySpecialistInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category?: string
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
+    durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    assignments?: ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutActivityInput
+  }
+
+  export type ActivityCreateOrConnectWithoutCreatedBySpecialistInput = {
+    where: ActivityWhereUniqueInput
+    create: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput>
+  }
+
+  export type ActivityCreateManyCreatedBySpecialistInputEnvelope = {
+    data: ActivityCreateManyCreatedBySpecialistInput | ActivityCreateManyCreatedBySpecialistInput[]
     skipDuplicates?: boolean
   }
 
@@ -36563,6 +38871,45 @@ export namespace Prisma {
     retractedAt?: DateTimeNullableFilter<"ActivityAssignment"> | Date | string | null
     createdAt?: DateTimeFilter<"ActivityAssignment"> | Date | string
     updatedAt?: DateTimeFilter<"ActivityAssignment"> | Date | string
+  }
+
+  export type ActivityUpsertWithWhereUniqueWithoutCreatedBySpecialistInput = {
+    where: ActivityWhereUniqueInput
+    update: XOR<ActivityUpdateWithoutCreatedBySpecialistInput, ActivityUncheckedUpdateWithoutCreatedBySpecialistInput>
+    create: XOR<ActivityCreateWithoutCreatedBySpecialistInput, ActivityUncheckedCreateWithoutCreatedBySpecialistInput>
+  }
+
+  export type ActivityUpdateWithWhereUniqueWithoutCreatedBySpecialistInput = {
+    where: ActivityWhereUniqueInput
+    data: XOR<ActivityUpdateWithoutCreatedBySpecialistInput, ActivityUncheckedUpdateWithoutCreatedBySpecialistInput>
+  }
+
+  export type ActivityUpdateManyWithWhereWithoutCreatedBySpecialistInput = {
+    where: ActivityScalarWhereInput
+    data: XOR<ActivityUpdateManyMutationInput, ActivityUncheckedUpdateManyWithoutCreatedBySpecialistInput>
+  }
+
+  export type ActivityScalarWhereInput = {
+    AND?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+    OR?: ActivityScalarWhereInput[]
+    NOT?: ActivityScalarWhereInput | ActivityScalarWhereInput[]
+    id?: StringFilter<"Activity"> | string
+    title?: StringFilter<"Activity"> | string
+    description?: StringNullableFilter<"Activity"> | string | null
+    instructions?: StringFilter<"Activity"> | string
+    category?: StringFilter<"Activity"> | string
+    developmentalArea?: StringFilter<"Activity"> | string
+    minAge?: IntNullableFilter<"Activity"> | number | null
+    maxAge?: IntNullableFilter<"Activity"> | number | null
+    durationMinutes?: IntFilter<"Activity"> | number
+    difficultyLevel?: StringFilter<"Activity"> | string
+    materials?: StringNullableFilter<"Activity"> | string | null
+    mediaReference?: StringNullableFilter<"Activity"> | string | null
+    createdBySpecialistId?: StringNullableFilter<"Activity"> | string | null
+    isGlobal?: BoolFilter<"Activity"> | boolean
+    isActive?: BoolFilter<"Activity"> | boolean
+    createdAt?: DateTimeFilter<"Activity"> | Date | string
+    updatedAt?: DateTimeFilter<"Activity"> | Date | string
   }
 
   export type AvailabilitySlotUpsertWithWhereUniqueWithoutSpecialistInput = {
@@ -37248,6 +39595,7 @@ export namespace Prisma {
     specialist: SpecialistCreateNestedOneWithoutNotesInput
     booking?: BookingCreateNestedOneWithoutNotesInput
     treatmentPlanSession?: TreatmentPlanSessionCreateNestedOneWithoutClinicalNotesInput
+    activities?: ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUncheckedCreateWithoutChildInput = {
@@ -37259,6 +39607,7 @@ export namespace Prisma {
     recommendation?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteCreateOrConnectWithoutChildInput = {
@@ -37793,6 +40142,7 @@ export namespace Prisma {
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
@@ -37819,6 +40169,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
@@ -38058,6 +40409,7 @@ export namespace Prisma {
     child: ChildCreateNestedOneWithoutNotesInput
     specialist: SpecialistCreateNestedOneWithoutNotesInput
     treatmentPlanSession?: TreatmentPlanSessionCreateNestedOneWithoutClinicalNotesInput
+    activities?: ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUncheckedCreateWithoutBookingInput = {
@@ -38069,6 +40421,7 @@ export namespace Prisma {
     recommendation?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteCreateOrConnectWithoutBookingInput = {
@@ -38189,6 +40542,7 @@ export namespace Prisma {
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
@@ -38215,6 +40569,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -38696,6 +41051,7 @@ export namespace Prisma {
     bookings?: BookingCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
@@ -38722,6 +41078,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
@@ -38819,6 +41176,7 @@ export namespace Prisma {
     bookings?: BookingUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
@@ -38845,6 +41203,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -39442,6 +41801,7 @@ export namespace Prisma {
     bookings?: BookingCreateNestedManyWithoutSpecialistInput
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
@@ -39468,6 +41828,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
@@ -39582,6 +41943,48 @@ export namespace Prisma {
     create: XOR<TreatmentPlanSessionCreateWithoutClinicalNotesInput, TreatmentPlanSessionUncheckedCreateWithoutClinicalNotesInput>
   }
 
+  export type ClinicalNoteActivityCreateWithoutClinicalNoteInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+    activity: ActivityCreateNestedOneWithoutClinicalNoteActivitiesInput
+  }
+
+  export type ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput = {
+    id?: string
+    activityId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityCreateOrConnectWithoutClinicalNoteInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    create: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput>
+  }
+
+  export type ClinicalNoteActivityCreateManyClinicalNoteInputEnvelope = {
+    data: ClinicalNoteActivityCreateManyClinicalNoteInput | ClinicalNoteActivityCreateManyClinicalNoteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ChildUpsertWithoutNotesInput = {
     update: XOR<ChildUpdateWithoutNotesInput, ChildUncheckedUpdateWithoutNotesInput>
     create: XOR<ChildCreateWithoutNotesInput, ChildUncheckedCreateWithoutNotesInput>
@@ -39669,6 +42072,7 @@ export namespace Prisma {
     bookings?: BookingUpdateManyWithoutSpecialistNestedInput
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
@@ -39695,6 +42099,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -39816,6 +42221,101 @@ export namespace Prisma {
     booking?: BookingUncheckedUpdateOneWithoutTreatmentPlanSessionNestedInput
   }
 
+  export type ClinicalNoteActivityUpsertWithWhereUniqueWithoutClinicalNoteInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    update: XOR<ClinicalNoteActivityUpdateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedUpdateWithoutClinicalNoteInput>
+    create: XOR<ClinicalNoteActivityCreateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedCreateWithoutClinicalNoteInput>
+  }
+
+  export type ClinicalNoteActivityUpdateWithWhereUniqueWithoutClinicalNoteInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    data: XOR<ClinicalNoteActivityUpdateWithoutClinicalNoteInput, ClinicalNoteActivityUncheckedUpdateWithoutClinicalNoteInput>
+  }
+
+  export type ClinicalNoteActivityUpdateManyWithWhereWithoutClinicalNoteInput = {
+    where: ClinicalNoteActivityScalarWhereInput
+    data: XOR<ClinicalNoteActivityUpdateManyMutationInput, ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteInput>
+  }
+
+  export type ClinicalNoteActivityScalarWhereInput = {
+    AND?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+    OR?: ClinicalNoteActivityScalarWhereInput[]
+    NOT?: ClinicalNoteActivityScalarWhereInput | ClinicalNoteActivityScalarWhereInput[]
+    id?: StringFilter<"ClinicalNoteActivity"> | string
+    clinicalNoteId?: StringFilter<"ClinicalNoteActivity"> | string
+    activityId?: StringFilter<"ClinicalNoteActivity"> | string
+    title?: StringFilter<"ClinicalNoteActivity"> | string
+    description?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    instructions?: StringFilter<"ClinicalNoteActivity"> | string
+    category?: StringFilter<"ClinicalNoteActivity"> | string
+    developmentalArea?: StringFilter<"ClinicalNoteActivity"> | string
+    durationMinutes?: IntFilter<"ClinicalNoteActivity"> | number
+    difficultyLevel?: StringFilter<"ClinicalNoteActivity"> | string
+    materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
+  }
+
+  export type SpecialistCreateWithoutCustomActivitiesInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    specialty: string
+    specialties?: SpecialistCreatespecialtiesInput | string[]
+    licenseNumber?: string | null
+    phone?: string | null
+    bio?: string | null
+    profileImageUrl?: string | null
+    yearsExperience?: number
+    consultationFee?: number
+    sessionFee?: number
+    currency?: string
+    verificationStatus?: $Enums.VerificationStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bookings?: BookingCreateNestedManyWithoutSpecialistInput
+    consents?: ConsentCreateNestedManyWithoutSpecialistInput
+    notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
+    activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
+    treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
+    invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
+  }
+
+  export type SpecialistUncheckedCreateWithoutCustomActivitiesInput = {
+    id?: string
+    email: string
+    passwordHash: string
+    fullName: string
+    specialty: string
+    specialties?: SpecialistCreatespecialtiesInput | string[]
+    licenseNumber?: string | null
+    phone?: string | null
+    bio?: string | null
+    profileImageUrl?: string | null
+    yearsExperience?: number
+    consultationFee?: number
+    sessionFee?: number
+    currency?: string
+    verificationStatus?: $Enums.VerificationStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
+    consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
+    notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
+    activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
+    treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
+  }
+
+  export type SpecialistCreateOrConnectWithoutCustomActivitiesInput = {
+    where: SpecialistWhereUniqueInput
+    create: XOR<SpecialistCreateWithoutCustomActivitiesInput, SpecialistUncheckedCreateWithoutCustomActivitiesInput>
+  }
+
   export type ActivityAssignmentCreateWithoutActivityInput = {
     id?: string
     frequency: string
@@ -39858,6 +42358,113 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ClinicalNoteActivityCreateWithoutActivityInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+    clinicalNote: ClinicalNoteCreateNestedOneWithoutActivitiesInput
+  }
+
+  export type ClinicalNoteActivityUncheckedCreateWithoutActivityInput = {
+    id?: string
+    clinicalNoteId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityCreateOrConnectWithoutActivityInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    create: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput>
+  }
+
+  export type ClinicalNoteActivityCreateManyActivityInputEnvelope = {
+    data: ClinicalNoteActivityCreateManyActivityInput | ClinicalNoteActivityCreateManyActivityInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SpecialistUpsertWithoutCustomActivitiesInput = {
+    update: XOR<SpecialistUpdateWithoutCustomActivitiesInput, SpecialistUncheckedUpdateWithoutCustomActivitiesInput>
+    create: XOR<SpecialistCreateWithoutCustomActivitiesInput, SpecialistUncheckedCreateWithoutCustomActivitiesInput>
+    where?: SpecialistWhereInput
+  }
+
+  export type SpecialistUpdateToOneWithWhereWithoutCustomActivitiesInput = {
+    where?: SpecialistWhereInput
+    data: XOR<SpecialistUpdateWithoutCustomActivitiesInput, SpecialistUncheckedUpdateWithoutCustomActivitiesInput>
+  }
+
+  export type SpecialistUpdateWithoutCustomActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    specialty?: StringFieldUpdateOperationsInput | string
+    specialties?: SpecialistUpdatespecialtiesInput | string[]
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    yearsExperience?: IntFieldUpdateOperationsInput | number
+    consultationFee?: IntFieldUpdateOperationsInput | number
+    sessionFee?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: BookingUpdateManyWithoutSpecialistNestedInput
+    consents?: ConsentUpdateManyWithoutSpecialistNestedInput
+    notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
+    activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
+    treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
+    invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
+  }
+
+  export type SpecialistUncheckedUpdateWithoutCustomActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    fullName?: StringFieldUpdateOperationsInput | string
+    specialty?: StringFieldUpdateOperationsInput | string
+    specialties?: SpecialistUpdatespecialtiesInput | string[]
+    licenseNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    profileImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    yearsExperience?: IntFieldUpdateOperationsInput | number
+    consultationFee?: IntFieldUpdateOperationsInput | number
+    sessionFee?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    verificationStatus?: EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
+    consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
+    notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
+    activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
+    treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
+  }
+
   export type ActivityAssignmentUpsertWithWhereUniqueWithoutActivityInput = {
     where: ActivityAssignmentWhereUniqueInput
     update: XOR<ActivityAssignmentUpdateWithoutActivityInput, ActivityAssignmentUncheckedUpdateWithoutActivityInput>
@@ -39874,28 +42481,226 @@ export namespace Prisma {
     data: XOR<ActivityAssignmentUpdateManyMutationInput, ActivityAssignmentUncheckedUpdateManyWithoutActivityInput>
   }
 
-  export type ActivityCreateWithoutAssignmentsInput = {
+  export type ClinicalNoteActivityUpsertWithWhereUniqueWithoutActivityInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    update: XOR<ClinicalNoteActivityUpdateWithoutActivityInput, ClinicalNoteActivityUncheckedUpdateWithoutActivityInput>
+    create: XOR<ClinicalNoteActivityCreateWithoutActivityInput, ClinicalNoteActivityUncheckedCreateWithoutActivityInput>
+  }
+
+  export type ClinicalNoteActivityUpdateWithWhereUniqueWithoutActivityInput = {
+    where: ClinicalNoteActivityWhereUniqueInput
+    data: XOR<ClinicalNoteActivityUpdateWithoutActivityInput, ClinicalNoteActivityUncheckedUpdateWithoutActivityInput>
+  }
+
+  export type ClinicalNoteActivityUpdateManyWithWhereWithoutActivityInput = {
+    where: ClinicalNoteActivityScalarWhereInput
+    data: XOR<ClinicalNoteActivityUpdateManyMutationInput, ClinicalNoteActivityUncheckedUpdateManyWithoutActivityInput>
+  }
+
+  export type ClinicalNoteCreateWithoutActivitiesInput = {
+    id?: string
+    content: string
+    recommendation?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    child: ChildCreateNestedOneWithoutNotesInput
+    specialist: SpecialistCreateNestedOneWithoutNotesInput
+    booking?: BookingCreateNestedOneWithoutNotesInput
+    treatmentPlanSession?: TreatmentPlanSessionCreateNestedOneWithoutClinicalNotesInput
+  }
+
+  export type ClinicalNoteUncheckedCreateWithoutActivitiesInput = {
+    id?: string
+    childId: string
+    specialistId: string
+    bookingId?: string | null
+    treatmentPlanSessionId?: string | null
+    content: string
+    recommendation?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ClinicalNoteCreateOrConnectWithoutActivitiesInput = {
+    where: ClinicalNoteWhereUniqueInput
+    create: XOR<ClinicalNoteCreateWithoutActivitiesInput, ClinicalNoteUncheckedCreateWithoutActivitiesInput>
+  }
+
+  export type ActivityCreateWithoutClinicalNoteActivitiesInput = {
     id?: string
     title: string
+    description?: string | null
     instructions: string
     category?: string
-    mediaReference?: string | null
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
     durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    createdBySpecialist?: SpecialistCreateNestedOneWithoutCustomActivitiesInput
+    assignments?: ActivityAssignmentCreateNestedManyWithoutActivityInput
+  }
+
+  export type ActivityUncheckedCreateWithoutClinicalNoteActivitiesInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category?: string
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
+    durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    createdBySpecialistId?: string | null
+    isGlobal?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    assignments?: ActivityAssignmentUncheckedCreateNestedManyWithoutActivityInput
+  }
+
+  export type ActivityCreateOrConnectWithoutClinicalNoteActivitiesInput = {
+    where: ActivityWhereUniqueInput
+    create: XOR<ActivityCreateWithoutClinicalNoteActivitiesInput, ActivityUncheckedCreateWithoutClinicalNoteActivitiesInput>
+  }
+
+  export type ClinicalNoteUpsertWithoutActivitiesInput = {
+    update: XOR<ClinicalNoteUpdateWithoutActivitiesInput, ClinicalNoteUncheckedUpdateWithoutActivitiesInput>
+    create: XOR<ClinicalNoteCreateWithoutActivitiesInput, ClinicalNoteUncheckedCreateWithoutActivitiesInput>
+    where?: ClinicalNoteWhereInput
+  }
+
+  export type ClinicalNoteUpdateToOneWithWhereWithoutActivitiesInput = {
+    where?: ClinicalNoteWhereInput
+    data: XOR<ClinicalNoteUpdateWithoutActivitiesInput, ClinicalNoteUncheckedUpdateWithoutActivitiesInput>
+  }
+
+  export type ClinicalNoteUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    child?: ChildUpdateOneRequiredWithoutNotesNestedInput
+    specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
+    booking?: BookingUpdateOneWithoutNotesNestedInput
+    treatmentPlanSession?: TreatmentPlanSessionUpdateOneWithoutClinicalNotesNestedInput
+  }
+
+  export type ClinicalNoteUncheckedUpdateWithoutActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    childId?: StringFieldUpdateOperationsInput | string
+    specialistId?: StringFieldUpdateOperationsInput | string
+    bookingId?: NullableStringFieldUpdateOperationsInput | string | null
+    treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: StringFieldUpdateOperationsInput | string
+    recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityUpsertWithoutClinicalNoteActivitiesInput = {
+    update: XOR<ActivityUpdateWithoutClinicalNoteActivitiesInput, ActivityUncheckedUpdateWithoutClinicalNoteActivitiesInput>
+    create: XOR<ActivityCreateWithoutClinicalNoteActivitiesInput, ActivityUncheckedCreateWithoutClinicalNoteActivitiesInput>
+    where?: ActivityWhereInput
+  }
+
+  export type ActivityUpdateToOneWithWhereWithoutClinicalNoteActivitiesInput = {
+    where?: ActivityWhereInput
+    data: XOR<ActivityUpdateWithoutClinicalNoteActivitiesInput, ActivityUncheckedUpdateWithoutClinicalNoteActivitiesInput>
+  }
+
+  export type ActivityUpdateWithoutClinicalNoteActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBySpecialist?: SpecialistUpdateOneWithoutCustomActivitiesNestedInput
+    assignments?: ActivityAssignmentUpdateManyWithoutActivityNestedInput
+  }
+
+  export type ActivityUncheckedUpdateWithoutClinicalNoteActivitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBySpecialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignments?: ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+  }
+
+  export type ActivityCreateWithoutAssignmentsInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category?: string
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
+    durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    createdBySpecialist?: SpecialistCreateNestedOneWithoutCustomActivitiesInput
+    clinicalNoteActivities?: ClinicalNoteActivityCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityUncheckedCreateWithoutAssignmentsInput = {
     id?: string
     title: string
+    description?: string | null
     instructions: string
     category?: string
-    mediaReference?: string | null
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
     durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    createdBySpecialistId?: string | null
+    isGlobal?: boolean
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutActivityInput
   }
 
   export type ActivityCreateOrConnectWithoutAssignmentsInput = {
@@ -39973,6 +42778,7 @@ export namespace Prisma {
     bookings?: BookingCreateNestedManyWithoutSpecialistInput
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
@@ -39999,6 +42805,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedCreateNestedManyWithoutSpecialistInput
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
@@ -40023,25 +42830,43 @@ export namespace Prisma {
   export type ActivityUpdateWithoutAssignmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdBySpecialist?: SpecialistUpdateOneWithoutCustomActivitiesNestedInput
+    clinicalNoteActivities?: ClinicalNoteActivityUpdateManyWithoutActivityNestedInput
   }
 
   export type ActivityUncheckedUpdateWithoutAssignmentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
     instructions?: StringFieldUpdateOperationsInput | string
     category?: StringFieldUpdateOperationsInput | string
-    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
     durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    createdBySpecialistId?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedUpdateManyWithoutActivityNestedInput
   }
 
   export type ChildUpsertWithoutActivityAssignmentsInput = {
@@ -40131,6 +42956,7 @@ export namespace Prisma {
     bookings?: BookingUpdateManyWithoutSpecialistNestedInput
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
@@ -40157,6 +42983,7 @@ export namespace Prisma {
     bookings?: BookingUncheckedUpdateManyWithoutSpecialistNestedInput
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
@@ -40184,6 +43011,7 @@ export namespace Prisma {
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
   }
@@ -40210,6 +43038,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
   }
@@ -40252,6 +43081,7 @@ export namespace Prisma {
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
   }
@@ -40278,6 +43108,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
   }
@@ -40304,6 +43135,7 @@ export namespace Prisma {
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceCreateNestedManyWithoutSpecialistInput
   }
@@ -40330,6 +43162,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutSpecialistInput
   }
@@ -40713,6 +43546,7 @@ export namespace Prisma {
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUpdateManyWithoutSpecialistNestedInput
   }
@@ -40739,6 +43573,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutSpecialistNestedInput
   }
@@ -41172,6 +44007,7 @@ export namespace Prisma {
     child: ChildCreateNestedOneWithoutNotesInput
     specialist: SpecialistCreateNestedOneWithoutNotesInput
     booking?: BookingCreateNestedOneWithoutNotesInput
+    activities?: ClinicalNoteActivityCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteUncheckedCreateWithoutTreatmentPlanSessionInput = {
@@ -41183,6 +44019,7 @@ export namespace Prisma {
     recommendation?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
   }
 
   export type ClinicalNoteCreateOrConnectWithoutTreatmentPlanSessionInput = {
@@ -41731,6 +44568,7 @@ export namespace Prisma {
     consents?: ConsentCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanCreateNestedManyWithoutSpecialistInput
   }
@@ -41757,6 +44595,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedCreateNestedManyWithoutSpecialistInput
     notes?: ClinicalNoteUncheckedCreateNestedManyWithoutSpecialistInput
     activities?: ActivityAssignmentUncheckedCreateNestedManyWithoutSpecialistInput
+    customActivities?: ActivityUncheckedCreateNestedManyWithoutCreatedBySpecialistInput
     availability?: AvailabilitySlotUncheckedCreateNestedManyWithoutSpecialistInput
     treatmentPlans?: TreatmentPlanUncheckedCreateNestedManyWithoutSpecialistInput
   }
@@ -42006,6 +44845,7 @@ export namespace Prisma {
     consents?: ConsentUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUpdateManyWithoutSpecialistNestedInput
   }
@@ -42032,6 +44872,7 @@ export namespace Prisma {
     consents?: ConsentUncheckedUpdateManyWithoutSpecialistNestedInput
     notes?: ClinicalNoteUncheckedUpdateManyWithoutSpecialistNestedInput
     activities?: ActivityAssignmentUncheckedUpdateManyWithoutSpecialistNestedInput
+    customActivities?: ActivityUncheckedUpdateManyWithoutCreatedBySpecialistNestedInput
     availability?: AvailabilitySlotUncheckedUpdateManyWithoutSpecialistNestedInput
     treatmentPlans?: TreatmentPlanUncheckedUpdateManyWithoutSpecialistNestedInput
   }
@@ -42230,6 +45071,25 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ActivityCreateManyCreatedBySpecialistInput = {
+    id?: string
+    title: string
+    description?: string | null
+    instructions: string
+    category?: string
+    developmentalArea?: string
+    minAge?: number | null
+    maxAge?: number | null
+    durationMinutes: number
+    difficultyLevel?: string
+    materials?: string | null
+    mediaReference?: string | null
+    isGlobal?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type AvailabilitySlotCreateManySpecialistInput = {
     id?: string
     dayOfWeek: number
@@ -42402,6 +45262,7 @@ export namespace Prisma {
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
     booking?: BookingUpdateOneWithoutNotesNestedInput
     treatmentPlanSession?: TreatmentPlanSessionUpdateOneWithoutClinicalNotesNestedInput
+    activities?: ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateWithoutSpecialistInput = {
@@ -42413,6 +45274,7 @@ export namespace Prisma {
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateManyWithoutSpecialistInput = {
@@ -42470,6 +45332,67 @@ export namespace Prisma {
     source?: StringFieldUpdateOperationsInput | string
     assignedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     retractedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ActivityUpdateWithoutCreatedBySpecialistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignments?: ActivityAssignmentUpdateManyWithoutActivityNestedInput
+    clinicalNoteActivities?: ClinicalNoteActivityUpdateManyWithoutActivityNestedInput
+  }
+
+  export type ActivityUncheckedUpdateWithoutCreatedBySpecialistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignments?: ActivityAssignmentUncheckedUpdateManyWithoutActivityNestedInput
+    clinicalNoteActivities?: ClinicalNoteActivityUncheckedUpdateManyWithoutActivityNestedInput
+  }
+
+  export type ActivityUncheckedUpdateManyWithoutCreatedBySpecialistInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    minAge?: NullableIntFieldUpdateOperationsInput | number | null
+    maxAge?: NullableIntFieldUpdateOperationsInput | number | null
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    isGlobal?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -43408,6 +46331,7 @@ export namespace Prisma {
     specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
     booking?: BookingUpdateOneWithoutNotesNestedInput
     treatmentPlanSession?: TreatmentPlanSessionUpdateOneWithoutClinicalNotesNestedInput
+    activities?: ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateWithoutChildInput = {
@@ -43419,6 +46343,7 @@ export namespace Prisma {
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateManyWithoutChildInput = {
@@ -43773,6 +46698,7 @@ export namespace Prisma {
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
     specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
     treatmentPlanSession?: TreatmentPlanSessionUpdateOneWithoutClinicalNotesNestedInput
+    activities?: ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateWithoutBookingInput = {
@@ -43784,6 +46710,7 @@ export namespace Prisma {
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateManyWithoutBookingInput = {
@@ -43932,6 +46859,70 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ClinicalNoteActivityCreateManyClinicalNoteInput = {
+    id?: string
+    activityId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityUpdateWithoutClinicalNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activity?: ActivityUpdateOneRequiredWithoutClinicalNoteActivitiesNestedInput
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateWithoutClinicalNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    activityId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    activityId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ActivityAssignmentCreateManyActivityInput = {
     id?: string
     childId: string
@@ -43946,6 +46937,22 @@ export namespace Prisma {
     retractedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type ClinicalNoteActivityCreateManyActivityInput = {
+    id?: string
+    clinicalNoteId: string
+    title: string
+    description?: string | null
+    instructions: string
+    category: string
+    developmentalArea: string
+    durationMinutes: number
+    difficultyLevel: string
+    materials?: string | null
+    mediaReference?: string | null
+    specialistNotes?: string | null
+    createdAt?: Date | string
   }
 
   export type ActivityAssignmentUpdateWithoutActivityInput = {
@@ -43994,6 +47001,54 @@ export namespace Prisma {
     retractedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityUpdateWithoutActivityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clinicalNote?: ClinicalNoteUpdateOneRequiredWithoutActivitiesNestedInput
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateWithoutActivityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clinicalNoteId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalNoteActivityUncheckedUpdateManyWithoutActivityInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clinicalNoteId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    developmentalArea?: StringFieldUpdateOperationsInput | string
+    durationMinutes?: IntFieldUpdateOperationsInput | number
+    difficultyLevel?: StringFieldUpdateOperationsInput | string
+    materials?: NullableStringFieldUpdateOperationsInput | string | null
+    mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
+    specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TreatmentPlanSessionCreateManyTreatmentPlanInput = {
@@ -44324,6 +47379,7 @@ export namespace Prisma {
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
     specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
     booking?: BookingUpdateOneWithoutNotesNestedInput
+    activities?: ClinicalNoteActivityUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateWithoutTreatmentPlanSessionInput = {
@@ -44335,6 +47391,7 @@ export namespace Prisma {
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
   }
 
   export type ClinicalNoteUncheckedUpdateManyWithoutTreatmentPlanSessionInput = {

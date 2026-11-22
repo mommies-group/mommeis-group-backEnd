@@ -195,3 +195,30 @@ export const retractActivity = asyncHandler(async (req, res) => {
 
   sendSuccess(res, withActivityAssignmentStatus(updated));
 });
+
+export const getActivityAssignment = asyncHandler(async (req, res) => {
+  const assignment = await findAssignment(req.params.id, req.specialist.id);
+  if (!assignment) throw new AppError(404, "NOT_FOUND");
+  await requirePatientAccess(req.specialist.id, assignment.childId);
+  sendSuccess(res, withActivityAssignmentStatus(assignment));
+});
+
+export const completeActivityAssignment = asyncHandler(async (req, res) => {
+  const assignment = await findAssignment(req.params.id, req.specialist.id);
+  if (!assignment) throw new AppError(404, "NOT_FOUND");
+  assertNotRetracted(assignment);
+  await requirePatientAccess(req.specialist.id, assignment.childId);
+
+  if (assignment.status === "COMPLETED" && assignment.completed) {
+    sendSuccess(res, withActivityAssignmentStatus(assignment));
+    return;
+  }
+
+  const updated = await prisma.activityAssignment.update({
+    where: { id: assignment.id },
+    data: { status: "COMPLETED", completed: true, completedAt: new Date() },
+    include: assignmentInclude,
+  });
+
+  sendSuccess(res, withActivityAssignmentStatus(updated));
+});

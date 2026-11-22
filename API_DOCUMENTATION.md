@@ -908,3 +908,99 @@ Request body:
 
 #### GET `/api/v1/specialist/treatment-plans/:id/invoice`
 Gets the financial invoice, price snapshots, and payment status for the plan.
+
+---
+
+## Activity Management System
+
+All activity endpoints require a specialist bearer token. `/api/activities` and
+`/api/clinical-notes` are unversioned aliases of `/api/v1/activities` and
+`/api/v1/clinical-notes`.
+
+### Catalog rules
+
+- System activities: `isGlobal: true`, `createdBySpecialistId: null`, visible to all specialists, read-only.
+- Custom activities: `isGlobal: false`, owner ID taken from the JWT, visible only to the owner.
+- Deletion is a soft deactivation (`isActive: false`); historical clinical-note links are preserved.
+
+### `GET /api/v1/activities`
+
+Supports `source=all|global|custom`, `category`, `developmentalArea`, `search`,
+`ageMonths`, and `includeInactive=true`.
+
+Example response item:
+
+```json
+{
+  "id": "sys-picture-naming",
+  "title": "Picture Naming",
+  "description": "Identify and name objects using picture cards.",
+  "instructions": "Identify and name objects using picture cards.",
+  "category": "COMMUNICATION_LANGUAGE",
+  "developmentalArea": "Expressive Language",
+  "minAge": 24,
+  "maxAge": 72,
+  "durationMinutes": 15,
+  "difficultyLevel": "EASY",
+  "isGlobal": true,
+  "isActive": true,
+  "source": "GLOBAL",
+  "sourceEnum": ["GLOBAL", "CUSTOM"]
+}
+```
+
+### `POST /api/v1/activities`
+
+```json
+{
+  "title": "Custom Bead Sequencing",
+  "description": "Sequence large beads by colour before threading them.",
+  "instructions": "Ask the child to copy a three-bead colour pattern.",
+  "category": "FINE_MOTOR",
+  "developmentalArea": "Fine Motor Coordination",
+  "minAge": 36,
+  "maxAge": 84,
+  "durationMinutes": 12,
+  "difficultyLevel": "MEDIUM",
+  "materials": "Large beads and cord"
+}
+```
+
+Returns `201` with `isGlobal: false`, `isActive: true`, and
+`createdBySpecialistId` set from the authenticated specialist.
+
+### `PUT /api/v1/activities/:id` and `DELETE /api/v1/activities/:id`
+
+`PUT` updates an owned custom activity; global or another specialist's activity
+returns `403 ACTIVITY_NOT_OWNED` or `404 NOT_FOUND`. `DELETE` sets
+`isActive: false` without removing clinical-note history.
+
+### `GET|POST /api/v1/clinical-notes/:id/activities`
+
+`POST` accepts one or more `activityIds` and optional `specialistNotes`:
+
+```json
+{
+  "activityIds": ["sys-picture-naming", "{{customActivityId}}"],
+  "specialistNotes": {
+    "{{customActivityId}}": "Use during the next follow-up session."
+  }
+}
+```
+
+Each stored link snapshots title, description, instructions, category,
+developmental area, duration, difficulty, materials, and media reference at
+attach time. Later activity edits do not change historical note rows.
+
+### Existing assignment endpoints preserved
+
+- `GET /api/v1/specialist/activities` — list assigned activities.
+- `GET /api/v1/activities/assigned` — alias for assigned activities.
+- `PATCH /api/v1/activities/assignments/:id/complete` — specialist completion.
+- `POST /api/v1/mother/activities/:id/complete` — mother completion.
+
+### Seeding
+
+Run `npm run db:seed:activities` to upsert the 21 predefined activities
+idempotently. `npm run db:seed` also calls the same seed function after its
+existing development fixtures are created.

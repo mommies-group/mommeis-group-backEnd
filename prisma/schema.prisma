@@ -106,6 +106,7 @@ model Specialist {
   consents           Consent[]
   notes              ClinicalNote[]
   activities         ActivityAssignment[]
+  customActivities   Activity[]           @relation("ActivityToSpecialist")
   availability       AvailabilitySlot[]
   treatmentPlans     TreatmentPlan[]
   invoices           Invoice[]
@@ -292,6 +293,7 @@ model ClinicalNote {
   recommendation         String?               @db.Text
   createdAt              DateTime              @default(now())
   updatedAt              DateTime              @updatedAt
+  activities             ClinicalNoteActivity[]
 
   @@index([childId, specialistId])
   @@index([bookingId])
@@ -299,18 +301,54 @@ model ClinicalNote {
 }
 
 model Activity {
-  id              String               @id @default(cuid())
-  title           String
-  instructions    String               @db.Text
-  category        String               @default("GENERAL")
-  mediaReference  String?
-  durationMinutes Int
-  isActive        Boolean              @default(true)
-  createdAt       DateTime             @default(now())
-  updatedAt       DateTime             @updatedAt
-  assignments     ActivityAssignment[]
+  id                     String                 @id @default(cuid())
+  title                  String
+  description            String?                @db.Text
+  instructions           String                 @db.Text
+  category               String                 @default("GENERAL")
+  developmentalArea      String                 @default("GENERAL")
+  minAge                 Int?
+  maxAge                 Int?
+  durationMinutes        Int
+  difficultyLevel        String                 @default("EASY")
+  materials              String?                @db.Text
+  mediaReference         String?
+  createdBySpecialistId  String?
+  createdBySpecialist    Specialist?            @relation("ActivityToSpecialist", fields: [createdBySpecialistId], references: [id], onDelete: SetNull)
+  isGlobal               Boolean                @default(false)
+  isActive               Boolean                @default(true)
+  createdAt              DateTime               @default(now())
+  updatedAt              DateTime               @updatedAt
+  assignments            ActivityAssignment[]
+  clinicalNoteActivities ClinicalNoteActivity[]
 
+  @@index([createdBySpecialistId, isActive])
+  @@index([isGlobal, isActive])
   @@index([category])
+  @@index([developmentalArea])
+}
+
+model ClinicalNoteActivity {
+  id                String       @id @default(cuid())
+  clinicalNoteId    String
+  clinicalNote      ClinicalNote @relation(fields: [clinicalNoteId], references: [id], onDelete: Cascade)
+  activityId        String
+  activity          Activity     @relation(fields: [activityId], references: [id], onDelete: Restrict)
+  title             String
+  description       String?      @db.Text
+  instructions      String       @db.Text
+  category          String
+  developmentalArea String
+  durationMinutes   Int
+  difficultyLevel   String
+  materials         String?      @db.Text
+  mediaReference    String?
+  specialistNotes   String?      @db.Text
+  createdAt         DateTime     @default(now())
+
+  @@unique([clinicalNoteId, activityId])
+  @@index([activityId])
+  @@index([clinicalNoteId, createdAt])
 }
 
 model ActivityAssignment {

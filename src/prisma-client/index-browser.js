@@ -270,13 +270,38 @@ exports.Prisma.ClinicalNoteScalarFieldEnum = {
 exports.Prisma.ActivityScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  description: 'description',
   instructions: 'instructions',
   category: 'category',
-  mediaReference: 'mediaReference',
+  developmentalArea: 'developmentalArea',
+  minAge: 'minAge',
+  maxAge: 'maxAge',
   durationMinutes: 'durationMinutes',
+  difficultyLevel: 'difficultyLevel',
+  materials: 'materials',
+  mediaReference: 'mediaReference',
+  createdBySpecialistId: 'createdBySpecialistId',
+  isGlobal: 'isGlobal',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ClinicalNoteActivityScalarFieldEnum = {
+  id: 'id',
+  clinicalNoteId: 'clinicalNoteId',
+  activityId: 'activityId',
+  title: 'title',
+  description: 'description',
+  instructions: 'instructions',
+  category: 'category',
+  developmentalArea: 'developmentalArea',
+  durationMinutes: 'durationMinutes',
+  difficultyLevel: 'difficultyLevel',
+  materials: 'materials',
+  mediaReference: 'mediaReference',
+  specialistNotes: 'specialistNotes',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.ActivityAssignmentScalarFieldEnum = {
@@ -517,6 +542,7 @@ exports.Prisma.ModelName = {
   TriageRecord: 'TriageRecord',
   ClinicalNote: 'ClinicalNote',
   Activity: 'Activity',
+  ClinicalNoteActivity: 'ClinicalNoteActivity',
   ActivityAssignment: 'ActivityAssignment',
   AvailabilitySlot: 'AvailabilitySlot',
   TreatmentPlan: 'TreatmentPlan',

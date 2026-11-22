@@ -1,5 +1,6 @@
 import test, { after, before, describe } from "node:test";
 import assert from "node:assert/strict";
+import prisma from "../src/config/database.js";
 import { apiRequest, closeTestServer, setupTestServer } from "./helpers.js";
 
 describe("Specialist Pricing Settings", () => {
@@ -167,5 +168,11 @@ describe("Specialist Pricing Settings", () => {
     assert.equal(res.body.success, true);
     assert.equal(res.body.data.status, "NO_SHOW");
     assert.equal(res.body.data.completionNote, "Patient failed to attend scheduled session.");
+
+    // Restore seed state so later suites still have an eligible child-1 appointment.
+    await prisma.booking.update({
+      where: { id: "booking-1" },
+      data: { status: "CONFIRMED", completionNote: null, completedAt: null },
+    });
   });
 });

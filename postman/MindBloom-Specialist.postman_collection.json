@@ -1174,6 +1174,367 @@
           ]
         }
       ]
+    },
+    {
+      "name": "10. Activity Management",
+      "item": [
+        {
+          "name": "List Global Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities?source=global",
+            "description": "GET /api/v1/activities — lists the 21 predefined system activities available to every specialist."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Global activities listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data).to.be.an('array');",
+                  "  pm.expect(data.length).to.be.at.least(21);",
+                  "  pm.expect(data.every(a => a.isGlobal === true)).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List My Custom Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities?source=custom",
+            "description": "GET /api/v1/activities — lists only activities owned by the authenticated specialist."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Custom activities listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filter Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities?category=FINE_MOTOR&ageMonths=48&search=bead",
+            "description": "GET /api/v1/activities — combines source, category, developmental area, age and title filters."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Filtered activities returned', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Activity Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities/{{systemActivityId}}",
+            "description": "GET /api/v1/activities/:id — global or owned custom activity details."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Activity details retrieved', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.id).to.eql(pm.environment.get('systemActivityId'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Custom Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/activities",
+            "description": "POST /api/v1/activities — owner is assigned from the token; isGlobal is always false and isActive true.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Custom Bead Sequencing\",\n  \"description\": \"Sequence large beads by colour before threading them.\",\n  \"instructions\": \"Ask the child to copy a simple three-bead colour pattern.\",\n  \"category\": \"FINE_MOTOR\",\n  \"developmentalArea\": \"Fine Motor Coordination\",\n  \"minAge\": 36,\n  \"maxAge\": 84,\n  \"durationMinutes\": 12,\n  \"difficultyLevel\": \"MEDIUM\",\n  \"materials\": \"Large beads and cord\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Custom activity created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.isGlobal).to.be.false;",
+                  "  pm.expect(data.isActive).to.be.true;",
+                  "  pm.expect(data.source).to.eql('CUSTOM');",
+                  "  pm.environment.set('customActivityId', data.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Custom Activity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/activities/{{customActivityId}}",
+            "description": "PUT /api/v1/activities/:id — only the owner can update a custom activity.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Custom Bead Sequencing - Revised\",\n  \"description\": \"Sequence large beads by colour and size before threading.\",\n  \"durationMinutes\": 15\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Custom activity updated', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.title).to.include('Revised');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deactivate Custom Activity",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities/{{customActivityId}}",
+            "description": "DELETE /api/v1/activities/:id — soft-deactivates an owned custom activity."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Custom activity deactivated', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data.isActive).to.be.false;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Activities Linked To Clinical Note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}/activities",
+            "description": "GET /api/v1/clinical-notes/:id/activities — returns immutable activity snapshots."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Clinical note activities listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Attach Activities To Clinical Note",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}/activities",
+            "description": "POST /api/v1/clinical-notes/:id/activities — attaches multiple accessible active activities and stores snapshots.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityIds\": [\n    \"{{systemActivityId}}\",\n    \"{{customActivityId}}\"\n  ],\n  \"specialistNotes\": {\n    \"{{customActivityId}}\": \"Use during the next follow-up session.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Activities attached to note', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.length).to.eql(2);",
+                  "  pm.expect(data[0]).to.have.property('title');",
+                  "  pm.expect(data[0]).to.have.property('durationMinutes');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Note With Activities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
+            "description": "POST /api/v1/specialist/patients/:childId/notes — creates the note and activity links in one transaction.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Child practised the selected developmental activities during this session.\",\n  \"recommendation\": \"Repeat the picture naming activity twice this week.\",\n  \"activityIds\": [\n    \"{{systemActivityId}}\"\n  ],\n  \"specialistNotes\": {\n    \"{{systemActivityId}}\": \"Start with familiar picture cards.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Note with activities created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "  pm.expect(pm.response.json().data.content).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List Assigned Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities/assigned",
+            "description": "GET /api/v1/activities/assigned — legacy assignment view kept separate from the activity catalog."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Assigned activities listed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complete Assigned Activity",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/activities/assignments/{{activityAssignmentId}}/complete",
+            "description": "PATCH /api/v1/activities/assignments/:id/complete — marks a specialist assignment complete."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Assignment completed', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "  const data = pm.response.json().data;",
+                  "  pm.expect(data.status).to.eql('COMPLETED');",
+                  "  pm.expect(data.completed).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

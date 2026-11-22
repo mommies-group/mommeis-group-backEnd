@@ -1,4 +1,5 @@
 import prisma from "../config/database.js";
+import { attachActivitiesToNote } from "../services/activity.service.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
 import { withNoteStatuses } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
@@ -143,15 +144,28 @@ export const createNote = asyncHandler(async (req, res) => {
     bookingId = booking?.id || null;
   }
 
-  const note = await prisma.clinicalNote.create({
-    data: {
-      childId: req.params.childId,
-      specialistId: req.specialist.id,
-      bookingId,
-      treatmentPlanSessionId: treatmentPlanSessionId || null,
-      content: req.body.content.trim(),
-      recommendation: req.body.recommendation?.trim() || null,
-    },
+  const note = await prisma.$transaction(async (tx) => {
+    const created = await tx.clinicalNote.create({
+      data: {
+        childId: req.params.childId,
+        specialistId: req.specialist.id,
+        bookingId,
+        treatmentPlanSessionId: treatmentPlanSessionId || null,
+        content: req.body.content.trim(),
+        recommendation: req.body.recommendation?.trim() || null,
+      },
+    });
+
+    if (Array.isArray(req.body.activityIds) && req.body.activityIds.length > 0) {
+      await attachActivitiesToNote(tx, {
+        noteId: created.id,
+        specialistId: req.specialist.id,
+        activityIds: req.body.activityIds,
+        specialistNotes: req.body.specialistNotes,
+      });
+    }
+
+    return created;
   });
 
   sendSuccess(res, note, 201);

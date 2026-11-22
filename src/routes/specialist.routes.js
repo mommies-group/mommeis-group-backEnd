@@ -11,7 +11,9 @@ import {
   rejectBooking,
 } from "../controllers/booking.controller.js";
 import {
+  completeActivityAssignment,
   createActivity,
+  getActivityAssignment,
   listActivities,
   retractActivity,
   updateActivity,
@@ -155,12 +157,26 @@ router.post(
     body("bookingId").optional({ values: "null" }).isString(),
     body("treatmentPlanSessionId").optional({ values: "null" }).isString(),
     body("recommendation").optional({ values: "null" }).isString(),
+    body("activityIds").optional().isArray(),
+    body("activityIds.*").isString().trim().notEmpty(),
+    body("specialistNotes")
+      .optional({ values: "null" })
+      .custom((value) => {
+        if (typeof value === "string") return true;
+        if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+        return Object.values(value).every(
+          (note) => typeof note === "string" || note === null,
+        );
+      }),
   ],
   validate,
   createNote,
 );
 
-// Activity creator
+// Activity creator (legacy assignment endpoints preserved)
+router.get("/activities/assigned", listActivities);
+router.get("/activities/assigned/:id", getActivityAssignment);
+router.patch("/activities/assignments/:id/complete", completeActivityAssignment);
 router.get("/activities", listActivities);
 router.post(
   "/patients/:childId/activities",
