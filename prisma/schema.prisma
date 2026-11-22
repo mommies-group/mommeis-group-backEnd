@@ -291,11 +291,14 @@ model ClinicalNote {
   treatmentPlanSession   TreatmentPlanSession? @relation(fields: [treatmentPlanSessionId], references: [id], onDelete: SetNull)
   content                String                @db.Text
   recommendation         String?               @db.Text
+  deletedAt              DateTime?
   createdAt              DateTime              @default(now())
   updatedAt              DateTime              @updatedAt
   activities             ClinicalNoteActivity[]
 
   @@index([childId, specialistId])
+  @@index([specialistId, deletedAt])
+  @@index([childId, deletedAt])
   @@index([bookingId])
   @@index([treatmentPlanSessionId])
 }
@@ -344,11 +347,13 @@ model ClinicalNoteActivity {
   materials         String?      @db.Text
   mediaReference    String?
   specialistNotes   String?      @db.Text
+  removedAt         DateTime?
   createdAt         DateTime     @default(now())
 
   @@unique([clinicalNoteId, activityId])
   @@index([activityId])
   @@index([clinicalNoteId, createdAt])
+  @@index([clinicalNoteId, removedAt])
 }
 
 model ActivityAssignment {

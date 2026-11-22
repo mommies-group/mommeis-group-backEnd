@@ -3,6 +3,7 @@ import {
   assertOwnedCustomActivity,
   buildActivityData,
   buildActivityWhere,
+  createOwnedActivity,
   getAccessibleActivity,
   serializeActivity,
 } from "../services/activity.service.js";
@@ -23,15 +24,11 @@ export const getActivityLibraryItem = asyncHandler(async (req, res) => {
 });
 
 export const createCustomActivity = asyncHandler(async (req, res) => {
-  const data = buildActivityData(req.body);
-  const activity = await prisma.activity.create({
-    data: {
-      ...data,
-      createdBySpecialistId: req.specialist.id,
-      isGlobal: false,
-      isActive: true,
-    },
-  });
+  const activity = await createOwnedActivity(
+    prisma,
+    req.specialist.id,
+    req.body,
+  );
 
   sendSuccess(res, serializeActivity(activity), 201);
 });

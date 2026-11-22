@@ -1,19 +1,19 @@
 import prisma from "../config/database.js";
 import {
   attachActivitiesToNote,
+  listClinicalNoteActivities,
   requireOwnedClinicalNote,
   serializeNoteActivity,
 } from "../services/activity.service.js";
 import { requirePatientAccess } from "../utils/access.js";
 import { asyncHandler, sendSuccess } from "../utils/response.js";
 
-export const listClinicalNoteActivities = asyncHandler(async (req, res) => {
+export const listClinicalNoteActivitiesHandler = asyncHandler(async (req, res) => {
   const note = await requireOwnedClinicalNote(req.params.id, req.specialist.id);
   await requirePatientAccess(req.specialist.id, note.childId);
 
-  const links = await prisma.clinicalNoteActivity.findMany({
-    where: { clinicalNoteId: note.id },
-    orderBy: { createdAt: "asc" },
+  const links = await listClinicalNoteActivities(prisma, note.id, {
+    includeRemoved: req.query.includeRemoved === "true",
   });
 
   sendSuccess(res, links.map(serializeNoteActivity));

@@ -53,6 +53,7 @@ import {
 } from "../controllers/treatmentPlan.controller.js";
 import { authenticate } from "../middleware/auth.middleware.js";
 import { validate } from "../middleware/validate.middleware.js";
+import { noteActivitySelectionRules } from "../utils/activityValidation.js";
 import { TREATMENT_PLAN_STATUS_ENUM } from "../utils/enums.js";
 
 const router = Router();
@@ -157,17 +158,7 @@ router.post(
     body("bookingId").optional({ values: "null" }).isString(),
     body("treatmentPlanSessionId").optional({ values: "null" }).isString(),
     body("recommendation").optional({ values: "null" }).isString(),
-    body("activityIds").optional().isArray(),
-    body("activityIds.*").isString().trim().notEmpty(),
-    body("specialistNotes")
-      .optional({ values: "null" })
-      .custom((value) => {
-        if (typeof value === "string") return true;
-        if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-        return Object.values(value).every(
-          (note) => typeof note === "string" || note === null,
-        );
-      }),
+    ...noteActivitySelectionRules({ includeCurrentChanges: false }),
   ],
   validate,
   createNote,

@@ -511,9 +511,16 @@ Response `200` — basic child information, developmental milestones, mother's o
 
 ## 5. Clinical Notes
 
+All Clinical Notes endpoints require a specialist bearer token. Access to a child
+also requires active parental consent and an eligible (`CONFIRMED` or
+`COMPLETED`) appointment. Notes are soft-deleted: deleted notes are excluded from
+all normal listings and return `404 NOT_FOUND` by ID.
+
 ### GET `/api/v1/specialist/patients/:childId/notes`
 
-Response `200` — this specialist's notes for an authorized child, newest first:
+Response `200` — this specialist's non-deleted notes for an authorized child,
+newest first. Each note includes its linked appointment and active activity
+snapshots.
 
 ```json
 {
@@ -527,6 +534,26 @@ Response `200` — this specialist's notes for an authorized child, newest first
       "booking": { "id": "booking-1", "status": "CONFIRMED", "scheduledAt": "2026-11-19T08:00:00.000Z", "completedAt": null },
       "content": "Liam showed steady progress in expressive language.",
       "recommendation": "Continue daily reading practice.",
+      "activities": [
+        {
+          "id": "cn-activity-1",
+          "clinicalNoteId": "note-1",
+          "activityId": "sys-picture-naming",
+          "title": "Picture Naming",
+          "description": "Identify and name objects using picture cards.",
+          "instructions": "Identify and name objects using picture cards.",
+          "category": "COMMUNICATION_LANGUAGE",
+          "developmentalArea": "Expressive Language",
+          "durationMinutes": 15,
+          "difficultyLevel": "EASY",
+          "materials": null,
+          "mediaReference": null,
+          "specialistNotes": "Start with familiar picture cards.",
+          "removedAt": null,
+          "createdAt": "2026-11-17T14:00:01.000Z"
+        }
+      ],
+      "deletedAt": null,
       "createdAt": "2026-11-17T14:00:00.000Z",
       "updatedAt": "2026-11-17T14:00:00.000Z"
     }
@@ -534,6 +561,13 @@ Response `200` — this specialist's notes for an authorized child, newest first
   "message": "Request completed successfully"
 }
 ```
+
+### GET `/api/v1/clinical-notes/:noteId`
+
+Response `200` — full note, linked appointment and active activity snapshots.
+`?includeRemovedActivities=true` also returns snapshots removed from the current
+selection, preserving history. Returns `404 NOT_FOUND` for another specialist's
+or a soft-deleted note.
 
 ### POST `/api/v1/specialist/patients/:childId/notes`
 
@@ -543,17 +577,77 @@ Request body:
 {
   "content": "Follow-up: continue daily reading practice.",
   "bookingId": "booking-1",
-  "recommendation": "Continue daily reading practice."
+  "recommendation": "Read together for 10 minutes every evening.",
+  "activityIds": ["sys-picture-naming"],
+  "specialistNotes": { "sys-picture-naming": "Start with familiar cards." },
+  "newActivities": [
+    {
+      "title": "Custom bead sequencing",
+      "description": "Sequence large beads by colour.",
+      "category": "FINE_MOTOR",
+      "developmentalArea": "Hand Control",
+      "durationMinutes": 12,
+      "difficultyLevel": "EASY",
+      "specialistNotes": "Use at the next session."
+    }
+  ]
 }
 ```
 
-`content` is required. `bookingId` is optional; when provided it must belong to this child/specialist and be `CONFIRMED` or `COMPLETED`, otherwise `403 NO_ELIGIBLE_APPOINTMENT`. When omitted, the most recent eligible appointment is linked automatically. `recommendation` is optional.
+`content` is required. `bookingId` is optional; when provided it must belong to
+this child/specialist and be `CONFIRMED` or `COMPLETED`, otherwise `403
+NO_ELIGIBLE_APPOINTMENT`. When omitted, the most recent eligible appointment is
+linked automatically. `activityIds` may only reference active global activities
+or active custom activities owned by the caller. `newActivities` creates custom
+activities in the specialist library from the same workflow; ownership comes
+from the JWT. No `ActivityAssignment` is created by either flow.
 
-Response `201` — created note in the same shape. Creating a note for a child whose consent is revoked returns `403 CONSENT_REQUIRED`.
+Response `201` — created note with `activities` snapshots. Creating a note for a
+child whose consent is revoked returns `403 CONSENT_REQUIRED`.
+
+### PUT `/api/v1/clinical-notes/:noteId`
+
+Request body — any subset of the editable fields:
+
+```json
+{
+  "content": "Updated assessment narrative.",
+  "recommendation": "Practise twice daily.",
+  "bookingId": "booking-1",
+  "activityIds": ["sys-bead-threading"],
+  "addActivityIds": ["sys-picture-naming"],
+  "removeActivityIds": ["sys-picture-naming"],
+  "newActivities": [],
+  "specialistNotes": { "sys-bead-threading": "Repeat twice a week." }
+}
+```
+
+- `activityIds` replaces the whole current selection.
+- `addActivityIds` / `removeActivityIds` change the selection incrementally.
+- `newActivities` creates and links custom activities in the same transaction.
+- Removal is soft (`ClinicalNoteActivity.removedAt`); snapshots are never deleted.
+- `bookingId` / `treatmentPlanSessionId` are validated with the same appointment rules as creation.
+
+Response `200` — updated note with active snapshots. `400 VALIDATION_ERROR` when
+no editable field is supplied; `404 NOT_FOUND` for another specialist's note.
+
+### DELETE `/api/v1/clinical-notes/:noteId`
+
+Owner-only soft delete. Response `200` — note with a non-null `deletedAt`.
+Linked activity templates, snapshots and appointment history are preserved.
+Repeated deletes return `404 NOT_FOUND`.
 
 ---
 
-## 6. Activity Creator
+## 6. Activity Assignments (Legacy — deprecated catalog mutation)
+
+These routes are retained because Mother Portal assignment history and
+completion still depend on `ActivityAssignment`. They are **not** the Activity
+catalog: use `/api/v1/activities` for the library and `/api/v1/clinical-notes/...`
+for note activity selection. Catalog fields passed to these routes may no longer
+modify global or another specialist's activities: such an update returns `403
+ACTIVITY_NOT_OWNED`, and reusing an inaccessible or inactive catalog row returns
+`404 ACTIVITY_NOT_ACCESSIBLE` / `409 INACTIVE_ACTIVITY`.
 
 The reusable content lives in the `Activity` catalog (`title`, `instructions`, `category`, `mediaReference`, `durationMinutes`). Assigning it to a child creates a separate `ActivityAssignment` with `frequency`, optional `dueDate`, `status` (`ASSIGNED` / `IN_PROGRESS` / `COMPLETED` / `RETRACTED`), `completed`, `completedAt` and `source` (default `SPECIALIST`). Specialist responses flatten the catalog fields onto the assignment for convenience; the two records remain separate. Retracted assignments are hidden from the list. Activity responses include `statusEnum`.
 
@@ -794,6 +888,18 @@ Response `200`:
 
 A Treatment Plan is created by a specialist after an initial consultation assessment. Doctor manually schedules every session date and time.
 
+Every plan is linked to the consultation booking that produced it:
+
+- If `consultationBookingId` is supplied and belongs to the same specialist/child
+  pair with status `COMPLETED` or `CONFIRMED`, that ID is used.
+- Otherwise the **first `COMPLETED` booking** for that specialist/child pair is
+  selected automatically (oldest `completedAt` first). Generated plan-session
+  bookings are excluded from this lookup.
+- An invalid explicit ID is rejected with `403 NO_ELIGIBLE_CONSULTATION`.
+- The response exposes both `consultationBookingId` and a `consultationBooking`
+  summary. If no completed consultation exists yet, the plan is created with
+  `consultationBookingId: null`.
+
 #### Status Lifecycle:
 `DRAFT` → `PENDING_MOTHER_APPROVAL` ⇄ `MODIFICATION_REQUESTED` → `PENDING_PAYMENT` → `ACTIVE` → `COMPLETED`
 (Plans may also transition to `CANCELLED` or `DECLINED` where permitted).
@@ -990,17 +1096,33 @@ returns `403 ACTIVITY_NOT_OWNED` or `404 NOT_FOUND`. `DELETE` sets
 
 Each stored link snapshots title, description, instructions, category,
 developmental area, duration, difficulty, materials, and media reference at
-attach time. Later activity edits do not change historical note rows.
+attach time. Later activity edits do not change historical note rows. Removing
+an activity from a note sets `removedAt`; re-attaching it refreshes and
+reactivates the snapshot.
+
+### Clinical note CRUD with activity selection
+
+See section 5 for `GET|PUT|DELETE /api/v1/clinical-notes/:noteId`. Note creation
+and editing accept `activityIds`, `addActivityIds`, `removeActivityIds` and
+`newActivities`; the latter creates a custom activity in the library and links
+it without creating an `ActivityAssignment`. All note/activity changes for a
+single request are transactional.
 
 ### Existing assignment endpoints preserved
 
 - `GET /api/v1/specialist/activities` — list assigned activities.
 - `GET /api/v1/activities/assigned` — alias for assigned activities.
 - `PATCH /api/v1/activities/assignments/:id/complete` — specialist completion.
+- `PATCH /api/v1/specialist/activities/assignments/:id/complete` — legacy alias.
 - `POST /api/v1/mother/activities/:id/complete` — mother completion.
 
-### Seeding
+### Seeding and migration
 
 Run `npm run db:seed:activities` to upsert the 21 predefined activities
 idempotently. `npm run db:seed` also calls the same seed function after its
 existing development fixtures are created.
+
+Migration `20261122040000_clinical_note_crud` adds nullable
+`ClinicalNote.deletedAt` and `ClinicalNoteActivity.removedAt` columns plus their
+indexes. It is additive and non-destructive; no existing rows or activity
+templates are removed.

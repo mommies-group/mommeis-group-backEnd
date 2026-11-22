@@ -16578,6 +16578,7 @@ export namespace Prisma {
     treatmentPlanSessionId: string | null
     content: string | null
     recommendation: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -16590,6 +16591,7 @@ export namespace Prisma {
     treatmentPlanSessionId: string | null
     content: string | null
     recommendation: string | null
+    deletedAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -16602,6 +16604,7 @@ export namespace Prisma {
     treatmentPlanSessionId: number
     content: number
     recommendation: number
+    deletedAt: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -16616,6 +16619,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: true
     content?: true
     recommendation?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -16628,6 +16632,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: true
     content?: true
     recommendation?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -16640,6 +16645,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: true
     content?: true
     recommendation?: true
+    deletedAt?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -16725,6 +16731,7 @@ export namespace Prisma {
     treatmentPlanSessionId: string | null
     content: string
     recommendation: string | null
+    deletedAt: Date | null
     createdAt: Date
     updatedAt: Date
     _count: ClinicalNoteCountAggregateOutputType | null
@@ -16754,6 +16761,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: boolean
     content?: boolean
     recommendation?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     child?: boolean | ChildDefaultArgs<ExtArgs>
@@ -16772,6 +16780,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: boolean
     content?: boolean
     recommendation?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     child?: boolean | ChildDefaultArgs<ExtArgs>
@@ -16788,6 +16797,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: boolean
     content?: boolean
     recommendation?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     child?: boolean | ChildDefaultArgs<ExtArgs>
@@ -16804,11 +16814,12 @@ export namespace Prisma {
     treatmentPlanSessionId?: boolean
     content?: boolean
     recommendation?: boolean
+    deletedAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ClinicalNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "childId" | "specialistId" | "bookingId" | "treatmentPlanSessionId" | "content" | "recommendation" | "createdAt" | "updatedAt", ExtArgs["result"]["clinicalNote"]>
+  export type ClinicalNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "childId" | "specialistId" | "bookingId" | "treatmentPlanSessionId" | "content" | "recommendation" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["clinicalNote"]>
   export type ClinicalNoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     child?: boolean | ChildDefaultArgs<ExtArgs>
     specialist?: boolean | SpecialistDefaultArgs<ExtArgs>
@@ -16847,6 +16858,7 @@ export namespace Prisma {
       treatmentPlanSessionId: string | null
       content: string
       recommendation: string | null
+      deletedAt: Date | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["clinicalNote"]>
@@ -17284,6 +17296,7 @@ export namespace Prisma {
     readonly treatmentPlanSessionId: FieldRef<"ClinicalNote", 'String'>
     readonly content: FieldRef<"ClinicalNote", 'String'>
     readonly recommendation: FieldRef<"ClinicalNote", 'String'>
+    readonly deletedAt: FieldRef<"ClinicalNote", 'DateTime'>
     readonly createdAt: FieldRef<"ClinicalNote", 'DateTime'>
     readonly updatedAt: FieldRef<"ClinicalNote", 'DateTime'>
   }
@@ -19129,6 +19142,7 @@ export namespace Prisma {
     materials: string | null
     mediaReference: string | null
     specialistNotes: string | null
+    removedAt: Date | null
     createdAt: Date | null
   }
 
@@ -19146,6 +19160,7 @@ export namespace Prisma {
     materials: string | null
     mediaReference: string | null
     specialistNotes: string | null
+    removedAt: Date | null
     createdAt: Date | null
   }
 
@@ -19163,6 +19178,7 @@ export namespace Prisma {
     materials: number
     mediaReference: number
     specialistNotes: number
+    removedAt: number
     createdAt: number
     _all: number
   }
@@ -19190,6 +19206,7 @@ export namespace Prisma {
     materials?: true
     mediaReference?: true
     specialistNotes?: true
+    removedAt?: true
     createdAt?: true
   }
 
@@ -19207,6 +19224,7 @@ export namespace Prisma {
     materials?: true
     mediaReference?: true
     specialistNotes?: true
+    removedAt?: true
     createdAt?: true
   }
 
@@ -19224,6 +19242,7 @@ export namespace Prisma {
     materials?: true
     mediaReference?: true
     specialistNotes?: true
+    removedAt?: true
     createdAt?: true
     _all?: true
   }
@@ -19328,6 +19347,7 @@ export namespace Prisma {
     materials: string | null
     mediaReference: string | null
     specialistNotes: string | null
+    removedAt: Date | null
     createdAt: Date
     _count: ClinicalNoteActivityCountAggregateOutputType | null
     _avg: ClinicalNoteActivityAvgAggregateOutputType | null
@@ -19364,6 +19384,7 @@ export namespace Prisma {
     materials?: boolean
     mediaReference?: boolean
     specialistNotes?: boolean
+    removedAt?: boolean
     createdAt?: boolean
     clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
     activity?: boolean | ActivityDefaultArgs<ExtArgs>
@@ -19383,6 +19404,7 @@ export namespace Prisma {
     materials?: boolean
     mediaReference?: boolean
     specialistNotes?: boolean
+    removedAt?: boolean
     createdAt?: boolean
     clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
     activity?: boolean | ActivityDefaultArgs<ExtArgs>
@@ -19402,6 +19424,7 @@ export namespace Prisma {
     materials?: boolean
     mediaReference?: boolean
     specialistNotes?: boolean
+    removedAt?: boolean
     createdAt?: boolean
     clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
     activity?: boolean | ActivityDefaultArgs<ExtArgs>
@@ -19421,10 +19444,11 @@ export namespace Prisma {
     materials?: boolean
     mediaReference?: boolean
     specialistNotes?: boolean
+    removedAt?: boolean
     createdAt?: boolean
   }
 
-  export type ClinicalNoteActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clinicalNoteId" | "activityId" | "title" | "description" | "instructions" | "category" | "developmentalArea" | "durationMinutes" | "difficultyLevel" | "materials" | "mediaReference" | "specialistNotes" | "createdAt", ExtArgs["result"]["clinicalNoteActivity"]>
+  export type ClinicalNoteActivityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clinicalNoteId" | "activityId" | "title" | "description" | "instructions" | "category" | "developmentalArea" | "durationMinutes" | "difficultyLevel" | "materials" | "mediaReference" | "specialistNotes" | "removedAt" | "createdAt", ExtArgs["result"]["clinicalNoteActivity"]>
   export type ClinicalNoteActivityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clinicalNote?: boolean | ClinicalNoteDefaultArgs<ExtArgs>
     activity?: boolean | ActivityDefaultArgs<ExtArgs>
@@ -19458,6 +19482,7 @@ export namespace Prisma {
       materials: string | null
       mediaReference: string | null
       specialistNotes: string | null
+      removedAt: Date | null
       createdAt: Date
     }, ExtArgs["result"]["clinicalNoteActivity"]>
     composites: {}
@@ -19897,6 +19922,7 @@ export namespace Prisma {
     readonly materials: FieldRef<"ClinicalNoteActivity", 'String'>
     readonly mediaReference: FieldRef<"ClinicalNoteActivity", 'String'>
     readonly specialistNotes: FieldRef<"ClinicalNoteActivity", 'String'>
+    readonly removedAt: FieldRef<"ClinicalNoteActivity", 'DateTime'>
     readonly createdAt: FieldRef<"ClinicalNoteActivity", 'DateTime'>
   }
 
@@ -29289,6 +29315,7 @@ export namespace Prisma {
     treatmentPlanSessionId: 'treatmentPlanSessionId',
     content: 'content',
     recommendation: 'recommendation',
+    deletedAt: 'deletedAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -29333,6 +29360,7 @@ export namespace Prisma {
     materials: 'materials',
     mediaReference: 'mediaReference',
     specialistNotes: 'specialistNotes',
+    removedAt: 'removedAt',
     createdAt: 'createdAt'
   };
 
@@ -30696,6 +30724,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: StringNullableFilter<"ClinicalNote"> | string | null
     content?: StringFilter<"ClinicalNote"> | string
     recommendation?: StringNullableFilter<"ClinicalNote"> | string | null
+    deletedAt?: DateTimeNullableFilter<"ClinicalNote"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNote"> | Date | string
     updatedAt?: DateTimeFilter<"ClinicalNote"> | Date | string
     child?: XOR<ChildScalarRelationFilter, ChildWhereInput>
@@ -30713,6 +30742,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: SortOrderInput | SortOrder
     content?: SortOrder
     recommendation?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     child?: ChildOrderByWithRelationInput
@@ -30733,6 +30763,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: StringNullableFilter<"ClinicalNote"> | string | null
     content?: StringFilter<"ClinicalNote"> | string
     recommendation?: StringNullableFilter<"ClinicalNote"> | string | null
+    deletedAt?: DateTimeNullableFilter<"ClinicalNote"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNote"> | Date | string
     updatedAt?: DateTimeFilter<"ClinicalNote"> | Date | string
     child?: XOR<ChildScalarRelationFilter, ChildWhereInput>
@@ -30750,6 +30781,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: SortOrderInput | SortOrder
     content?: SortOrder
     recommendation?: SortOrderInput | SortOrder
+    deletedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ClinicalNoteCountOrderByAggregateInput
@@ -30768,6 +30800,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: StringNullableWithAggregatesFilter<"ClinicalNote"> | string | null
     content?: StringWithAggregatesFilter<"ClinicalNote"> | string
     recommendation?: StringNullableWithAggregatesFilter<"ClinicalNote"> | string | null
+    deletedAt?: DateTimeNullableWithAggregatesFilter<"ClinicalNote"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ClinicalNote"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClinicalNote"> | Date | string
   }
@@ -30912,6 +30945,7 @@ export namespace Prisma {
     materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    removedAt?: DateTimeNullableFilter<"ClinicalNoteActivity"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
     clinicalNote?: XOR<ClinicalNoteScalarRelationFilter, ClinicalNoteWhereInput>
     activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
@@ -30931,6 +30965,7 @@ export namespace Prisma {
     materials?: SortOrderInput | SortOrder
     mediaReference?: SortOrderInput | SortOrder
     specialistNotes?: SortOrderInput | SortOrder
+    removedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     clinicalNote?: ClinicalNoteOrderByWithRelationInput
     activity?: ActivityOrderByWithRelationInput
@@ -30954,6 +30989,7 @@ export namespace Prisma {
     materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    removedAt?: DateTimeNullableFilter<"ClinicalNoteActivity"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
     clinicalNote?: XOR<ClinicalNoteScalarRelationFilter, ClinicalNoteWhereInput>
     activity?: XOR<ActivityScalarRelationFilter, ActivityWhereInput>
@@ -30973,6 +31009,7 @@ export namespace Prisma {
     materials?: SortOrderInput | SortOrder
     mediaReference?: SortOrderInput | SortOrder
     specialistNotes?: SortOrderInput | SortOrder
+    removedAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: ClinicalNoteActivityCountOrderByAggregateInput
     _avg?: ClinicalNoteActivityAvgOrderByAggregateInput
@@ -30998,6 +31035,7 @@ export namespace Prisma {
     materials?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
     mediaReference?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
     specialistNotes?: StringNullableWithAggregatesFilter<"ClinicalNoteActivity"> | string | null
+    removedAt?: DateTimeNullableWithAggregatesFilter<"ClinicalNoteActivity"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"ClinicalNoteActivity"> | Date | string
   }
 
@@ -32821,6 +32859,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     child: ChildCreateNestedOneWithoutNotesInput
@@ -32838,6 +32877,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
@@ -32847,6 +32887,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
@@ -32864,6 +32905,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
@@ -32877,6 +32919,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -32885,6 +32928,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -32897,6 +32941,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -33060,6 +33105,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
     clinicalNote: ClinicalNoteCreateNestedOneWithoutActivitiesInput
     activity: ActivityCreateNestedOneWithoutClinicalNoteActivitiesInput
@@ -33079,6 +33125,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -33094,6 +33141,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clinicalNote?: ClinicalNoteUpdateOneRequiredWithoutActivitiesNestedInput
     activity?: ActivityUpdateOneRequiredWithoutClinicalNoteActivitiesNestedInput
@@ -33113,6 +33161,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -33130,6 +33179,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -33145,6 +33195,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -33162,6 +33213,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -34986,6 +35038,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: SortOrder
     content?: SortOrder
     recommendation?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -34998,6 +35051,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: SortOrder
     content?: SortOrder
     recommendation?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -35010,6 +35064,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: SortOrder
     content?: SortOrder
     recommendation?: SortOrder
+    deletedAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -35120,6 +35175,7 @@ export namespace Prisma {
     materials?: SortOrder
     mediaReference?: SortOrder
     specialistNotes?: SortOrder
+    removedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -35141,6 +35197,7 @@ export namespace Prisma {
     materials?: SortOrder
     mediaReference?: SortOrder
     specialistNotes?: SortOrder
+    removedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -35158,6 +35215,7 @@ export namespace Prisma {
     materials?: SortOrder
     mediaReference?: SortOrder
     specialistNotes?: SortOrder
+    removedAt?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -38453,6 +38511,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     child: ChildCreateNestedOneWithoutNotesInput
@@ -38468,6 +38527,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
@@ -38833,6 +38893,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: StringNullableFilter<"ClinicalNote"> | string | null
     content?: StringFilter<"ClinicalNote"> | string
     recommendation?: StringNullableFilter<"ClinicalNote"> | string | null
+    deletedAt?: DateTimeNullableFilter<"ClinicalNote"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNote"> | Date | string
     updatedAt?: DateTimeFilter<"ClinicalNote"> | Date | string
   }
@@ -39590,6 +39651,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     specialist: SpecialistCreateNestedOneWithoutNotesInput
@@ -39605,6 +39667,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
@@ -40404,6 +40467,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     child: ChildCreateNestedOneWithoutNotesInput
@@ -40419,6 +40483,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
@@ -41955,6 +42020,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
     activity: ActivityCreateNestedOneWithoutClinicalNoteActivitiesInput
   }
@@ -41972,6 +42038,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -42254,6 +42321,7 @@ export namespace Prisma {
     materials?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     mediaReference?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
     specialistNotes?: StringNullableFilter<"ClinicalNoteActivity"> | string | null
+    removedAt?: DateTimeNullableFilter<"ClinicalNoteActivity"> | Date | string | null
     createdAt?: DateTimeFilter<"ClinicalNoteActivity"> | Date | string
   }
 
@@ -42370,6 +42438,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
     clinicalNote: ClinicalNoteCreateNestedOneWithoutActivitiesInput
   }
@@ -42387,6 +42456,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -42501,6 +42571,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     child: ChildCreateNestedOneWithoutNotesInput
@@ -42517,6 +42588,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -42588,6 +42660,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
@@ -42604,6 +42677,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -44002,6 +44076,7 @@ export namespace Prisma {
     id?: string
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     child: ChildCreateNestedOneWithoutNotesInput
@@ -44017,6 +44092,7 @@ export namespace Prisma {
     bookingId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     activities?: ClinicalNoteActivityUncheckedCreateNestedManyWithoutClinicalNoteInput
@@ -45051,6 +45127,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -45257,6 +45334,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
@@ -45272,6 +45350,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
@@ -45284,6 +45363,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46032,6 +46112,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -46326,6 +46407,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     specialist?: SpecialistUpdateOneRequiredWithoutNotesNestedInput
@@ -46341,6 +46423,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
@@ -46353,6 +46436,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46632,6 +46716,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -46693,6 +46778,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
@@ -46708,6 +46794,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
@@ -46720,6 +46807,7 @@ export namespace Prisma {
     treatmentPlanSessionId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -46872,6 +46960,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -46887,6 +46976,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activity?: ActivityUpdateOneRequiredWithoutClinicalNoteActivitiesNestedInput
   }
@@ -46904,6 +46994,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -46920,6 +47011,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -46952,6 +47044,7 @@ export namespace Prisma {
     materials?: string | null
     mediaReference?: string | null
     specialistNotes?: string | null
+    removedAt?: Date | string | null
     createdAt?: Date | string
   }
 
@@ -47015,6 +47108,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clinicalNote?: ClinicalNoteUpdateOneRequiredWithoutActivitiesNestedInput
   }
@@ -47032,6 +47126,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -47048,6 +47143,7 @@ export namespace Prisma {
     materials?: NullableStringFieldUpdateOperationsInput | string | null
     mediaReference?: NullableStringFieldUpdateOperationsInput | string | null
     specialistNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    removedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -47366,6 +47462,7 @@ export namespace Prisma {
     bookingId?: string | null
     content: string
     recommendation?: string | null
+    deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -47374,6 +47471,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     child?: ChildUpdateOneRequiredWithoutNotesNestedInput
@@ -47389,6 +47487,7 @@ export namespace Prisma {
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     activities?: ClinicalNoteActivityUncheckedUpdateManyWithoutClinicalNoteNestedInput
@@ -47401,6 +47500,7 @@ export namespace Prisma {
     bookingId?: NullableStringFieldUpdateOperationsInput | string | null
     content?: StringFieldUpdateOperationsInput | string
     recommendation?: NullableStringFieldUpdateOperationsInput | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

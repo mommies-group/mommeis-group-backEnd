@@ -406,17 +406,62 @@
       "name": "5. Clinical Notes",
       "item": [
         {
-          "name": "List notes",
+          "name": "List clinical notes",
           "request": {
             "method": "GET",
             "header": [],
             "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
-            "description": "GET /api/v1/specialist/patients/:childId/notes"
+            "description": "GET /api/v1/specialist/patients/:childId/notes — soft-deleted notes are hidden. Includes activity snapshots."
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Note list is an array', function () {",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
         },
         {
-          "name": "Create note (linked to appointment)",
+          "name": "Get clinical note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}",
+            "description": "GET /api/v1/clinical-notes/:noteId — full note, linked appointment and active activity snapshots. Add ?includeRemovedActivities=true for removed snapshots."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Note detail is complete', function () {",
+                  "  var data = pm.response.json().data;",
+                  "  pm.expect(data.id).to.eql(pm.environment.get('noteId'));",
+                  "  pm.expect(data.activities).to.be.an('array');",
+                  "  pm.expect(data.booking).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create clinical note",
           "request": {
             "method": "POST",
             "header": [
@@ -426,7 +471,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
-            "description": "POST /api/v1/specialist/patients/:childId/notes — saves {{noteId}}.",
+            "description": "POST /api/v1/specialist/patients/:childId/notes — saves {{noteId}}. The appointment is validated and linked.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"content\": \"Follow-up: continue daily reading practice.\",\n  \"bookingId\": \"{{confirmedBookingId}}\",\n  \"recommendation\": \"Read together for 10 minutes every evening.\"\n}",
@@ -444,9 +489,247 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "if (pm.response.code === 201 || pm.response.code === 200) {",
-                  "  pm.environment.set('noteId', pm.response.json().data.id);",
-                  "}"
+                  "pm.test('Expected status 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Note created and saved', function () {",
+                  "  var note = pm.response.json().data;",
+                  "  pm.expect(note.id).to.exist;",
+                  "  pm.expect(note.content).to.include('Follow-up');",
+                  "  pm.environment.set('noteId', note.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create note with existing activities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
+            "description": "POST note with global/custom activity IDs. Snapshots are copied into the note; no assignment is created. Saves {{noteId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Session included the selected activities.\",\n  \"activityIds\": [\n    \"{{systemActivityId}}\"\n  ],\n  \"specialistNotes\": {\n    \"{{systemActivityId}}\": \"Start with familiar picture cards.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Activities are snapshotted on the note', function () {",
+                  "  var note = pm.response.json().data;",
+                  "  pm.expect(note.activities.length).to.be.above(0);",
+                  "  pm.expect(note.activities[0].activityId).to.eql(pm.environment.get('systemActivityId'));",
+                  "  pm.environment.set('noteId', note.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create note with new custom activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/specialist/patients/{{childId}}/notes",
+            "description": "POST note with newActivities. The custom activity is created in the specialist library, linked to the note, and owned from JWT. Saves {{noteId}} and {{customActivityId}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Session with a newly created custom activity.\",\n  \"newActivities\": [\n    {\n      \"title\": \"Postman custom warm-up\",\n      \"description\": \"Created inside the note workflow.\",\n      \"category\": \"FINE_MOTOR\",\n      \"developmentalArea\": \"Hand Control\",\n      \"durationMinutes\": 10,\n      \"difficultyLevel\": \"EASY\",\n      \"specialistNotes\": \"Use during the next follow-up.\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 201', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Inline activity was created and linked', function () {",
+                  "  var note = pm.response.json().data;",
+                  "  pm.expect(note.activities.length).to.be.above(0);",
+                  "  pm.environment.set('noteId', note.id);",
+                  "  pm.environment.set('customActivityId', note.activities[0].activityId);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update clinical note content",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}",
+            "description": "PUT /api/v1/clinical-notes/:noteId — updates content, recommendation and optional appointment link.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated assessment narrative from Postman.\",\n  \"recommendation\": \"Practise twice daily.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Content and recommendation updated', function () {",
+                  "  var data = pm.response.json().data;",
+                  "  pm.expect(data.content).to.include('Updated assessment');",
+                  "  pm.expect(data.recommendation).to.eql('Practise twice daily.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update clinical note activities",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}",
+            "description": "PUT with activityIds (replace), addActivityIds / removeActivityIds (incremental), and newActivities (inline create). All changes are transactional.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"addActivityIds\": [\n    \"{{systemActivityId}}\"\n  ],\n  \"specialistNotes\": {\n    \"{{systemActivityId}}\": \"Repeat with the picture cards.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Activity selection updated', function () {",
+                  "  var data = pm.response.json().data;",
+                  "  pm.expect(data.activities).to.be.an('array');",
+                  "  pm.expect(data.activities.some(function (a) { return a.activityId === pm.environment.get('systemActivityId'); })).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List note activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}/activities",
+            "description": "GET /api/v1/clinical-notes/:noteId/activities — active snapshots only. Add ?includeRemoved=true for history."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Activity snapshots returned', function () {",
+                  "  pm.expect(pm.response.json().data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete clinical note",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}",
+            "description": "DELETE /api/v1/clinical-notes/:noteId — owner-only soft delete. The test script recreates a note so later folders keep a valid {{noteId}}."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 200', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Note was soft-deleted', function () {",
+                  "  pm.expect(pm.response.json().data.deletedAt).to.not.be.null;",
+                  "});",
+                  "pm.sendRequest({",
+                  "  url: pm.environment.get('baseUrl') + '/api/v1/specialist/patients/' + pm.environment.get('childId') + '/notes',",
+                  "  method: 'POST',",
+                  "  header: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + pm.environment.get('token') },",
+                  "  body: { mode: 'raw', raw: JSON.stringify({ content: 'Postman note recreated after delete verification.' }) }",
+                  "}, function (err, res) {",
+                  "  if (!err && (res.code === 200 || res.code === 201)) {",
+                  "    pm.environment.set('noteId', res.json().data.id);",
+                  "  }",
+                  "});"
                 ]
               }
             }
@@ -455,7 +738,7 @@
       ]
     },
     {
-      "name": "6. Activity Creator",
+      "name": "6. Activity Assignments (Legacy)",
       "item": [
         {
           "name": "List activities",
@@ -538,7 +821,8 @@
           },
           "response": []
         }
-      ]
+      ],
+      "description": "Deprecated catalog-mutation surface. Assignment list/create/update/retract are preserved because Mother Portal assignment history and completion depend on ActivityAssignment. Use folder 10 for the Activity catalog and folder 5 for note activity selection."
     },
     {
       "name": "7. Profile & Availability",
@@ -824,6 +1108,42 @@
               }
             }
           ]
+        },
+        {
+          "name": "Invalid token cannot read clinical note (expected 401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/clinical-notes/{{noteId}}",
+            "description": "Expected 401 UNAUTHORIZED when the bearer token is invalid.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid-token",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Expected status 401', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "pm.test('Expected error UNAUTHORIZED', function () {",
+                  "  pm.expect(pm.response.json().error.code).to.eql('UNAUTHORIZED');",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -841,7 +1161,7 @@
               }
             ],
             "url": "{{baseUrl}}/api/v1/specialist/treatment-plans",
-            "description": "POST /api/v1/specialist/treatment-plans — doctor defines every session date/time manually. Sets {{treatmentPlanId}} and {{treatmentSessionId}}.",
+            "description": "POST /api/v1/specialist/treatment-plans — doctor defines every session date/time manually. The plan is linked to the first COMPLETED consultation booking automatically, or to an explicit valid consultationBookingId. Sets {{treatmentPlanId}}, {{treatmentSessionId}} and {{consultationBookingId}}.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"childId\": \"{{childId}}\",\n  \"title\": \"Comprehensive Language & Expression Intervention\",\n  \"description\": \"Multi-week structured development plan targeting expressive sentence structures.\",\n  \"treatmentGoals\": \"Child will formulate 3-word sentences and respond to open questions.\",\n  \"totalSessions\": 2,\n  \"sessionDurationMinutes\": 30,\n  \"sessionFee\": 250,\n  \"currency\": \"EGP\",\n  \"discount\": 0,\n  \"sessions\": [\n    {\n      \"sessionNumber\": 1,\n      \"scheduledAt\": \"2026-12-07T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Session 1 - Phonemic awareness\"\n    },\n    {\n      \"sessionNumber\": 2,\n      \"scheduledAt\": \"2026-12-14T10:00:00.000Z\",\n      \"durationMinutes\": 30,\n      \"notes\": \"Session 2 - Expressive vocabulary practice\"\n    }\n  ]\n}",
@@ -864,6 +1184,8 @@
                   "  const data = pm.response.json().data;",
                   "  pm.expect(data.status).to.eql('DRAFT');",
                   "  pm.expect(data.sessions.length).to.eql(2);",
+                  "  pm.expect(data).to.have.property('consultationBookingId');",
+                  "  pm.environment.set('consultationBookingId', data.consultationBookingId || '');",
                   "  pm.environment.set('treatmentPlanId', data.id);",
                   "  if (data.sessions && data.sessions[0]) {",
                   "    pm.environment.set('treatmentSessionId', data.sessions[0].id);",

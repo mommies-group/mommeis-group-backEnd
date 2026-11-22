@@ -263,6 +263,7 @@ exports.Prisma.ClinicalNoteScalarFieldEnum = {
   treatmentPlanSessionId: 'treatmentPlanSessionId',
   content: 'content',
   recommendation: 'recommendation',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -301,6 +302,7 @@ exports.Prisma.ClinicalNoteActivityScalarFieldEnum = {
   materials: 'materials',
   mediaReference: 'mediaReference',
   specialistNotes: 'specialistNotes',
+  removedAt: 'removedAt',
   createdAt: 'createdAt'
 };
 

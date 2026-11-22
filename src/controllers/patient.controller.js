@@ -1,10 +1,12 @@
 import prisma from "../config/database.js";
-import { attachActivitiesToNote } from "../services/activity.service.js";
+import { syncClinicalNoteActivities } from "../services/activity.service.js";
+import {
+  resolveClinicalNoteReferences,
+  serializeClinicalNote,
+} from "../services/clinicalNote.service.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
 import { withNoteStatuses } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
-
-const ELIGIBLE_STATUSES = ["CONFIRMED", "COMPLETED"];
 
 export const listPatients = asyncHandler(async (req, res) => {
   const authorizedChildIds = await getAuthorizedChildIds(req.specialist.id);
@@ -48,9 +50,13 @@ export const getClinicalRecord = asyncHandler(async (req, res) => {
         orderBy: { createdAt: "desc" },
       }),
       prisma.clinicalNote.findMany({
-        where: { childId: child.id, specialistId: req.specialist.id },
+        where: { childId: child.id, specialistId: req.specialist.id, deletedAt: null },
         include: {
           booking: { select: { id: true, status: true, scheduledAt: true, completedAt: true } },
+          activities: {
+            where: { removedAt: null },
+            orderBy: { createdAt: "asc" },
+          },
         },
         orderBy: { createdAt: "desc" },
       }),
@@ -89,9 +95,17 @@ export const listNotes = asyncHandler(async (req, res) => {
   await requirePatientAccess(req.specialist.id, req.params.childId);
 
   const notes = await prisma.clinicalNote.findMany({
-    where: { childId: req.params.childId, specialistId: req.specialist.id },
+    where: {
+      childId: req.params.childId,
+      specialistId: req.specialist.id,
+      deletedAt: null,
+    },
     include: {
       booking: { select: { id: true, status: true, scheduledAt: true, completedAt: true } },
+      activities: {
+        where: { removedAt: null },
+        orderBy: { createdAt: "asc" },
+      },
     },
     orderBy: { createdAt: "desc" },
   });
@@ -102,70 +116,35 @@ export const listNotes = asyncHandler(async (req, res) => {
 export const createNote = asyncHandler(async (req, res) => {
   await requirePatientAccess(req.specialist.id, req.params.childId);
 
-  let bookingId = req.body.bookingId || null;
-  let treatmentPlanSessionId = req.body.treatmentPlanSessionId || null;
-
-  if (treatmentPlanSessionId) {
-    const session = await prisma.treatmentPlanSession.findFirst({
-      where: {
-        id: treatmentPlanSessionId,
-        childId: req.params.childId,
-        specialistId: req.specialist.id,
-      },
-      include: { booking: { select: { id: true } } },
-    });
-    if (!session) throw new AppError(404, "NOT_FOUND");
-    if (!bookingId && session.booking?.id) {
-      bookingId = session.booking.id;
-    }
-  }
-
-  if (bookingId) {
-    const booking = await prisma.booking.findFirst({
-      where: {
-        id: bookingId,
-        childId: req.params.childId,
-        specialistId: req.specialist.id,
-        status: { in: ELIGIBLE_STATUSES },
-      },
-      select: { id: true },
-    });
-    if (!booking) throw new AppError(403, "NO_ELIGIBLE_APPOINTMENT");
-  } else if (!treatmentPlanSessionId) {
-    const booking = await prisma.booking.findFirst({
-      where: {
-        childId: req.params.childId,
-        specialistId: req.specialist.id,
-        status: { in: ELIGIBLE_STATUSES },
-      },
-      select: { id: true },
-      orderBy: { scheduledAt: "desc" },
-    });
-    bookingId = booking?.id || null;
-  }
+  const references = await resolveClinicalNoteReferences(prisma, {
+    specialistId: req.specialist.id,
+    childId: req.params.childId,
+    bookingId: req.body.bookingId,
+    treatmentPlanSessionId: req.body.treatmentPlanSessionId,
+  });
 
   const note = await prisma.$transaction(async (tx) => {
     const created = await tx.clinicalNote.create({
       data: {
         childId: req.params.childId,
         specialistId: req.specialist.id,
-        bookingId,
-        treatmentPlanSessionId: treatmentPlanSessionId || null,
+        ...references,
         content: req.body.content.trim(),
         recommendation: req.body.recommendation?.trim() || null,
       },
     });
 
-    if (Array.isArray(req.body.activityIds) && req.body.activityIds.length > 0) {
-      await attachActivitiesToNote(tx, {
-        noteId: created.id,
-        specialistId: req.specialist.id,
-        activityIds: req.body.activityIds,
-        specialistNotes: req.body.specialistNotes,
-      });
-    }
+    await syncClinicalNoteActivities(tx, {
+      noteId: created.id,
+      specialistId: req.specialist.id,
+      activityIds: req.body.activityIds,
+      addActivityIds: req.body.addActivityIds,
+      removeActivityIds: req.body.removeActivityIds,
+      newActivities: req.body.newActivities,
+      specialistNotes: req.body.specialistNotes,
+    });
 
-    return created;
+    return serializeClinicalNote(tx, created.id);
   });
 
   sendSuccess(res, note, 201);

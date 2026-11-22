@@ -9,7 +9,71 @@ import { requireOwnedChild } from "../utils/mother.js";
 const DEFAULT_DURATION = 30;
 const TX_OPTIONS = { timeout: 30000, maxWait: 15000 };
 
+// Bookings that can legitimately be linked as the plan's consultation.
+// Plan-session bookings are excluded because they are generated after the plan.
+const CONSULTATION_BOOKING_STATUSES = ["COMPLETED", "CONFIRMED"];
+
+/**
+ * Resolve the booking a treatment plan should be linked to.
+ *
+ * - An explicit consultationBookingId wins when it belongs to this
+ *   specialist/child relationship and is not a generated plan-session booking.
+ * - Otherwise the first COMPLETED consultation booking is selected (oldest
+ *   completion first), which represents the initial consultation that led to
+ *   the plan.
+ */
+export const resolveConsultationBookingId = async (
+  client,
+  { specialistId, childId, consultationBookingId },
+) => {
+  const consultationScope = {
+    specialistId,
+    childId,
+    treatmentPlanId: null,
+    treatmentPlanSessionId: null,
+  };
+
+  const provided =
+    consultationBookingId !== undefined &&
+    consultationBookingId !== null &&
+    consultationBookingId !== "";
+
+  if (provided) {
+    const booking = await client.booking.findFirst({
+      where: {
+        ...consultationScope,
+        id: consultationBookingId,
+        status: { in: CONSULTATION_BOOKING_STATUSES },
+      },
+      select: { id: true },
+    });
+    if (!booking) throw new AppError(403, "NO_ELIGIBLE_CONSULTATION");
+    return booking.id;
+  }
+
+  const firstCompleted = await client.booking.findFirst({
+    where: { ...consultationScope, status: "COMPLETED" },
+    select: { id: true },
+    orderBy: [
+      { completedAt: "asc" },
+      { requestedAt: "asc" },
+      { createdAt: "asc" },
+    ],
+  });
+
+  return firstCompleted?.id || null;
+};
+
 export const treatmentPlanInclude = {
+  consultationBooking: {
+    select: {
+      id: true,
+      status: true,
+      requestedAt: true,
+      scheduledAt: true,
+      completedAt: true,
+    },
+  },
   specialist: {
     select: {
       id: true,
@@ -201,6 +265,13 @@ export const createTreatmentPlan = async ({
   const child = await requirePatientAccess(specialistId, childId);
   const parentId = child.parentId;
 
+  // Link to the explicit consultation booking when valid, otherwise to the
+  // first COMPLETED consultation booking for this specialist/child pair.
+  const linkedConsultationBookingId = await resolveConsultationBookingId(
+    prisma,
+    { specialistId, childId, consultationBookingId },
+  );
+
   const specialist = await prisma.specialist.findUnique({
     where: { id: specialistId },
     select: { sessionFee: true, consultationFee: true, currency: true },
@@ -250,7 +321,7 @@ export const createTreatmentPlan = async ({
         specialistId,
         childId,
         parentId,
-        consultationBookingId: consultationBookingId || null,
+        consultationBookingId: linkedConsultationBookingId,
         title: title.trim(),
         description: description?.trim() || null,
         treatmentGoals: treatmentGoals?.trim() || null,

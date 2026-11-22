@@ -43,7 +43,7 @@
 | 34 | Privacy | Read / Negative check | `GET` | `/api/v1/specialist/patients/{{revokedChildId}}/clinical-record` | — | متوقع `403 CONSENT_REQUIRED` |
 | 35 | Privacy | Read / Negative check | `GET` | `/api/v1/specialist/patients/{{pendingChildId}}/clinical-record` | — | متوقع `403 NO_ELIGIBLE_APPOINTMENT` |
 | 36 | Privacy | Read / Negative check | `GET` | `/api/v1/specialist/bookings/{{revokedBookingId}}/meeting` | — | متوقع `403 CONSENT_REQUIRED` |
-| 37 | Treatment Plans | Create | `POST` | `/api/v1/specialist/treatment-plans` | `{ childId, title, totalSessions, sessionFee, sessions: [...] }` | إنشاء خطة علاج وجدولة الطبيب للجلسات |
+| 37 | Treatment Plans | Create | `POST` | `/api/v1/specialist/treatment-plans` | `{ childId, title, totalSessions, sessionFee, sessions: [...], consultationBookingId? }` | إنشاء خطة علاج وربطها بأول حجز `COMPLETED` (أو بالـ ID المرسل لو صحيح) |
 | 38 | Treatment Plans | Read / List | `GET` | `/api/v1/specialist/treatment-plans?page=1&limit=10` | `status`, `childId`, `page`, `limit` | قائمة خطط علاج الأخصائي |
 | 39 | Treatment Plans | Read / Detail | `GET` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}` | — | تفاصيل الخطة والجلسات والـ progress |
 | 40 | Treatment Plans | Update / Draft | `PATCH` | `/api/v1/specialist/treatment-plans/{{treatmentPlanId}}` | `{ title, totalSessions, sessions: [...] }` | تعديل المسودة وتحديث المواعيد |

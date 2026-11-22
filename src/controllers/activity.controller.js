@@ -1,4 +1,10 @@
 import prisma from "../config/database.js";
+import {
+  assertOwnedCustomActivity,
+  buildActivityData,
+  createOwnedActivity,
+  getAccessibleActivity,
+} from "../services/activity.service.js";
 import { getAuthorizedChildIds, requirePatientAccess } from "../utils/access.js";
 import { withActivityAssignmentStatus } from "../utils/enums.js";
 import { AppError, asyncHandler, sendSuccess } from "../utils/response.js";
@@ -112,15 +118,14 @@ export const createActivity = asyncHandler(async (req, res) => {
     let activityId = req.body.activityId || null;
 
     if (activityId) {
-      const catalog = await tx.activity.findUnique({ where: { id: activityId } });
-      if (!catalog) throw new AppError(404, "NOT_FOUND");
+      const catalog = await getAccessibleActivity(activityId, req.specialist.id, tx);
+      if (!catalog.isActive) throw new AppError(409, "INACTIVE_ACTIVITY");
     } else {
-      const activity = await tx.activity.create({
-        data: {
-          ...catalogData,
-          category: catalogData.category || "GENERAL",
-        },
-      });
+      const activity = await createOwnedActivity(
+        tx,
+        req.specialist.id,
+        catalogData,
+      );
       activityId = activity.id;
     }
 
@@ -158,9 +163,15 @@ export const updateActivity = asyncHandler(async (req, res) => {
 
   const updated = await prisma.$transaction(async (tx) => {
     if (Object.keys(catalogData).length > 0) {
+      const catalog = await getAccessibleActivity(
+        assignment.activityId,
+        req.specialist.id,
+        tx,
+      );
+      assertOwnedCustomActivity(catalog, req.specialist.id);
       await tx.activity.update({
         where: { id: assignment.activityId },
-        data: catalogData,
+        data: buildActivityData(catalogData, { partial: true }),
       });
     }
 
